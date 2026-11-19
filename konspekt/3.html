@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 365 1.0 — 03-dars Konspekti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1F3EF;
+    --surface:#FBFBF9;
+    --surface-2:#EDEFE9;
+    --ink:#15181A;
+    --ink-2:#565B60;
+    --ink-3:#83888C;
+    --line:#DBDDD5;
+    --accent:#14615C;
+    --accent-deep:#0B3B38;
+    --accent-soft:#DCEAE6;
+    --signal:#B87A22;
+    --signal-soft:#F3E7CE;
+    --warn:#A23E2A;
+    --code-bg:#E9EBE4;
+    --radius:14px;
+    --maxw:880px;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(26px,6vw,64px)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(20,97,92,.14), transparent 60%),
+      linear-gradient(180deg,#12403C 0%, #0E3633 100%);
+    color:#EAF1EE;
+    border-bottom:1px solid #0B2B29;
+  }
+  .hero .wrap{padding-top:58px;padding-bottom:52px}
+  .hero-grid{
+    position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:linear-gradient(#EAF1EE 1px,transparent 1px),linear-gradient(90deg,#EAF1EE 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(180deg,transparent,black 40%,transparent);
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:#7FC7BD;display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:#7FC7BD;display:inline-block}
+  h1.title{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.02;
+    font-size:clamp(2.4rem,7vw,4rem);margin:0 0 .35em;position:relative;color:#F4F8F6;
+  }
+  h1.title .accent{color:#8FD2C8}
+  .lede{
+    font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:44ch;color:#CDDDD8;margin:0 0 30px;position:relative;
+  }
+  .formula-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;margin-bottom:30px}
+  .chip{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    padding:7px 12px;border:1px solid rgba(143,210,200,.4);border-radius:999px;color:#CFE7E1;
+    background:rgba(143,210,200,.06);
+  }
+  .chip .plus{color:#8FD2C8;margin-right:8px}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0;position:relative;
+    border-top:1px solid rgba(234,241,238,.16);
+  }
+  .meta div{
+    padding:16px 26px 4px 0;margin-right:26px;
+  }
+  .meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6FB6AC}
+  .meta dd{margin:4px 0 0;font-family:var(--disp);font-weight:500;font-size:1.02rem;color:#EAF1EE}
+
+  /* ---------- CONTENTS ---------- */
+  .toc{padding-top:46px;padding-bottom:8px}
+  .toc h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;font-weight:500}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line)}
+  .toc-grid a{
+    display:flex;gap:14px;align-items:baseline;padding:15px 18px;background:var(--surface);
+    color:var(--ink);text-decoration:none;transition:background .18s,color .18s;
+  }
+  .toc-grid a:hover{background:var(--accent-soft);color:var(--accent-deep)}
+  .toc-grid a .n{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:24px}
+  .toc-grid a .t{font-size:15px;line-height:1.35}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding:20px 0 10px}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .sq{width:8px;height:8px;background:var(--accent);border-radius:2px;display:inline-block}
+  h2.head{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.015em;line-height:1.08;
+    font-size:clamp(1.5rem,4vw,2.05rem);margin:0 0 .55em;
+  }
+  h3.sub{font-family:var(--disp);font-weight:500;font-size:1.16rem;margin:34px 0 12px;letter-spacing:-.01em}
+  p{margin:0 0 15px}
+  a.inline{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:rgba(20,97,92,.4)}
+  a.inline:hover{text-decoration-color:var(--accent)}
+  strong{font-weight:700;color:var(--ink)}
+  em{font-style:italic;color:var(--ink-2)}
+
+  ul,ol{margin:0 0 16px;padding-left:0;list-style:none}
+  li{position:relative;padding-left:26px;margin-bottom:10px}
+  ul.dash li::before{content:"";position:absolute;left:2px;top:.72em;width:11px;height:1.5px;background:var(--accent)}
+  ol.num{counter-reset:o}
+  ol.num li{counter-increment:o;padding-left:34px}
+  ol.num li::before{
+    content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.05em;
+    font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--accent-soft);
+    border-radius:6px;padding:2px 5px;background:var(--accent-soft);
+  }
+  li ul{margin-top:10px}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--signal);
+    border-radius:10px;padding:16px 18px;margin:20px 0;font-size:15.5px;color:var(--ink-2);
+  }
+  .callout strong{color:var(--ink)}
+  .callout .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:6px}
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:2px 6px;border-radius:5px;color:var(--accent-deep)}
+
+  /* ---------- TABLES ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:22px 0;background:var(--surface);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+  thead th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;
+    text-align:left;color:var(--accent-deep);background:var(--accent-soft);
+    padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(20,97,92,.025)}
+  tbody td:first-child{font-weight:600;color:var(--ink)}
+  td .muted{color:var(--ink-3);font-size:13.5px}
+  td a{color:var(--accent-deep);font-family:var(--mono);font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(20,97,92,.35);word-break:break-all}
+  td a:hover{border-color:var(--accent)}
+  .badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .b-hi{background:#F4DED8;color:var(--warn)}
+  .b-mid{background:var(--signal-soft);color:var(--signal)}
+  .b-lo{background:var(--accent-soft);color:var(--accent-deep)}
+
+  /* ---------- SIGNATURE: FORMULA ---------- */
+  .formula{margin:26px 0 8px;display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .frow{
+    display:grid;grid-template-columns:56px 1fr;background:var(--surface);
+    transition:background .18s;
+  }
+  .frow:hover{background:var(--accent-soft)}
+  .frow .fn{
+    font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);
+    background:rgba(20,97,92,.05);
+  }
+  .fbody{padding:16px 18px}
+  .fbody .fname{font-family:var(--disp);font-weight:700;font-size:1.08rem;margin-bottom:3px}
+  .fbody .fname span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-3);margin-left:8px;letter-spacing:.04em}
+  .fbody .fdesc{font-size:15px;color:var(--ink-2);margin-bottom:9px}
+  .fbody .fex{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);padding:9px 12px;border-radius:8px;color:var(--accent-deep);line-height:1.5}
+
+  /* ---------- GLOSSARY ---------- */
+  .gloss{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:22px 0}
+  .gitem{background:var(--surface);padding:14px 18px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:baseline}
+  .gitem dt{font-family:var(--disp);font-weight:500;color:var(--accent-deep);font-size:15.5px}
+  .gitem dd{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 60px;color:var(--ink-3);font-size:13.5px}
+  footer .fnote{font-style:italic;line-height:1.6;max-width:60ch}
+  footer .sig{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;color:var(--accent)}
+
+  /* ---------- ANIM ---------- */
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.06s}.fade.d2{animation-delay:.12s}.fade.d3{animation-delay:.18s}.fade.d4{animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .toc-grid{grid-template-columns:1fr}
+    .meta div{width:50%;margin-right:0;padding-right:16px}
+    .gitem{grid-template-columns:1fr;gap:4px}
+    .gitem dt{font-size:15px}
+    .frow{grid-template-columns:46px 1fr}
+    .hero .wrap{padding-top:44px;padding-bottom:40px}
+  }
+
+  /* --- interaktivlik qo'shimchalari --- */
+  main section{scroll-margin-top:20px}
+  .toc-grid a.active{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .08s linear}
+  .totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent-deep);font-family:var(--disp);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  .totop:hover{background:var(--accent-soft)}
+  @media (prefers-reduced-motion:reduce){.progress,.totop{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker fade">AI 365 1.0 · Konspekt</div>
+    <h1 class="title fade d1">Prompt, Claude Code va jarayonlarni <span class="accent">chizish</span></h1>
+    <p class="lede fade d2">Aniq prompt yozish tuzilmasi, Claude Projects va Claude Code bilan tanishuv, token va limitlar, loyiha hujjatlari va BPMN jarayon chizmasini qo'lda chizish amaliyoti.</p>
+    <div class="formula-chips fade d2" aria-label="Mavzular">
+      <span class="chip">Prompt tuzilmasi</span>
+      <span class="chip"><span class="plus">·</span>Claude Code</span>
+      <span class="chip"><span class="plus">·</span>Token va limit</span>
+      <span class="chip"><span class="plus">·</span>Hujjat turlari</span>
+      <span class="chip"><span class="plus">·</span>BPMN chizma</span>
+    </div>
+    <dl class="meta fade d3">
+      <div><dt>Dars</dt><dd>№ 03</dd></div>
+      <div><dt>Mavzu</dt><dd>Prompt, Claude Code, hujjatlar va BPMN</dd></div>
+      <div><dt>Format</dt><dd>Oflayn, nazariya + amaliyot</dd></div>
+      <div><dt>Til</dt><dd>O‘zbekcha</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="wrap toc">
+  <h2>Mundarija</h2>
+  <div class="toc-grid">
+    <a href="#s1"><span class="n">01</span><span class="t">Dars rejasi va oldingi uy ishini tahlil qilish</span></a>
+    <a href="#s2"><span class="n">02</span><span class="t">Prompt nima va nega kerak</span></a>
+    <a href="#s3"><span class="n">03</span><span class="t">Besh qismli prompt tuzilmasi</span></a>
+    <a href="#s4"><span class="n">04</span><span class="t">Rolni to'g'ri yozish qoidalari</span></a>
+    <a href="#s5"><span class="n">05</span><span class="t">Claude Projects: tayyor prompt yaratuvchi</span></a>
+    <a href="#s6"><span class="n">06</span><span class="t">Claude Code: chatdan farqi va interfeysi</span></a>
+    <a href="#s7"><span class="n">07</span><span class="t">Papka, model, effort va ruxsat rejimlari</span></a>
+    <a href="#s8"><span class="n">08</span><span class="t">Token, xotira va limitlar</span></a>
+    <a href="#s9"><span class="n">09</span><span class="t">Obuna va API: farqi va narxlar</span></a>
+    <a href="#s10"><span class="n">10</span><span class="t">Loyiha hujjatlarining olti turi</span></a>
+    <a href="#s11"><span class="n">11</span><span class="t">BPMN: biznes jarayon xaritasi</span></a>
+    <a href="#s12"><span class="n">12</span><span class="t">BPMN chizish qoidalari</span></a>
+    <a href="#s13"><span class="n">13</span><span class="t">FigJam'da jarayonni qo'lda chizish</span></a>
+    <a href="#s14"><span class="n">14</span><span class="t">Ovoz bilan kiritish va BPMN skill</span></a>
+    <a href="#s15"><span class="n">15</span><span class="t">★ Uy ishi</span></a>
+    <a href="#gloss"><span class="n">§</span><span class="t">Glossariy</span></a>
+    <a href="#progs"><span class="n">§</span><span class="t">Vositalar jadvali</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="s1">
+    <p class="eyebrow"><span class="sq"></span>01 — Dars rejasi va uy ishi tahlili</p>
+    <h2 class="head">Dars rejasi va oldingi uy ishini tahlil qilish</h2>
+<p>Dars oldingi uy ishini og'zaki tahlil qilishdan boshlandi: har kim o'zi yozgan ishlar ro'yxatini va oltita filtrdan o'tgan vazifalarini qisqa tushuntirdi. Maqsad — vazifalarni AI'ga berishga tayyorlash.</p>
+<ul class="dash">
+<li>Ro'yxatda faqat oltita filtrdan o'tgan, avtomatlashtirishga arziydigan vazifalar bo'lishi kerak.</li>
+<li>Har bir vazifa uchun savol: «Nega buni qilish kerak?» Javobda raqam bo'lsin: muammo qancha vaqt va qancha pul oladi.</li>
+<li>Vazifani formulaga (qadamlar ketma-ketligiga) solib bo'ladimi, shuni tekshirish kerak — formulaga tushadigan hamma narsani AI bajara oladi. Kreativ qism esa formuladan tashqarida qoladi va odamda qoladi.</li>
+<li>Tavsiya etilgan misol — kontent parametrlash: doimiy ishlaydigan bitta agent qaysi kontent ko'proq ko'rilayotganini va nima uchun ekanini kuzatib boradi, kontent shunga moslab chiqariladi (darsda bu usul bilan ko'rishlar 10 000 dan 800 000 gacha oshgani aytildi — tekshiring).</li>
+<li>Qiziq bo'lsa, AI bilan video montaj qilishning birinchi darajali namunasi ko'rsatildi: uch soatda, odam ishtirokisiz tayyorlangan, animatsiya va shrift ustida hali ishlash kerak.</li>
+</ul>
+<p>Bugungi dars rejasi:</p>
+<ol class="num">
+<li>Qisqa prompt engineering: AI'ga ma'lumotni to'g'ri yetkazish.</li>
+<li>Claude Code bilan tezkor tanishuv — maqsad keyingi darsdagi agentlarga kirish.</li>
+<li>Loyiha hujjatlarining asosiy turlari.</li>
+<li>Har kim o'z ishining qadamlar ketma-ketligini (jarayon sxemasini) chizadi.</li>
+</ol>
+  </section>
+
+  <section id="s2">
+    <p class="eyebrow"><span class="sq"></span>02 — Prompt nima</p>
+    <h2 class="head">Prompt nima va nega kerak</h2>
+<p>Prompt — bu to'g'ri savol berish, ma'lumot va fikrni to'g'ri yetkazish. AI telepat emas: u sizning miyangizdagi narsani o'qiy olmaydi.</p>
+<div class="callout"><span class="lbl">Misol</span>Jiyaningizdan «sok olib kel» desangiz, u suv olib keladi. Keyin «sok» deysiz, u boshqa brend yoki boshqa ta'mni olib keladi. Siz aytmagan har bir tafsilot (qaysi brend, qaysi ta'm) xato bo'lishi mumkin. AI ham xuddi shunday: ma'lumotni tartib bilan to'liq bermasangiz, kerakli sifatni olmaysiz.</div>
+<ul class="dash">
+<li>AI bilan gaplashish darajalari bor: bog'cha darajasida savol bersangiz, bog'cha darajasida javob olasiz; doktor darajasida savol bersangiz, doktor darajasida javob olasiz.</li>
+<li>Darsda aytilishicha, AI kompaniyalari rahbarlari 2024-yilda AI kollej darajasida, 2025-yilda magistr darajasida, hozir doktor darajasidan ham yuqori deb baholaydi (tekshiring).</li>
+<li>AI ichida minglab mutaxassis bilimi bor; undan foyda olish savol sifatiga bog'liq. Yaxshi prompt AI'ning o'zi savolni chuqurlashtirib, o'zi tushunadigan tilga o'girishiga ham yordam beradi.</li>
+<li>Kundalik oddiy gaplar uchun qisqa yozish yetadi. Muhim, tahliliy, qaror qabul qilish talab etadigan masalalarda quyidagi tuzilmadan foydalaning.</li>
+<li>Promptdan keyingi daraja — o'qitilgan (maxsus sozlangan) AI agent: u yanada yaxshi natija beradi. Bunga keyingi darslarda qaytiladi.</li>
+</ul>
+  </section>
+
+  <section id="s3">
+    <p class="eyebrow"><span class="sq"></span>03 — Prompt tuzilmasi</p>
+    <h2 class="head">Besh qismli prompt tuzilmasi</h2>
+<p>Bu tuzilmani AI kompaniyalarining o'zi tavsiya qiladi. Muhim masalalarda promptga shu besh qismni kiriting:</p>
+<ol class="num">
+<li><strong>Rol</strong> — AI kim bo'lib ishlashi kerak.</li>
+<li><strong>Kontekst</strong> — siz kimsiz, kompaniyangiz nima qiladi, auditoriya kim, ularning og'riqlari nima. AI buni bilmaydi; shifokorga qayeringiz og'riyotganini aytmasangiz tashxis qo'ya olmagani kabi. AI hozircha o'zi aqlli savol berib aniqlab ola olmaydi, shuning uchun kontekstni o'zingiz berasiz.</li>
+<li><strong>Vazifa</strong> — aynan nima qilish kerak.</li>
+<li><strong>Natija va chegaralar</strong> — qanday natija kutilyapti, nima kutilmayapti.</li>
+<li><strong>Format</strong> — javob qanday ko'rinishda bo'lsin.</li>
+</ol>
+<div class="callout"><span class="lbl">Format haqida</span>Claude uchta so'z bilan aytsa bo'ladigan narsani uzun matn qilib berishga moyil. Formatni aniq yozing: «uzun javob kerak bo'lsa uzun, qisqa bo'lsa qisqa ber, jadval kerak bo'lsa jadvalda ber» — shunda muammo bo'lmaydi.</div>
+  </section>
+
+  <section id="s4">
+    <p class="eyebrow"><span class="sq"></span>04 — Rol berish</p>
+    <h2 class="head">Rolni to'g'ri yozish qoidalari</h2>
+<p>«Sen marketologsan» deb yozish juda yuzaki natija beradi. Rolni quyidagi qatlamlar bilan chuqurlashtiring:</p>
+<ol class="num">
+<li><strong>Kasb va lavozim aniq bo'lsin.</strong> Marketingning turlari bor (PR, performance va boshqalar): «B2B performance marketologsan», «B2B PR marketologsan» deb yozing.</li>
+<li><strong>Tajriba yili.</strong> «15 yillik tajribaga egasan» deb ko'rsatish foydali (unchalik muhim emas, lekin yaxshiroq).</li>
+<li><strong>Soha.</strong> Masalan, «kichik IT autsorsing kompaniyalarining savdosini oshiradigan performance marketologsan», «3D animatsiya sohasida ishlaysan».</li>
+<li><strong>Geografiya.</strong> Madaniyat marketingga ta'sir qiladi: O'zbekiston, Qozog'iston, Qirg'iziston bozorlari farq qiladi. «Markaziy Osiyo va O'zbekistondagi 15 yillik tajribali …» deb yozing.</li>
+</ol>
+<div class="callout"><span class="lbl">Nega bu ishlaydi</span>Minglab odam turgan olomonga muammoingizni baqirsangiz, aniq shu savolni biladigan mutaxassisga borib so'raganingizdan yomonroq natija olasiz. AI ichida trillionlab ma'lumot bor; aniq rol shu ma'lumotni siz kerak bo'lgan qismgacha toraytiradi.</div>
+  </section>
+
+  <section id="s5">
+    <p class="eyebrow"><span class="sq"></span>05 — Claude Projects</p>
+    <h2 class="head">Claude Projects: tayyor prompt yaratuvchi</h2>
+<p>Claude chatida chap tomondagi «Projects» (Проекты) bo'limiga kirib, «Create project» bosiladi. Amaliyotda prompt yaratuvchi loyiha ochildi:</p>
+<ul class="dash">
+<li>Loyiha — alohida muhit: unga fayl qo'shib qo'yasiz (kompaniya, auditoriya, mahsulotlar haqida), har safar qayta tushuntirish shart emas. AI'ning xotirasi yo'qligi sababli esdan chiqib qolishi oldini oladi.</li>
+<li>Oddiy chat sessiyasida AI'ga qat'iy instruksiya va chegara berib bo'lmaydi; loyiha ichida «Instructions» (instruksiya) bo'limiga qoidalarni yozib qo'yasiz.</li>
+<li>Dars uchun tayyor instruksiya berildi: u foydalanuvchidan avval savollar so'raydi, javoblardan besh qismli tuzilma bo'yicha rolni, kontekstni va qadamlarni o'zi to'ldirib, uzun tayyor prompt yaratadi. Siz uni nusxalab yangi sessiyaga tashlaysiz.</li>
+<li>Namuna: «AI animatsiya generalist va agent arxitektor» roli 12+ yillik tajriba, generativ AI pipelinelari, O'zbekiston bozori cheklovlari bilan batafsil yozilib chiqdi.</li>
+<li>Keyingi darsda agentlarga o'tganda bu instruksiya tayyor skill'ga aylantiriladi.</li>
+</ul>
+  </section>
+
+  <section id="s6">
+    <p class="eyebrow"><span class="sq"></span>06 — Claude Code</p>
+    <h2 class="head">Claude Code: chatdan farqi va interfeysi</h2>
+<ul class="dash">
+<li>Chat bilan farqi: chatda hamma ma'lumot bulutda turadi, yuklab-qaytarish vaqt oladi va xotira cheklangan (Projects'da fayl hajmi taxminan 300 MB bilan cheklangan — tekshiring). Claude Code kompyuteringizdagi fayllar bilan ishlaydi, shuning uchun tezroq va hajm cheklovi yo'q (gigabaytlab fayl).</li>
+<li>Claude Code «prorab» kabi: ko'p tizimga bir joydan kirib ishlaydi, hisobot, dashbord yig'adi, belgilangan vaqtda vazifa bajaradi.</li>
+<li>Dasturlar Claude Code ichida yasaladi, agentlar esa Hermes'da; sababi keyingi darsda tushuntiriladi. Interfeysning oq-qora ko'rinishidan qo'rqmaslik kerak: u chatga deyarli o'xshash.</li>
+<li>Claude Code ishga tushirish: Claude dasturini kompyuterga o'rnatish (veb emas, dastur), chap yuqoridagi chat/kod almashtirgichdan «Code» rejimini tanlash.</li>
+</ul>
+<h3 class="sub">Menyu bo'limlari</h3>
+<ul class="dash">
+<li><strong>Artifact</strong> — Claude chizgan dashbord, sxema, hujjatlar saqlanadigan joy; qayta-qayta qidirish shart emas.</li>
+<li><strong>Schedule</strong> — belgilangan vaqtda vazifa bajarish. Masalan, har kuni soat 9:00 da raqobatchilar tahlilini yoki soha yangiliklarini yig'ish.</li>
+<li><strong>Customize</strong> — skill'lar, plaginlar va konnektorlar.</li>
+</ul>
+<h3 class="sub">Skill, plagin, konnektor</h3>
+<ul class="dash">
+<li><strong>Skill</strong> — AI'ga o'rnatiladigan tayyor instruksiya/ko'nikma («Matritsa» filmidagi kabi: kung-fu yoki vertolyot haydashni «yuklab» olish). Savol «AI buni qila oladimi?» emas, «buni formaga solib, yo'riqnoma yoki shablon qilib bo'ladimi?» bo'lishi kerak: bo'lsa, o'rgatish mumkin. Kreativ va hissiyotga bog'liq narsalar bundan mustasno.</li>
+<li>Skill sifati uni yozgan mutaxassisning tajribasiga bog'liq; internetda soha bo'yicha tayyor skill va agentlar sotiladigan bozorlar bor (tekshiring).</li>
+<li><strong>Plagin</strong> — bir nechta skill'ning to'plami (masalan, dizayn plaginida yetti skill: kritika, dizayn tizimi, tadqiqot va boshqalar).</li>
+<li><strong>Konnektor</strong> — tashqi tizimga tayyor ulanish: Claude'da minglab tizimga (Notion, Gmail, kalendar, Google Sheet, reklama kabinetlari) ulanadigan konnektorlar bor (darsda 9809 ta deb aytildi — tekshiring). Tayyori yo'q bo'lsa, «Add» orqali o'zingiz qo'shasiz. Bunga chuqur Hermes'da kiriladi.</li>
+</ul>
+  </section>
+
+  <section id="s7">
+    <p class="eyebrow"><span class="sq"></span>07 — Claude Code sozlamalari</p>
+    <h2 class="head">Papka, model, effort va ruxsat rejimlari</h2>
+<ul class="dash">
+<li><strong>Papka qoidasi.</strong> Har bir loyiha uchun alohida papka oching (masalan, «second brain» ichida mijozlar, shaxsiy ishlar, startaplar uchun alohida papkalar) va uni sessiyada «Choose folder» orqali tanlang. Claude faqat shu papka ichida ishlaydi. Butun kompyuterga hech qachon ruxsat bermang.</li>
+<li><strong>Modellar darajasi:</strong> eng yuqorisi — Fable (bizga kerak emas, tegmang), keyin Opus, keyin Sonnet, keyin Haiku. Model nomlari va versiyalari darsda aytilganicha yozildi — tekshiring.</li>
+<li><strong>Opus</strong> — fikrlash, qaror qabul qilish, rejalashtirish, katta ma'lumotni tahlil qilish uchun. <strong>Sonnet</strong> — bajarish ishlari uchun (saytda joyni o'zgartirish, kichik hujjat, PDF, hisobot). <strong>Haiku</strong>ga odatda tegilmaydi. Quvvatli motor ko'p benzin yeganidek, Opus tokenni tez yeydi: nonga Ferrari'da chiqilmaydi.</li>
+<li>20 dollarlik tarifda Opus'dan ehtiyotkorlik bilan foydalaning: u limitni tez tugatadi. Bu 100 va 200 dollarlik tariflarga ham tegishli.</li>
+<li><strong>Effort</strong> — AI qanchalik chuqur o'ylashi. Odatda Opus uchun High, Sonnet uchun Medium qo'yiladi (dars davomida Opus'da High yoki Medium tavsiya etildi, Sonnet'ga o'tkazmaslik aytildi).</li>
+</ul>
+<h3 class="sub">Ruxsat rejimlari</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Rejim</th><th>Qanday ishlaydi</th></tr></thead>
+<tbody>
+<tr><td>Auto</td><td>Har safar tasdiq so'ramaydi, faqat eng muhim qarorni sizga qoldiradi. Eng xavfsizi shu.</td></tr>
+<tr><td>Manual</td><td>Har doim tasdiq so'raydi.</td></tr>
+<tr><td>Accept edits</td><td>O'zgartirishlarni tasdiqlaydi; baribir ba'zi narsalarni so'raydi (xavfli bo'lishi mumkin).</td></tr>
+<tr><td>Plan</td><td>Avval reja tuzadi, keyin ishga kiradi.</td></tr>
+<tr><td>Bypass permissions</td><td>Umuman so'ramaydi. Uzoq vazifa kechasi tasdiq kutib to'xtab qolmasligi uchun qulay; lekin faqat papka bilan cheklab ishlatiladi.</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><span class="lbl">Xavfsizlik</span>Kompyuteringizda elektron imzo, hujjatlar, ulangan Telegram bo'lsa, agentga cheksiz ruxsat berish fayllarni va chatlarni o'chirib yuborishiga olib kelishi mumkin. Shuning uchun har doim alohida papka bilan ishlang; papka tashqarisiga chiqish kerak bo'lsa, agent baribir tasdiq so'raydi.</div>
+  </section>
+
+  <section id="s8">
+    <p class="eyebrow"><span class="sq"></span>08 — Token va limitlar</p>
+    <h2 class="head">Token, xotira va limitlar</h2>
+<ul class="dash">
+<li><strong>Token</strong> — AI hisob-kitobining o'lchov birligi (elektrdagi vatt, vazndagi kilogramm kabi). Taxminan 4 belgi = 1 token.</li>
+<li>Odatda AI'ning xotira limiti taxminan 1 million token: bu taxminan 4 million belgi yoki 1200 betlik kitob (tekshiring). Chat uzaygan sari eng boshidagi ma'lumot esdan chiqib boradi.</li>
+<li>Xotira kattalashtirilmaydi, chunki qo'shimcha xotira juda ko'p elektr va resurs talab qiladi (data-markaz katta shahar elektrini ishlatadi). Shuning uchun Hermes kabi agentlar xotirani kompyuteringizda (lokal) yoki serverda saqlaydi — buning uchun alohida to'lov bor.</li>
+<li>Token tez tugashining sababi: AI siz yozgan 3 qatorni fikrlash jarayonida minglab qatorga aylantiradi (ichki «muhokama»). Shuning uchun u kutilganidan tez yeyiladi.</li>
+<li><strong>Til.</strong> Imkon bo'lsa AI bilan ingliz tilida ishlang: modellar asosan ingliz tilida o'qitilgan, o'zbekchada esa avval inglizchaga o'giradi, fikrlaydi, keyin qaytib o'giradi. Bu 15 baravargacha ko'proq token sarflashi mumkin (darsda aytilganicha, tekshiring).</li>
+<li><strong>Limit turlari:</strong> besh soatlik, kunlik va haftalik limit bor; oylik yo'q. Hozir ko'pchilikda faqat haftalik limit (hammada emas).</li>
+<li>Limit quyidagilarga bog'liq: model (Opus tezroq yeydi), vazifa turi va promptning aniqligi. Bir marta aniq tushuntira olmasangiz, AI ham, siz ham ko'p token sarflaysiz.</li>
+</ul>
+  </section>
+
+  <section id="s9">
+    <p class="eyebrow"><span class="sq"></span>09 — Obuna va API</p>
+    <h2 class="head">Obuna va API: farqi va narxlar</h2>
+<ul class="dash">
+<li><strong>Obuna</strong> — oyiga ijara to'lovi, arzonroq; yakka foydalanuvchi va kichik jamoa uchun mos.</li>
+<li><strong>API</strong> — token uchun alohida to'lov; AI ustiga kompaniya yoki mahsulot qurilsa, kerak bo'ladi. Obunani bir necha kishi yoki turli joydan ishlatsa, provayder hisobni bloklashi mumkin (lokatsiya o'zgarishi shubhali hisoblanadi).</li>
+<li>Hozirgi obuna narxlari odamlarni AI'dan foydalanishga o'rgatish uchun sun'iy arzon (investorlar to'laydi); kelajakda qimmatlashishi yoki o'zgarishi ehtimoli bor. Darsda 200 dollarlik tarifning haqiqiy qiymati kamida 10 baravar yuqori deb aytildi (tekshiring).</li>
+<li>Aytilgan xulosa: hozirdan AI'ni ish jarayonlariga joriy qilish raqobat ustunligi beradi; joriy qilish va undan qiymat olish uchun odatda 2–3 oy ketadi.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Model (darsda aytilganicha)</th><th>Kirish (1 mln token)</th><th>Chiqish (1 mln token)</th></tr></thead>
+<tbody>
+<tr><td>Fable 5.1</td><td>10 dollar</td><td>50 dollar</td></tr>
+<tr><td>Opus darajasi (nomi aniq aytilmadi)</td><td>4 dollar</td><td>20 dollar</td></tr>
+<tr><td>Sonnet 5.5</td><td>2 dollar</td><td>10 dollar</td></tr>
+<tr><td>Haiku</td><td>0,10 dollar</td><td>0,50 dollar</td></tr>
+</tbody>
+</table></div>
+<p>Kirish va chiqish alohida hisoblanadi; chiqish tezroq yeyiladi. Raqamlar darsdagi ekrandan aytilgan, tekshiring.</p>
+  </section>
+
+  <section id="s10">
+    <p class="eyebrow"><span class="sq"></span>10 — Hujjat turlari</p>
+    <h2 class="head">Loyiha hujjatlarining olti turi</h2>
+<p>Uy qurishdan oldin arxitektura chizmasi chiziladi va egasi hamda tegishli idoralar tasdiqlaydi. Dasturda ham xuddi shunday: reja bilan ishlamasak, xatolarni har kuni tuzatib yuramiz. Ideal tizim yo'q, lekin hujjat qo'pol xatolar sonini kamaytiradi. Hujjatlar keyin agentlar bilan ishlaganda ham kerak bo'ladi. Olti asosiy hujjat:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Hujjat</th><th>Mazmuni</th><th>Uy misoli</th></tr></thead>
+<tbody>
+<tr><td>Onepager</td><td>Umumiy korxona/loyiha texnik vazifa hujjati</td><td>Uyning umumiy loyihasi</td></tr>
+<tr><td>Screen Map</td><td>Dasturning har bir ekrani (oynasi) alohida tasvirlanadi: nimalar bo'lishi, qaysi element qayerda</td><td>Binodagi har bir xona chizmasi: rozetka, eshik, oyna</td></tr>
+<tr><td>User Flow</td><td>Foydalanuvchi maqsadga erishish uchun qaysi ekrandan qaysi ekranga o'tishi (marketingda Customer Journey Map)</td><td>Yotoqxonaga zal orqali o'tilmaydi; xonalar ketma-ketligi mantiqiy bo'ladi</td></tr>
+<tr><td>Data model</td><td>Ma'lumotlar bazasida qaysi ma'lumot qaysi joyda saqlanishi</td><td>Shkafning qaysi javoniga nima qo'yilishi</td></tr>
+<tr><td>Role matrix</td><td>Kim qaysi ekran va ma'lumotga qanday darajada kira olishini ko'rsatuvchi jadval</td><td>Kimda qaysi xona va seyf kaliti bor</td></tr>
+<tr><td>Acceptance criteria</td><td>Funksiya «tayyor» deyilishi uchun shartlar</td><td>Xona bitgan deyish uchun: o'nta rozetka, ishlaydigan jihozlar</td></tr>
+</tbody>
+</table></div>
+<ul class="dash">
+<li>User Flow misoli: to'lov dasturida pul o'tkazish — «Perevesti» bosiladi, karta yoki raqam kiritiladi, summa yoziladi, tasdiqlanadi; har bir ekran va qadam yozib chiqiladi.</li>
+<li>Acceptance criteria misoli: to'lov amalga oshganini bankdan «pul o'tdi» xabari kelishi bilan bilamiz. Bu bo'lmasa ish hech qachon tugamaydi.</li>
+<li>Qabul mezoni yo'qligi xatoga olib keladi: radiator o'rnatilganda parda qorayib ketmasligi talab qilinmagan, natijada muammo chiqqan. AI bunday mezonlarni shakllantirishga yordam beradi, lekin asosiylarini o'zingiz yozishingiz kerak.</li>
+<li>Bu hujjatlarga chuqurroq agentlar tayyor bo'lgandan keyin qaytiladi.</li>
+</ul>
+  </section>
+
+  <section id="s11">
+    <p class="eyebrow"><span class="sq"></span>11 — BPMN</p>
+    <h2 class="head">BPMN: biznes jarayon xaritasi</h2>
+<p>BPMN (Business Process Model and Notation) — biznes jarayonlari ketma-ketligini chizish tili. Chizgandan keyin bitta ishni necha marta takrorlayotganingiz ko'rinadi.</p>
+<div class="callout"><span class="lbl">Misol</span>Omborga yem kelganda ma'lumot avval nakladnoyga, keyin daftarga, keyin Excel'ga, keyin buxgalter Excel'iga qayta yoziladi: to'rt kishi bitta ma'lumotni olti-sakkiz marta yozadi. Qabul qilgan odam bir marta kiritsa, qolganini tizim o'zi hisoblab chiqaradi. Bu oddiy mexanik ish; chizma bo'lmagani uchun bu yo'qotish ko'rinmagan.</div>
+<ul class="dash">
+<li>Chizma jarayonni burgut nigohi bilan ko'rishga yordam beradi; uni har 3–6 oyda qayta ko'rib chiqish kerak, chunki yangiliklar har kuni chiqadi.</li>
+<li>Har bir ish qadamlardan iborat (hatto choy damlash ham). Qadamlarga ajratilganda samarasiz joylar topiladi.</li>
+<li>Korxonaga kirganda hamma bo'limlarni qamrab olamiz (audit); har korxonada muammo boshqacha.</li>
+</ul>
+<h3 class="sub">Asosiy belgilar</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Belgi</th><th>Ma'nosi</th></tr></thead>
+<tbody>
+<tr><td>Yashil doira</td><td>Jarayon boshlanishi (start)</td></tr>
+<tr><td>Qizil doira</td><td>Jarayon tugashi (stop)</td></tr>
+<tr><td>To'rtburchak blok</td><td>Bitta harakat; tepasida mas'ul yoziladi</td></tr>
+<tr><td>Romb</td><td>Qaror/ssenariy tarmoqlanishi: har bir yo'lning shartini yozing</td></tr>
+<tr><td>Takrorlanuvchi strelka (loop)</td><td>Jarayon oldingi qadamga qaytadi</td></tr>
+<tr><td>Pool (basseyn, bo'lim yo'lagi)</td><td>Har bir bo'lim uchun alohida rangli yo'lak</td></tr>
+</tbody>
+</table></div>
+<p>Romb misoli: mijozga telefon qilinadi. Ko'tarsa — «bugun» yoki «boshqa kun» tarmoqlari bor; ko'tarmasa — tizim ertangi rejaga avtomatik qo'shadi va takrorlanadi. Pool'larni ta'minot, ombor, sotuv, kassa kabi bo'limlar bo'yicha ranglarga bo'lib chiziladi.</p>
+  </section>
+
+  <section id="s12">
+    <p class="eyebrow"><span class="sq"></span>12 — BPMN qoidalari</p>
+    <h2 class="head">BPMN chizish qoidalari</h2>
+<ol class="num">
+<li><strong>Bir blok — bitta harakat, ichida fe'l bo'lishi shart.</strong> «Magazin», «Hisobot» deb yozilmaydi; «Magazinga borish», «Hisobotni direktorga Telegram orqali jo'natish» deb yoziladi. «O'lchash, yozish va jo'natish» ham xato: bu uch alohida blok.</li>
+<li><strong>Aniq, konkret yozing, umumiy gap emas.</strong> «Zakazni ko'rib chiqish» yoki «omborni boshqarish» noto'g'ri (ichida o'nlab qadam bor). To'g'risi: «Chet eldagi ta'minotchiga pul jo'natish», «A blokdagi mahsulotlarni inventarizatsiya uchun sanash».</li>
+<li><strong>Har jarayon yashil startdan boshlanib, qizil stopga borishi shart.</strong> Jarayon o'rtada tugashi ham mumkin, lekin tugash nuqtasi ko'rsatilsin.</li>
+</ol>
+<div class="callout"><span class="lbl">Nega bu muhim</span>Bu chizmalarning maqsadi — avvalo jarayonni o'zingiz tushunish, xatolarni ko'rish va keyin AI'ga berganingizda u kerakli natijani chiqarishi. Umumiy yozilgan blokni AI tushunmaydi.</div>
+<ul class="dash">
+<li>Hozirgi holat va kerakli holat uchun ikkita chizma chiziladi (A nuqta — hozirgi, B nuqta — natijada qanday bo'lishi kerak).</li>
+<li>Chizmada IT yordamida optimallashtirish mumkin bo'lgan joylar belgilanadi; ularning ichiga chuqur kirish kerak. IT'ga aloqasi yo'q qadamni batafsil yozish shart emas.</li>
+<li>Tayyorgarlik qadamlari (masalan, suhbat savollarini oldindan tayyorlab qo'yish) jarayon boshlanishidan oldin turishi kerak, o'rtada emas.</li>
+</ul>
+<p>Natija misoli: yukni hisoblash va mijozga taklif tayyorlash 4–5 soat olardi; agentga berilgandan keyin 15 daqiqaga tushdi, xodimga faqat tasdiqlash qoldi (darsda keltirilgan misol).</p>
+  </section>
+
+  <section id="s13">
+    <p class="eyebrow"><span class="sq"></span>13 — FigJam amaliyoti</p>
+    <h2 class="head">FigJam'da jarayonni qo'lda chizish</h2>
+<p>Qo'lda chizish tushunishni oshiradi (bolaga o'yinchoq berilgani kabi): keyin AI bilan chizish osonlashadi.</p>
+<ol class="num">
+<li>figma.com'ga kiring, «All files» (Все файлы) bo'limida o'ng yuqoridagi «Create» → FigJam bosiladi. Miro'ning pullisi bo'lsa, uni ham ishlatsa bo'ladi; bepul Miro'da PDF eksporti cheklangan bo'lishi mumkin, FigJam'da esa belgilab PDF qilib chiqarsa bo'ladi. PDF kerak, chunki jarayonni hujjat sifatida AI'ga beramiz.</li>
+<li>Pastki paneldan to'rtburchak va doira shaklini oling. Birinchi bo'limga uzun to'rtburchak (basseyn) yasang; nusxalash uchun shaklni belgilab Command+D (Windows'da Ctrl+D), yoki Option bilan sudrab nusxalash.</li>
+<li>Har bir bo'limni alohida rangga bo'yang (har bo'lim — bitta rang). Yumshoqroq ranglarni tanlang, ustiga yozilgan matn yaxshi ko'rinadi.</li>
+<li>Bo'lim shaklini qulflang (lock), shunda ustiga blok qo'yganda u surilib ketmaydi.</li>
+<li>Yashil doira — start, qizil doira — stop. Bloklarni oq to'rtburchaklar bilan qo'ying; shrift hajmini (Small/Large) moslang.</li>
+<li>Bloklarni strelkalar bilan ulang: to'rtburchakni tanlab, chetidan strelka chiqaring.</li>
+<li>Tugagach jarayonni PDF qilib eksport qiling.</li>
+</ol>
+<h3 class="sub">Muhokama misoli: ishga olish jarayoni</h3>
+<ul class="dash">
+<li>Birinchi blok: bo'lim boshlig'i vakansiya ochadi (kerakli tizimda). Keyingisi: HR'ga ariza tushadi; arizani o'rganish; qayerda qidirish kerak platformalar ro'yxatini tuzish; har bir platforma uchun e'lon yozish; kelgan nomzodlarni bir oqimga yo'naltirish; saralash; suhbatga chaqirish; tanlash.</li>
+<li>Ko'rsatilgan xato: «Arizani ko'rib chiqish» umumiy gap — uning ichini ham qadamlarga ochish kerak (agar IT'ga aloqador bo'lsa). Suhbat savollari tayyorlash qadami esa jarayon boshiga qo'yilishi kerak edi.</li>
+<li>Vaqt: amalda bitta jarayonni to'liq va chuqur chizish bir sutka ketishi mumkin; amaliyotda yarim soat/15 daqiqa berildi. Ko'pchilikda chizish jarayonida optimallashtirish nuqtalari ko'payib ketdi.</li>
+</ul>
+  </section>
+
+  <section id="s14">
+    <p class="eyebrow"><span class="sq"></span>14 — Ovoz bilan kiritish va BPMN skill</p>
+    <h2 class="head">Ovoz bilan kiritish va BPMN skill</h2>
+<ul class="dash">
+<li>Yozishdan ko'ra gapirish taxminan 5 baravar tezroq. O'zbek tilida Google Gemini dasturini (kompyuter uchun) o'rnating: mikrofon tugmasini bosing, gapiring, to'xtatib matnga aylantiring. Qaysi dasturda bo'lsangiz ham matn kiritib beradi (audio Google serverlariga yuboriladi).</li>
+<li>Rus va ingliz tilida ishlaydiganlar uchun «Vowen» nomli dastur bor (transkriptda shunday atalgan — tekshiring). Telefonda Google klaviaturasi ovozi hozircha o'zbek tilini qo'llamaydi.</li>
+<li>Claude'ning o'zi o'zbekcha audioni to'g'ri tushunmaydi, shuning uchun matnga aylantirishni alohida dastur bilan qiling.</li>
+<li>Ish tartibi: jarayonni ovoz bilan batafsil tushuntiring → matnni Gemini'dan oling → Claude Code'ga qo'yib «BPMN skill'ni ishlatib shu jarayonni chizib ber» deng → «bu yerni to'g'irla, bundan keyin bu bo'lsin» deb og'zaki tuzating.</li>
+<li>Bitta jarayonni to'liq tushuntiring; o'nta vazifani birdaniga emas.</li>
+<li>BPMN va Excalidraw chizadigan tayyor skill'lar bor: transkript yoki tavsif berilsa, o'zi chizib beradi. Dars davomida ikkita tayyor skill'ni zip fayl va matn sifatida Claude Code'ga o'rnatish ko'rsatildi (zip'ni ochmasdan Claude'ga berib xavfsizligini tekshirtirish mumkin).</li>
+</ul>
+<div class="callout"><span class="lbl">Boshqa maslahatlar</span>PlanOnly kabi ichki skill rejalashtirish vazifalarini parallel agentlarga bo'lib, har birini mos model (Opus, Sonnet, Haiku) bilan bajartiradi — bu keyingi darslarda ko'riladi (tekshiring). Kodni yozishdan oldin alohida chuqurroq tadqiqot (research) qildirish tavsiya etildi. Yuz tanish va turniketlar kabi apparat masalalarida tajribali tashkilotlardan so'rash kerak.</div>
+  </section>
+
+  <section id="s15">
+    <p class="eyebrow"><span class="sq"></span>15 — Uy ishi</p>
+    <h2 class="head">★ Uy ishi</h2>
+<ol class="num">
+<li>Oldingi darsda yozilgan har bir vazifani (ro'yxatingizdagi hammasini) BPMN chizmasiga aylantirib keling.</li>
+<li>Har bir jarayon uchun ikkita chizma: hozirgi holat (A nuqta) va kerakli natija (B nuqta). Katta jarayon bo'lsa, katta chizma yoki bir nechta alohida chizma bo'lishi mumkin.</li>
+<li>Qo'lda chizilganlarini FigJam'da, tayyor BPMN skill va ovozli kiritish yordamida tezlashtirib bajarish mumkin. Tayyor chizmalar PDF ko'rinishida keyingi darsda agentga topshiriladi.</li>
+<li>Savol bo'lsa, kuratorlardan so'rang. Keyingi darsgacha hamma vazifalar tayyor bo'lishi kerak.</li>
+</ol>
+  </section>
+
+  <section id="gloss">
+    <p class="eyebrow"><span class="sq"></span>§ — Atamalar</p>
+    <h2 class="head">Glossariy</h2>
+    <dl class="gloss">
+      <div class="gitem"><dt>Prompt</dt><dd>AI'ga beriladigan savol yoki topshiriq; ma'lumotni aniq yetkazish usuli</dd></div>
+      <div class="gitem"><dt>Rol (prompt'da)</dt><dd>AI kim bo'lib ishlashini aniq kasb, tajriba, soha va geografiya bilan belgilash</dd></div>
+      <div class="gitem"><dt>Kontekst</dt><dd>AI sizning vaziyatingizni tushunishi uchun beriladigan ma'lumot: kim siz, kompaniya, auditoriya, og'riqlar</dd></div>
+      <div class="gitem"><dt>Claude Projects</dt><dd>Chat ichidagi alohida muhit: doimiy instruksiya va fayllar bilan</dd></div>
+      <div class="gitem"><dt>Claude Code</dt><dd>Kompyuterdagi fayllar va papka ichida ishlaydigan AI muhiti (chatdan farqli o'laroq lokal)</dd></div>
+      <div class="gitem"><dt>Skill</dt><dd>AI'ga o'rnatiladigan tayyor instruksiya yoki ko'nikma</dd></div>
+      <div class="gitem"><dt>Plagin</dt><dd>Bir nechta skill'dan iborat to'plam</dd></div>
+      <div class="gitem"><dt>Konnektor</dt><dd>AI'ni tashqi tizimga (Notion, Gmail, Sheets va boshqalar) ulaydigan tayyor ulanish</dd></div>
+      <div class="gitem"><dt>Token</dt><dd>AI hisob-kitobidagi o'lchov birligi; taxminan 4 belgi</dd></div>
+      <div class="gitem"><dt>Effort</dt><dd>AI qanchalik chuqur o'ylashini belgilaydigan daraja (High, Medium)</dd></div>
+      <div class="gitem"><dt>Bypass permissions</dt><dd>Tasdiq so'ramasdan ishlaydigan rejim; faqat papka bilan cheklab ishlatiladi</dd></div>
+      <div class="gitem"><dt>API</dt><dd>Token uchun to'lanadigan ulanish usuli; obunadan farqli o'laroq mahsulot qurish uchun</dd></div>
+      <div class="gitem"><dt>Onepager</dt><dd>Loyihaning umumiy texnik vazifa hujjati</dd></div>
+      <div class="gitem"><dt>Screen Map</dt><dd>Dasturning har bir ekrani tavsifi</dd></div>
+      <div class="gitem"><dt>User Flow</dt><dd>Foydalanuvchi maqsadga erishish yo'lidagi ekranlar va qadamlar ketma-ketligi</dd></div>
+      <div class="gitem"><dt>Data model</dt><dd>Ma'lumotlar bazasida ma'lumotlar qanday joylashishi rejasi</dd></div>
+      <div class="gitem"><dt>Role matrix</dt><dd>Kimga qaysi darajada kirish ruxsati berilishi jadvali</dd></div>
+      <div class="gitem"><dt>Acceptance criteria</dt><dd>Funksiya tayyor deyilishi uchun shartlar</dd></div>
+      <div class="gitem"><dt>BPMN</dt><dd>Biznes jarayonlarini chizish uchun standart belgilar tili</dd></div>
+      <div class="gitem"><dt>Pool (basseyn)</dt><dd>BPMN'da bo'lim uchun alohida rangli yo'lak</dd></div>
+      <div class="gitem"><dt>Parametrlash (kontentda)</dt><dd>Qaysi kontent nega ko'proq ko'rilayotganini kuzatib, shunga moslab chiqarish usuli</dd></div>
+    </dl>
+  </section>
+
+  <section id="progs">
+    <p class="eyebrow"><span class="sq"></span>§ — Ma'lumotnoma</p>
+    <h2 class="head">Vositalar va tizimlar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nom</th><th>Turi</th><th>Darsda vazifasi</th><th>Havola</th></tr></thead>
+        <tbody>
+          <tr><td>Claude (Projects)</td><td>AI chat</td><td>Prompt yaratuvchi loyiha va instruksiya</td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td></tr>
+          <tr><td>Claude Code</td><td>AI muhiti (kompyuterda)</td><td>Skill'lar, papka bilan ishlash, BPMN chizdirish</td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td></tr>
+          <tr><td>Hermes</td><td>Agent platformasi</td><td>Agentlar va xotira uchun keyingi darslarda; tekshiring</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>FigJam (Figma)</td><td>Onlayn doska</td><td>BPMN chizmani qo'lda chizish va PDF eksport</td><td><a href="https://www.figma.com" target="_blank" rel="noopener">www.figma.com</a></td></tr>
+          <tr><td>Miro</td><td>Onlayn doska</td><td>FigJam'ga o'xshash alternativa; bepul tarifda eksport cheklangan bo'lishi mumkin</td><td><a href="https://miro.com" target="_blank" rel="noopener">miro.com</a></td></tr>
+          <tr><td>Google Gemini (dastur)</td><td>AI + ovoz</td><td>O'zbekcha ovozni matnga aylantirish</td><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td></tr>
+          <tr><td>Vowen</td><td>Ovozli kiritish dasturi</td><td>Rus va ingliz tilida gapirib yozish; nomi transkriptdagidek, tekshiring</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>BPMN va Excalidraw skill'lari</td><td>Claude skill</td><td>Jarayonni tavsif asosida chizib berish</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>PlanOnly skill</td><td>Ichki skill</td><td>Vazifalarni parallel agentlarga bo'lish; tekshiring</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Payme</td><td>To'lov ilovasi</td><td>User Flow misoli sifatida</td><td><a href="https://payme.uz" target="_blank" rel="noopener">payme.uz</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-3);font-size:14px">Model nomlari, versiyalari, narxlar, limitlar va foizlar darsda aytilganicha yozildi — tekshiring.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="fnote">Kiritilmadi: ishtirokchilarning ismlari, kompaniyalari va shaxsiy/biznes ma'lumotlari, startap va grant summalari, norasmiy suhbatlar, tanaffus va xona tashkiliy gaplari, texnik nosozliklar, reklama va video demo chekinishlari, siyosiy mavzudagi chekinish. Uy ishi berildi (oxirgi bo'lim). Transkript to'liq: oxirgi vaqt belgisi 02:41:50 (audio 02:42:20). Ikki qisqa oraliqda (01:38:56–01:41:17 va 02:20:21–02:22:28) ishtirokchilar mustaqil ishlagani uchun matn kam; 02:00–02:15 oralig'ida ham amaliy ish bo'lgani uchun asosan xona gaplari.</p>
+  <p class="sig">AI 365 1.0 · 03-dars · Konspekt</p>
+</footer>
+<button class="totop" id="totop" aria-label="Tepaga qaytish">&#8593;</button>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('.toc-grid a[href^="#"]'));
+  var targets = links.map(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));return el?{a:a,el:el}:null;}).filter(Boolean);
+  var docEl = document.documentElement;
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); }
+    });
+  });
+  function onScroll(){
+    var st = window.pageYOffset || docEl.scrollTop || 0;
+    var sh = (docEl.scrollHeight - window.innerHeight) || 1;
+    if(progress) progress.style.width = Math.max(0, Math.min(100, st/sh*100)) + '%';
+    if(totop) totop.classList.toggle('show', st > 400);
+    var threshold = (window.innerHeight || docEl.clientHeight) * 0.30, cur = null;
+    targets.forEach(function(o){ if(o.el.getBoundingClientRect().top <= threshold) cur = o; });
+    links.forEach(function(a){ a.classList.toggle('active', !!cur && a === cur.a); });
+  }
+  if(totop) totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce?'auto':'smooth'}); });
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

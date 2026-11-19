@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 365 1.0 — 01-dars Konspekti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1F3EF;
+    --surface:#FBFBF9;
+    --surface-2:#EDEFE9;
+    --ink:#15181A;
+    --ink-2:#565B60;
+    --ink-3:#83888C;
+    --line:#DBDDD5;
+    --accent:#14615C;
+    --accent-deep:#0B3B38;
+    --accent-soft:#DCEAE6;
+    --signal:#B87A22;
+    --signal-soft:#F3E7CE;
+    --warn:#A23E2A;
+    --code-bg:#E9EBE4;
+    --radius:14px;
+    --maxw:880px;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(26px,6vw,64px)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(20,97,92,.14), transparent 60%),
+      linear-gradient(180deg,#12403C 0%, #0E3633 100%);
+    color:#EAF1EE;
+    border-bottom:1px solid #0B2B29;
+  }
+  .hero .wrap{padding-top:58px;padding-bottom:52px}
+  .hero-grid{
+    position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:linear-gradient(#EAF1EE 1px,transparent 1px),linear-gradient(90deg,#EAF1EE 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(180deg,transparent,black 40%,transparent);
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:#7FC7BD;display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:#7FC7BD;display:inline-block}
+  h1.title{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.02;
+    font-size:clamp(2.4rem,7vw,4rem);margin:0 0 .35em;position:relative;color:#F4F8F6;
+  }
+  h1.title .accent{color:#8FD2C8}
+  .lede{
+    font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:44ch;color:#CDDDD8;margin:0 0 30px;position:relative;
+  }
+  .formula-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;margin-bottom:30px}
+  .chip{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    padding:7px 12px;border:1px solid rgba(143,210,200,.4);border-radius:999px;color:#CFE7E1;
+    background:rgba(143,210,200,.06);
+  }
+  .chip .plus{color:#8FD2C8;margin-right:8px}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0;position:relative;
+    border-top:1px solid rgba(234,241,238,.16);
+  }
+  .meta div{
+    padding:16px 26px 4px 0;margin-right:26px;
+  }
+  .meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6FB6AC}
+  .meta dd{margin:4px 0 0;font-family:var(--disp);font-weight:500;font-size:1.02rem;color:#EAF1EE}
+
+  /* ---------- CONTENTS ---------- */
+  .toc{padding-top:46px;padding-bottom:8px}
+  .toc h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;font-weight:500}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line)}
+  .toc-grid a{
+    display:flex;gap:14px;align-items:baseline;padding:15px 18px;background:var(--surface);
+    color:var(--ink);text-decoration:none;transition:background .18s,color .18s;
+  }
+  .toc-grid a:hover{background:var(--accent-soft);color:var(--accent-deep)}
+  .toc-grid a .n{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:24px}
+  .toc-grid a .t{font-size:15px;line-height:1.35}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding:20px 0 10px}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .sq{width:8px;height:8px;background:var(--accent);border-radius:2px;display:inline-block}
+  h2.head{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.015em;line-height:1.08;
+    font-size:clamp(1.5rem,4vw,2.05rem);margin:0 0 .55em;
+  }
+  h3.sub{font-family:var(--disp);font-weight:500;font-size:1.16rem;margin:34px 0 12px;letter-spacing:-.01em}
+  p{margin:0 0 15px}
+  a.inline{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:rgba(20,97,92,.4)}
+  a.inline:hover{text-decoration-color:var(--accent)}
+  strong{font-weight:700;color:var(--ink)}
+  em{font-style:italic;color:var(--ink-2)}
+
+  ul,ol{margin:0 0 16px;padding-left:0;list-style:none}
+  li{position:relative;padding-left:26px;margin-bottom:10px}
+  ul.dash li::before{content:"";position:absolute;left:2px;top:.72em;width:11px;height:1.5px;background:var(--accent)}
+  ol.num{counter-reset:o}
+  ol.num li{counter-increment:o;padding-left:34px}
+  ol.num li::before{
+    content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.05em;
+    font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--accent-soft);
+    border-radius:6px;padding:2px 5px;background:var(--accent-soft);
+  }
+  li ul{margin-top:10px}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--signal);
+    border-radius:10px;padding:16px 18px;margin:20px 0;font-size:15.5px;color:var(--ink-2);
+  }
+  .callout strong{color:var(--ink)}
+  .callout .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:6px}
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:2px 6px;border-radius:5px;color:var(--accent-deep)}
+
+  /* ---------- TABLES ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:22px 0;background:var(--surface);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+  thead th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;
+    text-align:left;color:var(--accent-deep);background:var(--accent-soft);
+    padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(20,97,92,.025)}
+  tbody td:first-child{font-weight:600;color:var(--ink)}
+  td .muted{color:var(--ink-3);font-size:13.5px}
+  td a{color:var(--accent-deep);font-family:var(--mono);font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(20,97,92,.35);word-break:break-all}
+  td a:hover{border-color:var(--accent)}
+  .badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .b-hi{background:#F4DED8;color:var(--warn)}
+  .b-mid{background:var(--signal-soft);color:var(--signal)}
+  .b-lo{background:var(--accent-soft);color:var(--accent-deep)}
+
+  /* ---------- SIGNATURE: FORMULA ---------- */
+  .formula{margin:26px 0 8px;display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .frow{
+    display:grid;grid-template-columns:56px 1fr;background:var(--surface);
+    transition:background .18s;
+  }
+  .frow:hover{background:var(--accent-soft)}
+  .frow .fn{
+    font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);
+    background:rgba(20,97,92,.05);
+  }
+  .fbody{padding:16px 18px}
+  .fbody .fname{font-family:var(--disp);font-weight:700;font-size:1.08rem;margin-bottom:3px}
+  .fbody .fname span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-3);margin-left:8px;letter-spacing:.04em}
+  .fbody .fdesc{font-size:15px;color:var(--ink-2);margin-bottom:9px}
+  .fbody .fex{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);padding:9px 12px;border-radius:8px;color:var(--accent-deep);line-height:1.5}
+
+  /* ---------- GLOSSARY ---------- */
+  .gloss{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:22px 0}
+  .gitem{background:var(--surface);padding:14px 18px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:baseline}
+  .gitem dt{font-family:var(--disp);font-weight:500;color:var(--accent-deep);font-size:15.5px}
+  .gitem dd{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 60px;color:var(--ink-3);font-size:13.5px}
+  footer .fnote{font-style:italic;line-height:1.6;max-width:60ch}
+  footer .sig{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;color:var(--accent)}
+
+  /* ---------- ANIM ---------- */
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.06s}.fade.d2{animation-delay:.12s}.fade.d3{animation-delay:.18s}.fade.d4{animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .toc-grid{grid-template-columns:1fr}
+    .meta div{width:50%;margin-right:0;padding-right:16px}
+    .gitem{grid-template-columns:1fr;gap:4px}
+    .gitem dt{font-size:15px}
+    .frow{grid-template-columns:46px 1fr}
+    .hero .wrap{padding-top:44px;padding-bottom:40px}
+  }
+
+  /* --- interaktivlik qo'shimchalari --- */
+  main section{scroll-margin-top:20px}
+  .toc-grid a.active{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .08s linear}
+  .totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent-deep);font-family:var(--disp);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  .totop:hover{background:var(--accent-soft)}
+  @media (prefers-reduced-motion:reduce){.progress,.totop{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker fade">AI 365 1.0 · Konspekt</div>
+    <h1 class="title fade d1">Muammodan <span class="accent">birinchi dasturgacha</span></h1>
+    <p class="lede fade d2">Kurs qoidalari, avtomatlashtirish uchun muammoni raqamlarda tanlash, dastur qanday tuzilgani va Google AI Studio'da birinchi MVP. Oxirida kundalik ish uchun AI vositalari.</p>
+
+    <div class="formula-chips fade d2" aria-label="Mavzular">
+      <span class="chip">AI darajalari</span>
+      <span class="chip"><span class="plus">·</span>A nuqta → B nuqta</span>
+      <span class="chip"><span class="plus">·</span>TZ → screen map → MVP</span>
+      <span class="chip"><span class="plus">·</span>NotebookLM</span>
+      <span class="chip"><span class="plus">·</span>AI vositalari</span>
+    </div>
+
+    <dl class="meta fade d3">
+      <div><dt>Dars</dt><dd>№ 01</dd></div>
+      <div><dt>Mavzu</dt><dd>Kirish va birinchi MVP</dd></div>
+      <div><dt>Format</dt><dd>Oflayn, nazariya + amaliyot</dd></div>
+      <div><dt>Til</dt><dd>O‘zbekcha</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="wrap toc">
+  <h2>Mundarija</h2>
+  <div class="toc-grid">
+    <a href="#s1"><span class="n">01</span><span class="t">AI'dan foydalanishning 3 darajasi va kurs rejasi</span></a>
+    <a href="#s2"><span class="n">02</span><span class="t">Kurs qoidalari va o'qish tamoyillari</span></a>
+    <a href="#s3"><span class="n">03</span><span class="t">Avtomatlashtirish uchun muammoni tanlash: A nuqta va B nuqta</span></a>
+    <a href="#s4"><span class="n">04</span><span class="t">AI sizning darajangizda ishlaydi: aniq fikr va prompt</span></a>
+    <a href="#s5"><span class="n">05</span><span class="t">Dastur qanday tuzilgan: aysberg va oshxona o'xshatishi</span></a>
+    <a href="#s6"><span class="n">06</span><span class="t">Dastur yasash qadamlari: qoralamadan MVP gacha</span></a>
+    <a href="#s7"><span class="n">07</span><span class="t">Amaliyot: Google AI Studio'da MVP qurish</span></a>
+    <a href="#s8"><span class="n">08</span><span class="t">Kelajak bashorati: shaxsiy assistentlar va agentlar ierarxiyasi</span></a>
+    <a href="#s9"><span class="n">09</span><span class="t">Sun'iy intellekt turlari va NotebookLM</span></a>
+    <a href="#s10"><span class="n">10</span><span class="t">Ovoz bilan yozish: Gemini va Voven</span></a>
+    <a href="#s11"><span class="n">11</span><span class="t">Kundalik ish va diqqat uchun vositalar</span></a>
+    <a href="#uy"><span class="n">★</span><span class="t">Uy ishi</span></a>
+    <a href="#gloss"><span class="n">§</span><span class="t">Glossariy</span></a>
+    <a href="#progs"><span class="n">§</span><span class="t">Vositalar jadvali</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="s1">
+    <p class="eyebrow"><span class="sq"></span>01 — AI darajalari</p>
+    <h2 class="head">AI'dan foydalanishning 3 darajasi va kurs rejasi</h2>
+<p>Darsda sun'iy intellektdan foydalanishning uch darajasi ajratildi. Kursning maqsadi uchinchi darajaga, ya'ni agentlarga chiqish.</p>
+<div class="table-wrap"><table><thead><tr><th>Daraja</th><th>Qanday ishlatiladi</th><th>Misol</th></tr></thead><tbody>
+<tr><td>1. Google darajasi</td><td>Savol beriladi, javob olinadi</td><td>"Amir Temur qachon tug'ilgan?", "Muzlatgichdagi mahsulotdan nima pishiraman?"</td></tr>
+<tr><td>2. Yordamchi (co-work) darajasi</td><td>Hujjat, hisobot, Excel kabi tartibsiz ma'lumot tashlanadi, AI undan prezentatsiya yoki hisobot chiqaradi</td><td>Kurs qatnashchilarining ko'pchiligi shu darajada</td></tr>
+<tr><td>3. Agent darajasi</td><td>Agent vazifani <strong>sizsiz, uzluksiz</strong> bajaradi</td><td>8-dars oxirigacha har kim o'z ishi yoki biznesi uchun bir nechta agent yasaydi</td></tr>
+</tbody></table></div>
+<h3 class="sub">8 darslik reja</h3>
+<ol class="num">
+<li><strong>1-dars:</strong> tanishuv, qoidalar, tez dastur yasash, AI vositalari.</li>
+<li><strong>2-dars:</strong> xavfsizlik va AI asoslari.</li>
+<li><strong>3-dars:</strong> avtomatlashtirish asoslari.</li>
+<li><strong>4-dars:</strong> o'z qo'limiz bilan dastur yasash va uni serverga qo'yish asoslari (texnik ko'nikmasiz).</li>
+<li><strong>5–7-darslar:</strong> agentni birga yasash. Har bir qatnashchida agent bo'lishi shart.</li>
+<li><strong>8-dars:</strong> agentni biznes jarayoniga joriy qilish, natijalarni taqdim etish va tahlil (razbor).</li>
+</ol>
+<div class="callout"><span class="lbl">Muhim</span>Darsning taxminan 50% qismi nazariya, 50% qismi amaliyot. Qatnashchilar turli sohadan bo'lgani uchun dars hammaga 100% mos kelmaydi: kimgadir 40%, kimgadir 80% to'g'ri keladi. Kutilmalarni oldindan shunga moslang.</div>
+  </section>
+  <section id="s2">
+    <p class="eyebrow"><span class="sq"></span>02 — Qoidalar</p>
+    <h2 class="head">Kurs qoidalari va o'qish tamoyillari</h2>
+<p><strong>Muvaffaqiyat uchburchagi.</strong> Telebashnya uch oyoqda turganidek, kurs ham uch tayanchga suyanadi: <em>nazariya</em>, <em>amaliyot</em> va <em>teskari aloqa</em> (savol berish). Bittasi bo'lmasa, natija yiqiladi.</p>
+<ul class="dash">
+<li><strong>O'quvchi rejimini yoqing.</strong> "Men hammasini bilaman" yondashuvi suvga to'la kosaga o'xshaydi: unga hech narsa sig'maydi. "Men hech narsani bilmayman" rejimida kosaga suv quyiladi.</li>
+<li><strong>Qiziquvchanlik.</strong> "Nega?" deb so'rashni o'rganing. Har kimda AI bilan o'z muomala uslubi shakllanadi.</li>
+<li><strong>Savol berish tartibi:</strong> avval AI'ning o'zidan so'rang (u sizning tilingiz va saviyangizga moslab tushuntiradi) → vaqt ko'p ketsa, kuratorga → u ham hal qilolmasa, ustozga.</li>
+<li><strong>24 soat qoidasi.</strong> Yangi ma'lumotning katta qismi 15 daqiqada, ~90% qismi 24 soatda esdan chiqadi (darsda aytilgan raqam, tekshiring). O'rganganingizni 24 soat ichida amalda qo'llang.</li>
+<li><strong>Parkinson qonuni.</strong> Ko'pchilik ishni deadline yaqinlashganda qiladi. Shunga yo'l qo'ymaslik uchun mavzu "issiq"ligida bajaring.</li>
+<li><strong>Konspekt yozing.</strong> Miya ma'lumot saqlash uchun emas, qaror qabul qilish uchun. Yozilmagan narsa esdan chiqadi; miya bo'sh bo'lsa, ijod qilish oson.</li>
+<li><strong>Uy ishi majburiy</strong>, darsga vaqtida kelish ham. Uy ishlari guruhdagi alohida mavzuda topshiriladi: hamma bir-biridan andoza va g'oya oladi.</li>
+<li><strong>Omonatdorlik.</strong> Darslarni oila a'zolari yoki jamoaga ko'rsatish mumkin, lekin tarqatish mumkin emas.</li>
+<li><strong>Telefon.</strong> Ovozsiz rejimda turadi; kerak bo'lsa ruxsat so'ramasdan chiqib gaplashib kelinadi, kirayotganda ham shunday.</li>
+</ul>
+<div class="callout"><span class="lbl">Mas'uliyat shartnomasi</span>Har bir qatnashchi uy ishini qilmasa yoki kech kelsa, o'zi uchun "achinadigan" jazoni o'zi tanlaydi: masalan, o'z xizmatini bir kishiga tekin ko'rsatish, mashq yoki jarima. Bu shartnomaga yoziladi. Natija 50% ustozga, 50% qatnashchiga bog'liq.</div>
+  </section>
+  <section id="s3">
+    <p class="eyebrow"><span class="sq"></span>03 — Muammo tanlash</p>
+    <h2 class="head">Avtomatlashtirish uchun muammoni tanlash: A nuqta va B nuqta</h2>
+<p>Dastur yoki agent yasashdan oldin <strong>kamida 5 ta muammo</strong> yoziladi. Ular uch joydan olinadi: shaxsiy hayot, kompaniya yoki biznes, uzoq yillik startap g'oyasi.</p>
+<h3 class="sub">AI'ga topshirsa bo'ladigan ishlar belgisi</h3>
+<ol class="num">
+<li>Tez-tez takrorlanadi.</li>
+<li>Qo'lda bajariladi (odamlarga yozish, hisob-kitob, hisobot uchun ma'lumot yig'ish).</li>
+<li>Ko'p vaqt oladi.</li>
+<li>Tez esdan chiqadi (masalan, sotuvda 100 ta murojaatdan 80 tasi javobsiz qoladi).</li>
+<li>Ko'p xato qilinadi.</li>
+</ol>
+<p>Oddiy tekshiruv: <em>bu ishni yoningizdagi yordamchiga topshira olasizmi?</em> Agar ha bo'lsa, katta ehtimol bilan AI agentga ham topshirsa bo'ladi.</p>
+<h3 class="sub">Muammoni chuqurlashtirish</h3>
+<ol class="num">
+<li><strong>Kim uchun?</strong> O'zingizmi, xodimmi, mijozmi, qaysi bo'lim?</li>
+<li><strong>A nuqta, raqamlarda:</strong> hozir qancha vaqt, pul yoki xato ketyapti. "Hisobotga vaqtni tejamoqchiman" degani umumiy gap; "kuniga 4 soat ketyapti" degani o'lchanadigan gap.</li>
+<li><strong>B nuqta, raqamlarda:</strong> ideal holatda nima bo'lishi kerak.</li>
+</ol>
+<div class="callout"><span class="lbl">Nega raqamlar</span>Agentni qo'ygandan keyin natijani o'lchash kerak. Darsda aytilishicha, so'rovlarda kompaniyalarning ~80% qismi AI'ni nima uchun qo'yganini bilmaydi va o'lchay olmaydi: AI hype ortidan qilingan xarajatga aylanadi (statistika, tekshiring). A va B nuqta raqamda bo'lsa, foydani isbotlash mumkin.</div>
+<div class="callout"><span class="lbl">Ogohlantirish</span>Agentni boshqarish uchun o'sha sohada <strong>fundamental bilim</strong> kerak. Xodimni darhol AI bilan almashtirishga shoshilmang: "yangisini topmaguncha eskisini yo'qotma". Ko'pincha xodimni qoldirib, AI bilan uning natijasini 10 barobar oshirish foydaliroq. Almashtirish faqat xodim o'smasa va bunga uzoq urinilgandan keyin o'rinli.</div>
+  </section>
+  <section id="s4">
+    <p class="eyebrow"><span class="sq"></span>04 — AI va siz</p>
+    <h2 class="head">AI sizning darajangizda ishlaydi: aniq fikr va prompt</h2>
+<p>Biznes egasining saviyasidan o'tib ketmaganidek, AI ham <strong>foydalanuvchining darajasida</strong> ishlaydi. Undan yaxshi natija olish uchun ikki ko'nikma kerak:</p>
+<ol class="num">
+<li><strong>Savol berishni bilish.</strong> Tavsiya etilgan kitob: "Savol ortidagi savol".</li>
+<li><strong>Fikrni aniq va tiniq ifodalash.</strong> AI telepat emas, fikringizni o'qiy olmaydi. Kontekst va holatni to'liq bering. Adabiyot o'qigan odam fikrini aniqroq ifodalaydi.</li>
+</ol>
+<div class="callout"><span class="lbl">Qoida</span>"Shit in, shit out": tartibsiz narsa kirsa, tartibsiz narsa chiqadi. AI sehrli tayoqcha emas.</div>
+<ul class="dash">
+<li>Hozircha AI yaxshi shifokorga o'xshab simptomlarni o'zi so'rab olmaydi. Shuning uchun nima qildirmoqchi ekaningizni avval o'zingiz tushunishingiz kerak. Buni aylanib o'tish usuli keyingi darslarda o'rganiladi (amaliyotda AI'ga savollarni o'zi berishni buyuramiz, 07-bo'lim).</li>
+<li><strong>Prompt</strong> — AI'ga biror ish qildirish uchun yoziladigan yo'riqnoma. U televizor pultiga o'xshaydi: pult qancha yaxshi ishlasa, natija shuncha yaxshi.</li>
+<li>Dasturlash bilish shart emas. Darsdagi bashorat: kelajakning dasturlash tili ingliz tili, 2030-yilgacha esa ona tilimiz bo'ladi; muhandislarning eng kuchli 10% qismi qoladi (bashorat, tekshiring).</li>
+<li>Bu ko'nikma ofis dasturlarini bilish kabi oddiy talabga aylanadi. Erta kirganlar raqobatda yutadi.</li>
+</ul>
+  </section>
+  <section id="s5">
+    <p class="eyebrow"><span class="sq"></span>05 — Dastur tuzilishi</p>
+    <h2 class="head">Dastur qanday tuzilgan: aysberg va oshxona o'xshatishi</h2>
+<p>Dasturning biz ko'radigan qismi aysbergning faqat ustki qismi. Ichida ko'p komponent bor. Ularni chuqur bilish shart emas, lekin nomini bilish kerak: "dushmanning kimligini bilsang, urishish oson".</p>
+<div class="table-wrap"><table><thead><tr><th>Qism</th><th>Nima</th><th>O'xshatish / misol</th></tr></thead><tbody>
+<tr><td>UX</td><td>Dasturning qulayligi: odam maqsadiga tez yetishi</td><td>Eshik tutqichi va stol balandligi ergonomikaga mos. UX'siz dastur samolyot kabinasiga o'xshaydi</td></tr>
+<tr><td>UI</td><td>Ko'rinish: tugma rangi, animatsiya, o'qiladigan shrift</td><td>"Pardoz-andoz". Birinchi navbatda UX muhim, UI emas</td></tr>
+<tr><td>Backend</td><td>Ko'rinmaydigan orqa qism: ma'lumot to'g'ri joyga, to'g'ri vaqtda borishi, xavfsizligi</td><td>Restoranning oshxonasi. To'lov tugmasi ortida bank, hisob tekshiruvi kabi yuzlab jarayon bor</td></tr>
+<tr><td>Mantiq (logic)</td><td>"Agar falon bo'lsa, falon bo'lsin" (if / then / else) qoidalari</td><td>Kartada mablag' yetmasa, o'tkazma to'xtaydi va qizil xabar chiqadi</td></tr>
+<tr><td>Data baza</td><td>Ma'lumotlar saqlanadigan joy, o'z qoidalari bilan</td><td>Restoran ombori va muzlatgichi</td></tr>
+<tr><td>Publish</td><td>Chop etish: dasturni boshqalarga ochish</td><td>Play Store'ga chiqarish yoki saytni domenga ulash</td></tr>
+</tbody></table></div>
+<div class="callout"><span class="lbl">Masshtab</span>Kursda biz "bir qavatli uy" quramiz: buni muhandissiz o'zimiz qila olamiz. "16 qavatli uy" (santexnika, elektr, zilzilaga chidamlilik) uchun esa muhandislar kerak. Mantiq qismini qisman AI o'zi bizdan so'rab, to'ldiradi.</div>
+  </section>
+  <section id="s6">
+    <p class="eyebrow"><span class="sq"></span>06 — Loyihalash</p>
+    <h2 class="head">Dastur yasash qadamlari: qoralamadan MVP gacha</h2>
+<p>Uy qurishdan oldin chizma chiziladi, u ko'p marta tuzatiladi, keyin smeta (sement, beton, armatura hisobi) chiqariladi. Dastur ham xuddi shunday <strong>reja bilan</strong> boshlanadi. Rejasiz boshlansa, "arralash-randalash"ga ko'p vaqt ketadi va hafsala pir bo'ladi: "AI ishlamas ekan" degan xulosa aslida to'g'ri narsani noto'g'ri ishlatish natijasi.</p>
+<ol class="num">
+<li><strong>Qoralama.</strong> Muammo tartibsiz holda yoziladi.</li>
+<li><strong>Raqamlar.</strong> Kim uchun, A nuqta va B nuqta (03-bo'lim).</li>
+<li><strong>Texnik vazifa (TZ).</strong> Qoralama hujjatga aylantiriladi.</li>
+<li><strong>Screen mapping (ekranlar xaritasi).</strong> Uydagi xonalar kabi dasturdagi oynalar va ularning ierarxiyasi: qayerni bossa qayerga o'tadi. Masalan, to'lov ilovasida "Asosiy", "O'tkazmalar", "To'lov", "Sozlamalar" bo'limlari, har birining ichida yana oynalar.</li>
+<li><strong>User flow (foydalanuvchi yo'li).</strong> Foydalanuvchining har bir maqsadi uchun qadamlar ketma-ketligi.</li>
+<li><strong>MVP.</strong> Oynalar user flow ichiga joylanadi va eng kerakli qismi quriladi.</li>
+</ol>
+<h3 class="sub">User flow misoli: pul o'tkazish</h3>
+<ol class="num">
+<li>Asosiy ekranda turamiz.</li>
+<li>"O'tkazma" bo'limiga o'tamiz.</li>
+<li>Qabul qiluvchini tanlaymiz: karta raqami, kontakt yoki telefon raqami orqali.</li>
+<li>Summani kiritamiz.</li>
+<li>"Jo'natish"ni bosamiz; keyin chekni yuborish, oynani yopish.</li>
+</ol>
+<p>Har bir dasturda bir nechta maqsad bor (o'tkazma, kommunal to'lov, xalqaro o'tkazma) va ularning ichida mikro-flow'lar bo'ladi. Dashboard'da esa har bir rol (rahbar, marketolog, siz) uchun nima ko'rinishi alohida yoziladi.</p>
+<div class="callout"><span class="lbl">MVP</span><strong>Minimum viable product</strong>: minimal ehtiyojni qondiradigan versiya. 100 ta ekranni birdan qursak, hammasi chala chiqadi va soatlab kutamiz. Avval 10 ta ekran bilan bitta muammo hal qilinadi, u qoniqarli darajaga yetkaziladi, keyin keyingi bo'limga o'tiladi.</div>
+<p>Bu qadamlar dashboard, dastur yoki veb-sayt — hammasiga mos. Bitta loyiha uchun TZ bir marta yoziladi. Uni telefon, kompyuter yoki brauzer versiyasiga moslash boshqa tilga tarjima qilishdek oddiy ish.</p>
+  </section>
+  <section id="s7">
+    <p class="eyebrow"><span class="sq"></span>07 — Amaliyot</p>
+    <h2 class="head">Amaliyot: Google AI Studio'da MVP qurish</h2>
+<ol class="num">
+<li><strong>Google AI Studio</strong>'ni oching (aistudio.google.com), chap menyudan <code>New App</code> ni bosing. Sozlamalar (gayka) orqali Gemini modelini tanlang (darsda Flash versiyasi tanlandi, aniq nomini tekshiring). Qolgan sozlamalarga tegmang.</li>
+<li>Parallel ravishda <strong>Claude</strong> yoki <strong>ChatGPT</strong>'ni oching. Kuchliroq modelni tanlang, ChatGPT'da fikrlash darajasini (Effort) <code>High</code> ga qo'ying.</li>
+<li>Eng og'riqli, ko'zga ko'rinadigan natija beradigan (dashboard shakliga keladigan) <strong>bitta</strong> muammoni yozing. Misol: "Novvoyxona uchun dastur kerak. Hamma jarayon qog'ozda, kechqurun hisobotga 1–2 soat ketadi. 1000 ta nondan 50–100 tasi yo'qolyapti, qayerda yo'qolayotganini bilmayman. Non ishlab chiqarish va yetkazib beruvchilarni nazorat qiladigan dastur kerak."</li>
+<li>Kurs materiallaridagi (Notion) tayyor prompt <strong>"Qoralamani texnik hujjatga aylantirish"</strong> ni nusxalang (ingliz tilini tushunsangiz, inglizcha versiyasi tavsiya etiladi) va muammo ostidan chiziq tortib qo'shib yuboring.</li>
+<li>AI sizga 30–50 tacha savol beradi. Boshidagi 3–5 tasiga batafsil javob bering. Demo uchun qolganiga: <em>"Bu demo, qolgan hamma savolga o'zing javob ber"</em> deb yozing.</li>
+<li>Tayyor TZ hujjatini nusxalang yoki eksport qiling: PDF emas, <strong>Markdown</strong> yoki Word ko'rinishida.</li>
+<li>Xuddi shu chatga ikkinchi tayyor prompt — <strong>PRD: "Texnik hujjatni screen map'ga aylantirish"</strong> ni yuboring. U TZ asosida ekranlar va user flow'larni o'zi ajratadi; buni qo'lda qilish shart emas.</li>
+<li>Ikkala hujjatni <strong>yangi</strong> Google AI Studio chatiga joylang va yozing: <em>"Mana shu loyihaning MVP versiyasini qurib ber"</em>. Hujjatlarni eski chatga ketma-ket berilsa, natija chalkashadi.</li>
+<li>Kuting: qurish 10–15 daqiqa olishi mumkin. Natija o'ng tomonda chiqadi, to'rtburchak belgisi bilan to'liq ekranga ochiladi. Loyiha Google serverida saqlanadi, kompyuter o'chsa ham yo'qolmaydi.</li>
+</ol>
+<div class="callout"><span class="lbl">Unknown unknowns</span>AI'ga rol berib, savollarni o'zi berishni buyuramiz. Shunda u biz o'ylamagan bo'shliqlarni ("bilmasligimizni bilmagan narsalarni") topib, miyamizdan ma'lumotni "sug'urib oladi". Javob bilmasangiz: "bilmayman, o'zing maslahat ber" deb yozing. Real loyihada barcha savollarga o'zingiz javob berasiz.</div>
+<h3 class="sub">Nega aynan Google AI Studio</h3>
+<ul class="dash">
+<li><strong>Dizayn:</strong> Gemini modellari interfeysni boshqalardan chiroyliroq qiladi.</li>
+<li><strong>Oddiylik:</strong> texnik bilimsiz odam ham tez boshlaydi. Claude Code'da papka, GitHub, sessiya, token, rejalash rejimi kabi ko'p qadam bor; ular keyinroq o'tiladi.</li>
+<li><strong>O'zbek tili:</strong> mikrofon orqali o'zbekcha gapirsangiz, tez va to'g'ri matnga o'giradi.</li>
+<li><strong>Bepul limit</strong> ko'p narsaga yetadi.</li>
+<li><strong>AI features:</strong> Google'ning tayyor AI mahsulotlari (o'yin yaratish, musiqa, rasm yaratish va tahrirlash, ovozli suhbat, rasmni animatsiya yoki videoga aylantirish, Google qidiruv va Maps, chatbot, matndan video, audioni matnga) bitta tugma bilan ulanadi. "Lego"ga o'xshaydi.</li>
+<li><strong>Egalik sizda:</strong> kodni ko'chirib, loyihani boshqa joyda davom ettirish mumkin. Amalda AI Studio faqat interfeys chizish uchun ishlatiladi, keyingi ish <strong>Claude Code</strong>'da davom etadi.</li>
+</ul>
+<div class="callout"><span class="lbl">Claude yoki ChatGPT</span>Qaror qabul qilish, hisob-kitob va tahlil bilan ishlaydiganlarga Claude tavsiya qilindi. ChatGPT kreativ ishlarga (marketing, ssenariy, montaj) va o'zbek tiliga nisbatan yaxshiroq. Keyingi darsgacha Claude'ning 20 dollarlik tarifini olib qo'yish tavsiya etildi; agentlar bosqichida kamida 100 dollarlik tarif kerak bo'ladi, uni 2–3 kishi birgalikda olishi mumkin (narxlar, tekshiring).</div>
+  </section>
+  <section id="s8">
+    <p class="eyebrow"><span class="sq"></span>08 — Kelajak</p>
+    <h2 class="head">Kelajak bashorati: shaxsiy assistentlar va agentlar ierarxiyasi</h2>
+<p>Ustozning shaxsiy bashorati (fakt emas, fikr):</p>
+<ul class="dash">
+<li><strong>Interfeyslar yo'qoladi.</strong> Dashboard titkilash o'rniga hamma joyga ruxsati bor assistentdan "Foydam qancha bo'ldi?" deb so'rash qulayroq.</li>
+<li>Har bir odamda bir nechta <strong>shaxsiy AI assistent</strong> bo'ladi, kichik qurilmada "maskot" ko'rinishida. Siz bitta agent bilan gaplashasiz, u esa orqada minglab agentni boshqaradi.</li>
+<li><strong>Agentlar ierarxiyasi</strong> odamlar tuzilmasiga o'xshaydi: menejer, uning ostida sub-menejerlar va xodimlar. Masalan, marketing agenti ichida target agenti, CRM tahlil agenti va qisman sotuv agenti.</li>
+<li><strong>Skill (ko'nikma) ijarasi:</strong> mutaxassisni yollagandek, agent ko'nikmalariga oylik obuna bo'linadi. Bunday platformalar allaqachon bor.</li>
+</ul>
+<div class="callout"><span class="lbl">Kutilmani to'g'rilash</span>Dastur yasash hozircha "snayper" emas, "drobovik"ka o'xshaydi: eng yaxshi TZ bilan ham bir urinishda mukammal natija chiqmaydi. 80% tez bitadi, qolgan 20% mayda ishlarga ko'p vaqt ketadi. Shuning uchun har kuni 1–1,5 soat ajratish shart. Rahbarlar mayda ishlarni jamoaga topshirsa bo'ladi.</div>
+  </section>
+  <section id="s9">
+    <p class="eyebrow"><span class="sq"></span>09 — AI turlari</p>
+    <h2 class="head">Sun'iy intellekt turlari va NotebookLM</h2>
+<div class="table-wrap"><table><thead><tr><th>Tur</th><th>Qanday ishlaydi</th><th>Misol</th></tr></thead><tbody>
+<tr><td>Gibrid</td><td>O'z bazasi, internet va siz bergan ma'lumotga tayanadi. Ehtimollik bo'yicha keyingi so'zni tanlaydi, shuning uchun <strong>gallyutsinatsiya</strong> (to'qib chiqarish) ehtimoli yuqori</td><td>ChatGPT, Claude</td></tr>
+<tr><td>Faqat internet</td><td>Saytlar, maqolalar, tadqiqotlarni o'qib, havolaga tayanib javob beradi; gallyutsinatsiyasi deyarli yo'q</td><td>Perplexity: tadqiqot, raqobatchilar tahlili uchun</td></tr>
+<tr><td>Faqat sizning manbalaringiz</td><td>Faqat siz bergan fayllarni o'qiydi, internetdan qidirmaydi</td><td>NotebookLM</td></tr>
+</tbody></table></div>
+<h3 class="sub">NotebookLM imkoniyatlari</h3>
+<ul class="dash">
+<li><strong>Manbalar</strong> (<code>Add sources</code>): PDF, hujjat, sayt havolasi, YouTube video, audio. Bitta notebookka 300 tagacha manba (darsda aytilgan, bepul tarifda kamroq; tekshiring). O'zbek tilini tushunadi.</li>
+<li><strong>Fast Research:</strong> berilgan manbalarga o'xshash materiallarni internetdan o'zi topib qo'shadi.</li>
+<li><strong>Chat:</strong> manbalar asosida javob beradi va <strong>iqtibos</strong> (citation) ko'rsatadi: qaysi fayl, qaysi joydan olingani.</li>
+<li><strong>Podkast:</strong> manbalar asosida ingliz yoki rus tilida podkast yasaydi (o'zbek tili hozircha yo'q). Uslub (brief, kritika, debat) va uzunlik sozlanadi. <strong>Interaktiv rejim</strong>da podkastga suhbatdosh sifatida qo'shilish mumkin.</li>
+<li><strong>Slaydlar</strong> (presenter slides, detailed deck), <strong>video</strong> (cinematic, short, explainer), <strong>interaktiv dars</strong> (mavzuni o'rgatuvchi veb-dastur).</li>
+<li><strong>Mind map, report, flashcard, quiz, infografika, data table.</strong></li>
+<li>Uzun video yoki podkastni so'zma-so'z bermaydi, lekin konspekt qilib beradi; to'g'ri prompt bilan formatni sozlash mumkin.</li>
+</ul>
+<div class="callout"><span class="lbl">Kurs uchun</span>Kursning NotebookLM notebook'iga har bir darsning transkripti va konspekti joylanadi. Darsda aytilgan narsa esdan chiqsa, istalgan payt savol bering — javob manbaga tayanib, iqtibos bilan beriladi.</div>
+  </section>
+  <section id="s10">
+    <p class="eyebrow"><span class="sq"></span>10 — Ovoz bilan ishlash</p>
+    <h2 class="head">Ovoz bilan yozish: Gemini va Voven</h2>
+<p>Ovoz bilan gapirish yozishdan kamida 5 barobar tez. Har qanday dasturda (Telegram, ChatGPT, Claude) matnni ovozda kiritish uchun:</p>
+<h3 class="sub">Mac: Gemini ilovasi</h3>
+<ol class="num">
+<li>Gemini ilovasini kompyuterga o'rnating va ro'yxatdan o'ting.</li>
+<li>Sozlamalar → <code>Speak to Window</code> → <code>Tap to speak keyboard shortcut</code>: ishga xalaqit bermaydigan tugmani tanlang (Command emas; masalan, Option).</li>
+<li>Shu bo'limda <code>Use reasoning</code> ni <strong>o'chiring</strong>, aks holda matnni boshqa tomonga burib yuboradi.</li>
+<li>O'zbekchani yaxshi tushunadi, bepul. Limit: bir urinishda 3 daqiqagacha; dona-dona gapiring. Telefonda bu funksiya yo'q.</li>
+</ol>
+<h3 class="sub">Windows (va Mac): Voven</h3>
+<ol class="num">
+<li>Voven dasturini o'rnating (nomini tekshiring).</li>
+<li><code>Speech Models</code> bo'limidan <strong>Parakeet V3</strong> (multilingual, NVIDIA modeli) ni yuklab oling. U lokal ishlaydi, juda tez, ingliz va rus tilini yaxshi tushunadi, o'zbekchani emas.</li>
+<li><code>Shortcuts</code> da birinchi va oxirgi yorliqni qoldirib, qolganini o'chiring; qulay tugma birikmasini qo'ying.</li>
+</ol>
+  </section>
+  <section id="s11">
+    <p class="eyebrow"><span class="sq"></span>11 — Vositalar</p>
+    <h2 class="head">Kundalik ish va diqqat uchun vositalar</h2>
+<ul class="dash">
+<li><strong>Dia brauzer.</strong> Chrome'dan farqi: ortiqcha narsa yo'q (minimalizm), vertikal tablar, tablarni papkaga yig'ish, kerakli saytni pin qilish, <code>Cmd/Ctrl+E</code> bilan ochiq sayt yoki YouTube video bilan bepul AI orqali gaplashish.</li>
+<li><strong>Raycast</strong> (Mac va Windows): <em>snippet</em> — tez-tez ishlatiladigan prompt yoki matnni qisqa kod bilan chaqirish; <em>clipboard history</em> — nusxalangan matn, rasm va havolalar tarixi; aqlli kalkulyator (valyuta konvertatsiyasi bilan); ichiga AI ulash mumkin.</li>
+<li><strong>MacShot</strong> (Mac): standart skrinshotdan tez, strelka va to'rtburchak chizish oson.</li>
+<li><strong>Screen Studio:</strong> ekranni yozib, montajsiz o'zi yaqinlashtirib-uzoqlashtiradi; dars va dastur tushuntirish videolari uchun. Pullik, bir martalik litsenziya.</li>
+<li><strong>Notion Calendar:</strong> uchrashuv uchun havola yuboriladi, odam bo'sh vaqtni o'zi tanlab bron qiladi. Vaqt kelishish uchun "koptok o'ynash" yo'qoladi.</li>
+<li><strong>Tezkor kanal:</strong> tez-tez yuboriladigan narsalarni (masalan, manzil lokatsiyasi) alohida Telegram kanalida saqlab, forward qilish.</li>
+<li><strong>Cloudflare WARP:</strong> tavsiya etilgan VPN.</li>
+<li><strong>Diqqatni saqlash:</strong> <em>Unhook</em> (brauzer plagini: YouTube bosh sahifasi, tavsiyalar, izohlar, Shorts'ni yashiradi), <em>1Focus</em> (Mac'da ilova va saytlarni taymer yoki parol bilan bloklash), <em>Opal</em> (telefonda ijtimoiy tarmoqlarni bloklash; Mac, Windows, Android, iPhone uchun ham bor).</li>
+<li><strong>Freewriter:</strong> chalg'itmasdan "miyani bo'shatish" uchun yozish dasturi: kechqurun to'plangan fikrlarni yozib, keyin o'chirib tashlash.</li>
+<li><strong>Plaud:</strong> uchrashuv va qo'ng'iroqlarni yozib oladigan mikrofon. Darsdagi misol: yozuv agentga ulangan; agent matnga o'giradi, kalendar va CRM bilan solishtirib, uchrashuv konspektini kerakli odamga o'zi yuboradi. Tushunmasa, odamga o'xshab so'raydi.</li>
+</ul>
+  </section>
+  <section id="uy">
+    <p class="eyebrow"><span class="sq"></span>★ — Uy ishi</p>
+    <h2 class="head">Uy ishi</h2>
+    <ol class="num">
+<li><strong>MVP'ni randalab keling.</strong> AI Studio'da yasalgan dasturning har bir ekraniga kiring va tepadan pastga, chapdan o'ngga bloklarni ko'rib chiqing: nima kerak, nima ortiqcha, nima yoqmayapti. Ortiqcha ma'lumotni ("shovqin") olib tashlang, kerak bo'lsa yangi narsa qo'shing, keraksiz ekranlarni o'chiring.</li>
+<li><strong>Feedback usuli:</strong> ekranni skrinshot qiling, chatga tashlang va Gemini orqali ovozda oddiy odam tilida ayting ("bu blokda ma'lumot ko'p, kamaytir", "jigarrang emas, boshqa rang qil"). Bir urinishda 5–10 ta topshiriq berish mumkin. Natija keyingi darslarda ishlatiladi.</li>
+<li><strong>Keyingi darsga</strong> Claude'ning pullik tarifini (kamida 20 dollarlik) olib qo'yish tavsiya etildi (tekshiring).</li>
+<li>Real loyihangiz uchun TZ promptidagi <strong>barcha savollarga o'zingiz</strong> javob berib chiqing (darsda vaqt uchun AI'ga topshirilgan edi).</li>
+<li>Muammolaringizning A va B nuqtasini <strong>raqamlarda</strong> hisoblab keling.</li>
+    </ol>
+  </section>
+
+  <section id="gloss">
+    <p class="eyebrow"><span class="sq"></span>§ — Atamalar</p>
+    <h2 class="head">Glossariy</h2>
+    <dl class="gloss">
+      <div class="gitem"><dt>AI agent</dt><dd>Vazifani odamsiz, uzluksiz bajaradigan sun'iy intellekt tizimi</dd></div>
+      <div class="gitem"><dt>Co-work (yordamchi) darajasi</dt><dd>AI'ga hujjat va ma'lumot berib, undan hisobot yoki taqdimot olish</dd></div>
+      <div class="gitem"><dt>A nuqta / B nuqta</dt><dd>Muammoning hozirgi holati va kerakli natija, ikkalasi raqamlarda</dd></div>
+      <div class="gitem"><dt>Prompt</dt><dd>AI'ga biror ish qildirish uchun yoziladigan yo'riqnoma</dd></div>
+      <div class="gitem"><dt>Prompt engineering</dt><dd>Promptni samarali yozish mahorati</dd></div>
+      <div class="gitem"><dt>UX (user experience)</dt><dd>Dasturning qulayligi: foydalanuvchi maqsadiga qanchalik tez yetishi</dd></div>
+      <div class="gitem"><dt>UI (user interface)</dt><dd>Dasturning tashqi ko'rinishi: rang, shrift, animatsiya</dd></div>
+      <div class="gitem"><dt>Backend (orqa qism)</dt><dd>Dasturning foydalanuvchiga ko'rinmaydigan, ma'lumot va jarayonlarni boshqaradigan qismi</dd></div>
+      <div class="gitem"><dt>Mantiq (logic)</dt><dd>"Agar ... bo'lsa, ... bo'lsin" (if / then / else) qoidalari to'plami</dd></div>
+      <div class="gitem"><dt>Data baza</dt><dd>Ma'lumotlar saqlanadigan joy</dd></div>
+      <div class="gitem"><dt>Publish (chop etish)</dt><dd>Dasturni boshqalar foydalana oladigan qilib chiqarish</dd></div>
+      <div class="gitem"><dt>TZ (texnik vazifa)</dt><dd>Dastur nima qilishi kerakligini batafsil yozgan hujjat</dd></div>
+      <div class="gitem"><dt>PRD</dt><dd>Mahsulot talablari hujjati; darsda TZ'ni ekranlar xaritasiga aylantiruvchi prompt</dd></div>
+      <div class="gitem"><dt>Screen mapping</dt><dd>Dasturdagi barcha oynalar va ular orasidagi o'tishlar xaritasi</dd></div>
+      <div class="gitem"><dt>User flow</dt><dd>Foydalanuvchining bitta maqsadga yetish qadamlari ketma-ketligi</dd></div>
+      <div class="gitem"><dt>MVP (minimum viable product)</dt><dd>Minimal ehtiyojni qondiradigan birinchi versiya</dd></div>
+      <div class="gitem"><dt>Unknown unknowns</dt><dd>Bilmasligimizni ham bilmagan narsalar; AI savol berib ularni topishga yordam beradi</dd></div>
+      <div class="gitem"><dt>Gallyutsinatsiya</dt><dd>AI'ning ishonch bilan noto'g'ri yoki to'qilgan javob berishi</dd></div>
+      <div class="gitem"><dt>Citation (iqtibos)</dt><dd>Javob qaysi manbaning qaysi joyidan olinganini ko'rsatish</dd></div>
+      <div class="gitem"><dt>Snippet</dt><dd>Tez-tez ishlatiladigan matnni qisqa kod bilan chaqirish</dd></div>
+      <div class="gitem"><dt>Parkinson qonuni</dt><dd>Ish unga ajratilgan muddat tugaguncha cho'ziladi</dd></div>
+      <div class="gitem"><dt>Dashboard</dt><dd>Kerakli ko'rsatkichlarni bir ekranda ko'rsatadigan panel</dd></div>
+    </dl>
+  </section>
+
+  <section id="progs">
+    <p class="eyebrow"><span class="sq"></span>§ — Ma'lumotnoma</p>
+    <h2 class="head">Vositalar va tizimlar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nom</th><th>Turi</th><th>Darsda vazifasi</th><th>Havola</th></tr></thead>
+        <tbody>
+          <tr><td>Google AI Studio</td><td>Dastur yaratish muhiti</td><td>MVP interfeysini qurish</td><td><a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a></td></tr>
+          <tr><td>Claude</td><td>AI chat</td><td>TZ va PRD hujjatlarini yozish; keyinchalik Claude Code</td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td></tr>
+          <tr><td>ChatGPT</td><td>AI chat</td><td>Claude'ga muqobil; kreativ ishlar</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a></td></tr>
+          <tr><td>Notion</td><td>Hujjatlar</td><td>Kursning tayyor promptlari saqlanadi</td><td><a href="https://www.notion.so" target="_blank" rel="noopener">www.notion.so</a></td></tr>
+          <tr><td>Perplexity</td><td>Internetga tayangan AI qidiruv</td><td>Tadqiqot, raqobatchilar tahlili</td><td><a href="https://www.perplexity.ai" target="_blank" rel="noopener">www.perplexity.ai</a></td></tr>
+          <tr><td>NotebookLM</td><td>Manbalarga tayangan AI</td><td>Kurs materiallari bilan savol-javob, podkast, slayd</td><td><a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a></td></tr>
+          <tr><td>Gemini (desktop)</td><td>AI ilova</td><td>Ovozni matnga o'girish (Speak to Window)</td><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td></tr>
+          <tr><td>Voven</td><td>Ovozdan matn dasturi</td><td>Windows uchun ovozli kiritish (nomini tekshiring)</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Parakeet V3</td><td>Lokal nutq modeli (NVIDIA)</td><td>Ingliz va rus tilida tez ovoz-matn</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Dia</td><td>Brauzer</td><td>Minimal brauzer, sayt bilan AI suhbat</td><td><a href="https://www.diabrowser.com" target="_blank" rel="noopener">www.diabrowser.com</a></td></tr>
+          <tr><td>Raycast</td><td>Ishchi vosita</td><td>Snippet, clipboard, kalkulyator</td><td><a href="https://www.raycast.com" target="_blank" rel="noopener">www.raycast.com</a></td></tr>
+          <tr><td>MacShot</td><td>Skrinshot dasturi</td><td>Tez skrinshot va belgilash</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Screen Studio</td><td>Ekran yozish</td><td>Montajsiz tushuntirish videolari</td><td><a href="https://screen.studio" target="_blank" rel="noopener">screen.studio</a></td></tr>
+          <tr><td>Notion Calendar</td><td>Kalendar</td><td>Bron havolasi bilan uchrashuv belgilash</td><td><a href="https://www.notion.so/product/calendar" target="_blank" rel="noopener">www.notion.so/product/calendar</a></td></tr>
+          <tr><td>Cloudflare WARP</td><td>VPN</td><td>Tavsiya etilgan VPN</td><td><a href="https://one.one.one.one" target="_blank" rel="noopener">one.one.one.one</a></td></tr>
+          <tr><td>Unhook</td><td>Brauzer plagini</td><td>YouTube'dagi chalg'ituvchi bloklarni yashirish</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>1Focus</td><td>Bloklash ilovasi</td><td>Mac'da sayt va ilovalarni bloklash</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Opal</td><td>Bloklash ilovasi</td><td>Telefonda ijtimoiy tarmoqlarni bloklash</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Freewriter</td><td>Yozish dasturi</td><td>Chalg'itmasdan fikrlarni yozib bo'shatish</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Plaud</td><td>Yozib oluvchi qurilma</td><td>Uchrashuv va qo'ng'iroqlarni yozib, agentga uzatish</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-3);font-size:14px">Model nomlari (Gemini Flash, Claude Opus, ChatGPT modellari), tarif narxlari va NotebookLM limitlari darsda aytilganicha yozildi — tekshiring. Voven, MacShot, 1Focus, Freewriter nomlari ovozdan olingan, imlosini tekshiring.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="fnote">Kiritilmadi: qatnashchilarning tanishuvi va ismlari, ularning biznes ma'lumotlari va raqamlari, jarima summalari, tashkiliy masalalar (tanaffus, namoz joyi, Wi-Fi), shaxsiy keyslar va norasmiy suhbatlar. Uy ishi berildi (★ bo'limi). Transkript to'liq (03:39:56 gacha); 00:42:24–00:46:28 oralig'i muammolarni yozish uchun berilgan sukut vaqti. Prompt engineering mavzusi keyingi darsga qoldirildi.</p>
+  <p class="sig">AI 365 1.0 · 01-dars · Konspekt</p>
+</footer>
+<button class="totop" id="totop" aria-label="Tepaga qaytish">&#8593;</button>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('.toc-grid a[href^="#"]'));
+  var targets = links.map(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));return el?{a:a,el:el}:null;}).filter(Boolean);
+  var docEl = document.documentElement;
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); }
+    });
+  });
+  function onScroll(){
+    var st = window.pageYOffset || docEl.scrollTop || 0;
+    var sh = (docEl.scrollHeight - window.innerHeight) || 1;
+    if(progress) progress.style.width = Math.max(0, Math.min(100, st/sh*100)) + '%';
+    if(totop) totop.classList.toggle('show', st > 400);
+    var threshold = (window.innerHeight || docEl.clientHeight) * 0.30, cur = null;
+    targets.forEach(function(o){ if(o.el.getBoundingClientRect().top <= threshold) cur = o; });
+    links.forEach(function(a){ a.classList.toggle('active', !!cur && a === cur.a); });
+  }
+  if(totop) totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce?'auto':'smooth'}); });
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

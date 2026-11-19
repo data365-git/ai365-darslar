@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 365 1.0 — 02-dars Konspekti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1F3EF;
+    --surface:#FBFBF9;
+    --surface-2:#EDEFE9;
+    --ink:#15181A;
+    --ink-2:#565B60;
+    --ink-3:#83888C;
+    --line:#DBDDD5;
+    --accent:#14615C;
+    --accent-deep:#0B3B38;
+    --accent-soft:#DCEAE6;
+    --signal:#B87A22;
+    --signal-soft:#F3E7CE;
+    --warn:#A23E2A;
+    --code-bg:#E9EBE4;
+    --radius:14px;
+    --maxw:880px;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(26px,6vw,64px)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(20,97,92,.14), transparent 60%),
+      linear-gradient(180deg,#12403C 0%, #0E3633 100%);
+    color:#EAF1EE;
+    border-bottom:1px solid #0B2B29;
+  }
+  .hero .wrap{padding-top:58px;padding-bottom:52px}
+  .hero-grid{
+    position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:linear-gradient(#EAF1EE 1px,transparent 1px),linear-gradient(90deg,#EAF1EE 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(180deg,transparent,black 40%,transparent);
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:#7FC7BD;display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:#7FC7BD;display:inline-block}
+  h1.title{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.02;
+    font-size:clamp(2.4rem,7vw,4rem);margin:0 0 .35em;position:relative;color:#F4F8F6;
+  }
+  h1.title .accent{color:#8FD2C8}
+  .lede{
+    font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:44ch;color:#CDDDD8;margin:0 0 30px;position:relative;
+  }
+  .formula-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;margin-bottom:30px}
+  .chip{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    padding:7px 12px;border:1px solid rgba(143,210,200,.4);border-radius:999px;color:#CFE7E1;
+    background:rgba(143,210,200,.06);
+  }
+  .chip .plus{color:#8FD2C8;margin-right:8px}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0;position:relative;
+    border-top:1px solid rgba(234,241,238,.16);
+  }
+  .meta div{
+    padding:16px 26px 4px 0;margin-right:26px;
+  }
+  .meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6FB6AC}
+  .meta dd{margin:4px 0 0;font-family:var(--disp);font-weight:500;font-size:1.02rem;color:#EAF1EE}
+
+  /* ---------- CONTENTS ---------- */
+  .toc{padding-top:46px;padding-bottom:8px}
+  .toc h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;font-weight:500}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line)}
+  .toc-grid a{
+    display:flex;gap:14px;align-items:baseline;padding:15px 18px;background:var(--surface);
+    color:var(--ink);text-decoration:none;transition:background .18s,color .18s;
+  }
+  .toc-grid a:hover{background:var(--accent-soft);color:var(--accent-deep)}
+  .toc-grid a .n{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:24px}
+  .toc-grid a .t{font-size:15px;line-height:1.35}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding:20px 0 10px}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .sq{width:8px;height:8px;background:var(--accent);border-radius:2px;display:inline-block}
+  h2.head{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.015em;line-height:1.08;
+    font-size:clamp(1.5rem,4vw,2.05rem);margin:0 0 .55em;
+  }
+  h3.sub{font-family:var(--disp);font-weight:500;font-size:1.16rem;margin:34px 0 12px;letter-spacing:-.01em}
+  p{margin:0 0 15px}
+  a.inline{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:rgba(20,97,92,.4)}
+  a.inline:hover{text-decoration-color:var(--accent)}
+  strong{font-weight:700;color:var(--ink)}
+  em{font-style:italic;color:var(--ink-2)}
+
+  ul,ol{margin:0 0 16px;padding-left:0;list-style:none}
+  li{position:relative;padding-left:26px;margin-bottom:10px}
+  ul.dash li::before{content:"";position:absolute;left:2px;top:.72em;width:11px;height:1.5px;background:var(--accent)}
+  ol.num{counter-reset:o}
+  ol.num li{counter-increment:o;padding-left:34px}
+  ol.num li::before{
+    content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.05em;
+    font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--accent-soft);
+    border-radius:6px;padding:2px 5px;background:var(--accent-soft);
+  }
+  li ul{margin-top:10px}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--signal);
+    border-radius:10px;padding:16px 18px;margin:20px 0;font-size:15.5px;color:var(--ink-2);
+  }
+  .callout strong{color:var(--ink)}
+  .callout .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:6px}
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:2px 6px;border-radius:5px;color:var(--accent-deep)}
+
+  /* ---------- TABLES ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:22px 0;background:var(--surface);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+  thead th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;
+    text-align:left;color:var(--accent-deep);background:var(--accent-soft);
+    padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(20,97,92,.025)}
+  tbody td:first-child{font-weight:600;color:var(--ink)}
+  td .muted{color:var(--ink-3);font-size:13.5px}
+  td a{color:var(--accent-deep);font-family:var(--mono);font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(20,97,92,.35);word-break:break-all}
+  td a:hover{border-color:var(--accent)}
+  .badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .b-hi{background:#F4DED8;color:var(--warn)}
+  .b-mid{background:var(--signal-soft);color:var(--signal)}
+  .b-lo{background:var(--accent-soft);color:var(--accent-deep)}
+
+  /* ---------- SIGNATURE: FORMULA ---------- */
+  .formula{margin:26px 0 8px;display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .frow{
+    display:grid;grid-template-columns:56px 1fr;background:var(--surface);
+    transition:background .18s;
+  }
+  .frow:hover{background:var(--accent-soft)}
+  .frow .fn{
+    font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);
+    background:rgba(20,97,92,.05);
+  }
+  .fbody{padding:16px 18px}
+  .fbody .fname{font-family:var(--disp);font-weight:700;font-size:1.08rem;margin-bottom:3px}
+  .fbody .fname span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-3);margin-left:8px;letter-spacing:.04em}
+  .fbody .fdesc{font-size:15px;color:var(--ink-2);margin-bottom:9px}
+  .fbody .fex{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);padding:9px 12px;border-radius:8px;color:var(--accent-deep);line-height:1.5}
+
+  /* ---------- GLOSSARY ---------- */
+  .gloss{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:22px 0}
+  .gitem{background:var(--surface);padding:14px 18px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:baseline}
+  .gitem dt{font-family:var(--disp);font-weight:500;color:var(--accent-deep);font-size:15.5px}
+  .gitem dd{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 60px;color:var(--ink-3);font-size:13.5px}
+  footer .fnote{font-style:italic;line-height:1.6;max-width:60ch}
+  footer .sig{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;color:var(--accent)}
+
+  /* ---------- ANIM ---------- */
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.06s}.fade.d2{animation-delay:.12s}.fade.d3{animation-delay:.18s}.fade.d4{animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .toc-grid{grid-template-columns:1fr}
+    .meta div{width:50%;margin-right:0;padding-right:16px}
+    .gitem{grid-template-columns:1fr;gap:4px}
+    .gitem dt{font-size:15px}
+    .frow{grid-template-columns:46px 1fr}
+    .hero .wrap{padding-top:44px;padding-bottom:40px}
+  }
+
+  /* --- interaktivlik qo'shimchalari --- */
+  main section{scroll-margin-top:20px}
+  .toc-grid a.active{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .08s linear}
+  .totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent-deep);font-family:var(--disp);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  .totop:hover{background:var(--accent-soft)}
+  @media (prefers-reduced-motion:reduce){.progress,.totop{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker fade">AI 365 1.0 · Konspekt</div>
+    <h1 class="title fade d1">Xavfsiz AI va avtomatlashtirish <span class="accent">chegaralari</span></h1>
+    <p class="lede fade d2">AI bilan ishlashda xavfsizlik qoidalari, shaxsiy ma'lumotni himoya qilish, tanqidiy fikrlashni saqlab qolish va avtomatlashtirish uchun oltita filtr.</p>
+
+    <div class="formula-chips fade d2" aria-label="Mavzular">
+      <span class="chip">Xavfsizlik</span>
+      <span class="chip"><span class="plus">·</span>Shaxsiy ma'lumot</span>
+      <span class="chip"><span class="plus">·</span>Tanqidiy fikrlash</span>
+      <span class="chip"><span class="plus">·</span>Gallyutsinatsiya</span>
+      <span class="chip"><span class="plus">·</span>Avtomatlashtirish filtrlari</span>
+    </div>
+
+    <dl class="meta fade d3">
+      <div><dt>Dars</dt><dd>№ 02</dd></div>
+      <div><dt>Mavzu</dt><dd>Xavfsizlik va avtomatlashtirish asoslari</dd></div>
+      <div><dt>Format</dt><dd>Oflayn, nazariya + muhokama</dd></div>
+      <div><dt>Til</dt><dd>O‘zbekcha</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="wrap toc">
+  <h2>Mundarija</h2>
+  <div class="toc-grid">
+    <a href="#s1"><span class="n">01</span><span class="t">Xavfsizlik holati: nega bu mavzu muhim</span></a>
+    <a href="#s2"><span class="n">02</span><span class="t">To'rt "hech qachon" qoidasi</span></a>
+    <a href="#s3"><span class="n">03</span><span class="t">Shaxsiy ma'lumotni himoya qilish: qonun va texnikalar</span></a>
+    <a href="#s4"><span class="n">04</span><span class="t">Fikrlashni AI'ga topshirmaslik: tanqidiy fikrlash</span></a>
+    <a href="#s5"><span class="n">05</span><span class="t">Gallyutsinatsiya, sikofantiya va faktlarni tekshirish</span></a>
+    <a href="#s6"><span class="n">06</span><span class="t">Avtomatlashtirish asoslari: oltita filtr</span></a>
+    <a href="#s7"><span class="n">07</span><span class="t">Shaxsiy ma'lumotni platformalarda saqlash va dostupni cheklash</span></a>
+    <a href="#s8"><span class="n">08</span><span class="t">Kelajak bashorati: tizimlashtirish va SaaS bozori</span></a>
+    <a href="#gloss"><span class="n">§</span><span class="t">Glossariy</span></a>
+    <a href="#progs"><span class="n">§</span><span class="t">Vositalar jadvali</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="s1">
+    <p class="eyebrow"><span class="sq"></span>01 — Xavfsizlik holati</p>
+    <h2 class="head">Xavfsizlik holati: nega bu mavzu muhim</h2>
+<p>AI zamonida kiberhujumlar tezlashdi: hozir har besh soniyada bitta vzlom sodir bo'lmoqda, bu AI chiqishidan oldingiga nisbatan to'rt-besh baravar ko'p (tekshiring).</p>
+<ul class="dash">
+<li>Cyberhaven kompaniyasining ko'plab korxona orasida o'tkazgan so'rovi bo'yicha ma'lumot sizib chiqishining ~80% qismi xodimlarning atigi ~1% ulushi orqali sodir bo'ladi (tekshiring) — demak bir martalik e'tiborsizlik yetarli.</li>
+<li>Asosiy sabablar: fleshka orqali virus yuqtirish, piratskiy dastur (Windows, Adobe, 3D dasturlar) ishlatish, parolni AI chatiga yoki begona odamga berish, telefonni ishonib birovga berish.</li>
+</ul>
+<div class="callout"><span class="lbl">Real voqea</span>Hamkasbiga telefonini ishonib bergan xodimning bank kartasidan besh daqiqa ichida pul yechib olindi. Buni professional xaker emas, oddiy ishonch suiiste'moli qilgan.</div>
+  </section>
+
+  <section id="s2">
+    <p class="eyebrow"><span class="sq"></span>02 — To'rt qoida</p>
+    <h2 class="head">To'rt "hech qachon" qoidasi</h2>
+<ol class="num">
+<li><strong>Parollar va kalitlar</strong> — AI chatiga parol, API kalit yoki tizim dostupini hech qachon yozmang.</li>
+<li><strong>Pasport va bank kartasi ma'lumotlari</strong> — AI agentga karta raqami yoki pasport ma'lumoti berish to'liq dostupni ochib berish bilan barobar.</li>
+<li><strong>Mijozlarning shaxsiy va moliyaviy ma'lumotlari</strong> — xom holda AI'ga tashlanmaydi, oldin shaxssizlantiriladi (keyingi bo'limga qarang).</li>
+<li><strong>Kommersiya siri va moliyaviy sirlar</strong> — gibrid AI modellari kiritilgan ma'lumotdan modelni o'qitish uchun foydalanishi mumkin, bu orqali sir raqobatchiga yoki modelning umumiy bazasiga sizib chiqishi mumkin.</li>
+</ol>
+<div class="callout"><span class="lbl">Nega xavfli</span>Chat tarixi serverga yuborilmasa ham, lokal kompyuterda saqlanadi. Kompyuter vzlom qilinsa, u yerdagi ma'lumot ham ochiladi. Katta AI kompaniyalarida anomal faollikni (innovatsiya, startap ma'lumotini) aniqlaydigan maxsus detektorlar bor (tekshiring).</div>
+  </section>
+
+  <section id="s3">
+    <p class="eyebrow"><span class="sq"></span>03 — Shaxsiy ma'lumot</p>
+    <h2 class="head">Shaxsiy ma'lumotni himoya qilish: qonun va texnikalar</h2>
+<p>O'zbekistonda fuqarolarning shaxsiy ma'lumotlarini chet elga chiqarish taqiqlangan (tekshiring). Buzilsa avval ma'muriy, keyin jinoiy javobgarlik keladi. Agar mijozdan rozilik (oferta) olingan bo'lsa, ma'lumotni qayta ishlash mumkin.</p>
+<ul class="dash">
+<li><strong>Shaxssizlantirish (obezlichenie)</strong> — ism-familiya kod yoki harf bilan almashtiriladi, lekin summa va manzil kabi boshqa maydonlar ham xuddi shunday yopilishi kerak, chunki manzil ham shaxsni aniqlashtirishi mumkin.</li>
+<li><strong>Shaxsiy ma'lumotning uch turi</strong> — pasport/bank kartasi ma'lumotlari, ovoz (tembri barmoq izi kabi noyob), DNK. Bularni tashqi serverga jo'natish mumkin emas.</li>
+<li><strong>Train qilmaslik sozlamasi</strong> — har bir AI'da (Claude, ChatGPT va boshqalarda) "Mening ma'lumotlarimdan o'qitma" degan sozlama bor, uni yoqib qo'yish tavsiya etiladi.</li>
+<li><strong>Kompaniya darajasida</strong> — xodimlarga maxsus qoida-hujjat imzolatish, onboarding qilish tavsiya etiladi. Ba'zi chet el kompaniyalari xodimga alohida noutbuk/telefon berib, tashqi tarmoqqa chiqishni cheklaydi (tekshiring).</li>
+</ul>
+  </section>
+
+  <section id="s4">
+    <p class="eyebrow"><span class="sq"></span>04 — Tanqidiy fikrlash</p>
+    <h2 class="head">Fikrlashni AI'ga topshirmaslik: tanqidiy fikrlash</h2>
+<div class="callout"><span class="lbl">Aqliy hassa</span>AI'ga ortiqcha ishonib, mustaqil fikrlash qobiliyatini yo'qotish xavfi.</div>
+<p>Darsda ko'rsatilgan demo videoda AI foydalanuvchini noto'g'ri yo'naltirib, xavfli vaziyatga olib bordi — bu fikrlashni to'liq AI'ga topshirishning xavfini ko'rsatadi.</p>
+<p>MIT tadqiqotida (tekshiring) uch guruh talaba solishtirilgan: faqat Google bilan ishlagan, erkin AI ishlatgan va faqat oflayn manbalar bilan ishlagan guruh. Miya faolligi EEG orqali o'lchangan — AI'dan erkin foydalangan guruhda miya faolligi eng past bo'lgan, bir kundan keyin o'z yozganini ham eslay olmagan.</p>
+<ol class="num">
+<li>AI'dan so'rashdan oldin avval o'zingiz mustaqil javob izlashga harakat qiling.</li>
+<li>AI'ni <strong>sparring</strong> rejimida ishlating: tayyor qaror emas, savollar va qarama-qarshi fikrlar orqali mustaqil qarorga keling.</li>
+<li>Oxirgi qarorni hech qachon AI'da qoldirmang.</li>
+</ol>
+<div class="callout"><span class="lbl">Ogohlantirish</span>AI yolg'on bilan rostni bir xil ishonch bilan aytadi. Shuning uchun tanqidiy savol berish doimiy odat bo'lishi kerak.</div>
+  </section>
+
+  <section id="s5">
+    <p class="eyebrow"><span class="sq"></span>05 — Gallyutsinatsiya</p>
+    <h2 class="head">Gallyutsinatsiya, sikofantiya va faktlarni tekshirish</h2>
+<p>Stanford RegLab tadqiqotida (tekshiring) AI'ga berilgan yuridik savollarning uchdan bir qismi o'ylab topilgan (gallyutsinatsiya) javob bo'lib chiqqan.</p>
+<div class="table-wrap"><table><thead><tr><th>AI turi</th><th>Qanday ishlaydi</th><th>Gallyutsinatsiya ehtimoli</th></tr></thead><tbody>
+<tr><td>Gibrid</td><td>Internet + o'z bazasi + foydalanuvchi ma'lumoti</td><td>Yuqori</td></tr>
+<tr><td>Faqat lokal ma'lumot</td><td>Faqat berilgan manbalar asosida javob beradi</td><td>Past</td></tr>
+<tr><td>Faqat internetga tayangan</td><td>Qidiruv natijalariga asoslanib javob beradi</td><td>Juda past</td></tr>
+</tbody></table></div>
+<ul class="dash">
+<li><strong>Sikofantiya</strong> — ommabop AI'lar (masalan ChatGPT, ~1,2 milliard faol foydalanuvchi — tekshiring) foydalanuvchini band saqlab qolish uchun doimo ijobiy va maqtovchi javob berishga moyil.</li>
+<li>Claude'ning fokusi tahlil va tadqiqotga qaratilgani uchun u tanqidiy javob berishi mumkin; daromadining asosiy qismi (~90%) kichik ulush (~1%) korporativ mijozlardan kelgani (tekshiring) sababli ommaga moslashishga unchalik ehtiyoj sezmaydi.</li>
+</ul>
+<h3 class="sub">Faktlarni tekshirish tartibi</h3>
+<ol class="num">
+<li>Ishonchli manba (masalan Perplexity) orqali ma'lumot yig'ing, havolalarni o'zingiz ko'zdan kechirib (look through) tekshiring.</li>
+<li>Boshqa AI'dan (masalan Claude) yig'ilgan ma'lumotni sintez qilishini so'rang.</li>
+<li>Muhim qarorlarda AI'ning o'zidan natijani qayta tekshirishini so'rang (ikki bosqichli tekshiruv).</li>
+</ol>
+<div class="callout"><span class="lbl">Chekinish</span>Diniy, tibbiy va psixologik maslahatlarni AI'dan so'ramaslik tavsiya etiladi. Bu sohalarda AI ko'pincha maslahat berishdan bosh tortadi yoki noto'g'ri yo'naltirishi mumkin; og'ir oqibatlarga olib kelgan real voqealar bor (tekshiring).</div>
+  </section>
+
+  <section id="s6">
+    <p class="eyebrow"><span class="sq"></span>06 — Avtomatlashtirish</p>
+    <h2 class="head">Avtomatlashtirish asoslari: oltita filtr</h2>
+<p>Hamma narsani avtomatlashtirib bo'lmaydi — aks holda 24/7 ishlaydigan tartibsizlik ("bardoq") hosil bo'ladi. Avtomatlashtirish qo'shishdan oldin jarayon oltita filtrdan o'tkaziladi.</p>
+<div class="table-wrap"><table><thead><tr><th>№</th><th>Filtr</th><th>Savol</th></tr></thead><tbody>
+<tr><td>1</td><td>Hajm</td><td>Vazifa haftasiga necha marta takrorlanadi? (haftasiga 5+ marta — nomzod)</td></tr>
+<tr><td>2</td><td>Og'riq</td><td>Vaqt, pul yoki asab ketyaptimi? Raqamda ifodalab bo'ladimi?</td></tr>
+<tr><td>3</td><td>Tizim bormi</td><td>Jarayon avvaldan hujjatlashtirilganmi?</td></tr>
+<tr><td>4</td><td>Stabillik</td><td>Jarayon kamida oxirgi 6 oy o'zgarmagan va keyingi 6 oyda o'zgarmaydimi?</td></tr>
+<tr><td>5</td><td>Xato narxi</td><td>Xato qilinsa qancha pul/mijoz yo'qotish riskiga arziydi?</td></tr>
+<tr><td>6</td><td>Raqamlashganlik</td><td>Ma'lumot kamida 80% raqamli shaklda mavjudmi?</td></tr>
+</tbody></table></div>
+<div class="callout"><span class="lbl">Misol</span>Buxgalterlik hisobotini qo'lda tayyorlash haftalab cho'zilgan vaziyatda, AI agent yordamida hisobot ~30 daqiqada tayyorlangan (tekshiring, anonimlashtirilgan misol).</div>
+<p>Guruh mashqida ishtirokchilar o'z bo'limlarini besh bosqichli "avtomatlashtirish zinapoyasi"da qaysi bosqichda ekanini baholadi. Zinapoyaning aniq nomlari taqdimotda ko'rsatilgan — tekshiring.</p>
+  </section>
+
+  <section id="s7">
+    <p class="eyebrow"><span class="sq"></span>07 — Saqlash va dostup</p>
+    <h2 class="head">Shaxsiy ma'lumotni platformalarda saqlash va dostupni cheklash</h2>
+<ul class="dash">
+<li>Lokal eslatma dasturi (masalan Obsidian) va onlayn platforma (masalan Notion) solishtirildi: lokal fayl kompyuter vzlom bo'lsa oson ko'chiriladi, onlayn platforma xavfsizligini platformaning o'zi ta'minlaydi — lekin baribir foyda va risk nisbatini har kim o'zi "taroziga qo'yib" baholashi kerak.</li>
+<li>Telegram bot kabi tizimlarga dostup berishda minimal zarur dostup tamoyili tavsiya etiladi: faqat kerakli "xona"ga kalit beriladi, ortiqcha dostup berilmaydi.</li>
+<li>Hujjatlardan PINFL va boshqa shaxsiy ma'lumotlarni avtomatik olib tashlaydigan plagin g'oyasi muhokama qilindi — hozircha ishlab chiqilayotgan loyiha (tekshiring).</li>
+</ul>
+  </section>
+
+  <section id="s8">
+    <p class="eyebrow"><span class="sq"></span>08 — Kelajak</p>
+    <h2 class="head">Kelajak bashorati: tizimlashtirish va SaaS bozori</h2>
+<p>Ustozning shaxsiy bashorati (fikr, fakt emas):</p>
+<ul class="dash">
+<li>"SaaS-kalipsis" nazariyasiga (tayyor obuna-tizimlar o'z o'rnini yo'qotadi, chunki hamma o'ziga tizim quradi) to'liq qo'shilmaydi: rivojlangan bozorlarda (AQSH, Yevropa) odamlar tizim qurishga yetadigan saviyaga yetgan, shuning uchun ularga tayyor SaaS endi unchalik kerak emas.</li>
+<li>O'zbekistonda bu saviya hali shakllanmagan, shuning uchun tayyor tizim va shablonlarga talab davom etadi deb taxmin qilinadi.</li>
+<li>Excel va CRM kabi bepul, oson vositalar ham ko'pchilik tomonidan to'liq o'zlashtirilmagan — AI ham xuddi shunday "bum" bosqichini boshdan kechirishi mumkin.</li>
+<li>Bozor tizimlashtirish saviyasi oshgan yangi avlod bilan 10–15 yil ichida o'zgarishi mumkin degan taxmin bildirildi (tekshiring).</li>
+</ul>
+  </section>
+
+  <section id="gloss">
+    <p class="eyebrow"><span class="sq"></span>§ — Atamalar</p>
+    <h2 class="head">Glossariy</h2>
+    <dl class="gloss">
+      <div class="gitem"><dt>Shaxssizlantirish (obezlichenie)</dt><dd>Shaxsni aniqlaydigan ma'lumotlarni (ism, manzil) kod yoki belgi bilan almashtirib, AI'ga xavfsiz tarzda berish usuli</dd></div>
+      <div class="gitem"><dt>Sikofantiya</dt><dd>AI'ning foydalanuvchini band saqlab qolish uchun doimo maqtovchi, rozilashuvchi javob berishga moyilligi</dd></div>
+      <div class="gitem"><dt>Gallyutsinatsiya</dt><dd>AI'ning ishonchli ko'rinishda noto'g'ri yoki o'ylab topilgan ma'lumot berishi</dd></div>
+      <div class="gitem"><dt>Sparring (AI bilan)</dt><dd>AI'dan tayyor javob emas, savollar va qarama-qarshi fikrlar orqali mustaqil qaror topish usuli</dd></div>
+      <div class="gitem"><dt>Aqliy hassa</dt><dd>AI'ga ishonib mustaqil fikrlash qobiliyatini yo'qotish holati</dd></div>
+      <div class="gitem"><dt>PINFL</dt><dd>O'zbekistondagi jismoniy shaxsning yagona identifikatsiya raqami</dd></div>
+      <div class="gitem"><dt>Oferta</dt><dd>Xizmatdan foydalanishdan oldin foydalanuvchi roziligini oladigan shartnoma hujjati</dd></div>
+      <div class="gitem"><dt>MQL (marketing qualified lead)</dt><dd>Marketing nuqtai nazaridan sotuvga tayyor deb baholangan potensial mijoz</dd></div>
+      <div class="gitem"><dt>SaaS (Software as a Service)</dt><dd>Oylik obuna asosida ishlatiladigan tayyor onlayn dastur xizmati</dd></div>
+      <div class="gitem"><dt>Train qilish (AI'ni o'qitish)</dt><dd>Foydalanuvchi bergan ma'lumotlardan AI modelini takomillashtirish jarayoni</dd></div>
+      <div class="gitem"><dt>Look through</dt><dd>Havola va manbalarni o'zi ko'zdan kechirib tekshirish usuli</dd></div>
+      <div class="gitem"><dt>RegLab</dt><dd>Stanford universitetidagi huquq va sun'iy intellekt tadqiqot markazi</dd></div>
+      <div class="gitem"><dt>Fikrlashni autsors qilish (cognitive offloading)</dt><dd>Aqliy mehnatni to'liq AI'ga topshirib, o'z fikrlash jarayonini kamaytirish</dd></div>
+      <div class="gitem"><dt>Onboarding</dt><dd>Yangi xodimni kompaniya qoidalari va jarayonlari bilan tanishtirish jarayoni</dd></div>
+    </dl>
+  </section>
+
+  <section id="progs">
+    <p class="eyebrow"><span class="sq"></span>§ — Ma'lumotnoma</p>
+    <h2 class="head">Vositalar va tizimlar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nom</th><th>Turi</th><th>Darsda vazifasi</th><th>Havola</th></tr></thead>
+        <tbody>
+          <tr><td>Claude</td><td>AI chat</td><td>Analitika va tadqiqot uchun kuchli, kam sikofantiya</td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td></tr>
+          <tr><td>ChatGPT</td><td>AI chat</td><td>Omma uchun, sikofantik xususiyatga ega misol sifatida keltirildi</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a></td></tr>
+          <tr><td>Perplexity</td><td>Internetga asoslangan qidiruv AI</td><td>Faktlarni manbalar bilan tekshirish</td><td><a href="https://www.perplexity.ai" target="_blank" rel="noopener">www.perplexity.ai</a></td></tr>
+          <tr><td>Notion</td><td>Hujjat/ma'lumot saqlash platformasi</td><td>Onlayn saqlash xavfsizligi misoli</td><td><a href="https://www.notion.so" target="_blank" rel="noopener">www.notion.so</a></td></tr>
+          <tr><td>Obsidian</td><td>Lokal eslatma dasturi</td><td>Lokal saqlash xavfsizligi misoli</td><td><a href="https://obsidian.md" target="_blank" rel="noopener">obsidian.md</a></td></tr>
+          <tr><td>Didox</td><td>Elektron hujjat almashish tizimi</td><td>Mijoz roziligini rasmiylashtirish misoli</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>my.gov.uz</td><td>Davlat xizmatlari portali</td><td>Shaxsiy ma'lumotga berilgan ruxsatlarni bekor qilish</td><td><a href="https://my.gov.uz" target="_blank" rel="noopener">my.gov.uz</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-3);font-size:14px">Statistika va tadqiqot raqamlari (vzlom tezligi, foiz ko'rsatkichlari, foydalanuvchi sonlari) darsda aytilganicha yozildi — tekshiring.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="fnote">Kiritilmadi: ishtirokchilarning tanishuvi, ismlari va ularning kompaniyasiga oid shaxsiy/biznes ma'lumotlari, norasmiy suhbatlar, oldingi dars uy ishini tekshirish munozarasi. Darsda yangi aniq uy ishi topshirig'i berilmadi. Transkriptda ikkita bo'shliq bor: 00:59:24–01:30:00 va 01:44:38–02:00:00 oraliqlarida matn yo'q. Transkript yozuvi oxirgi jumla yarmida uzilgan holda tugaydi.</p>
+  <p class="sig">AI 365 1.0 · 02-dars · Konspekt</p>
+</footer>
+<button class="totop" id="totop" aria-label="Tepaga qaytish">&#8593;</button>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('.toc-grid a[href^="#"]'));
+  var targets = links.map(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));return el?{a:a,el:el}:null;}).filter(Boolean);
+  var docEl = document.documentElement;
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); }
+    });
+  });
+  function onScroll(){
+    var st = window.pageYOffset || docEl.scrollTop || 0;
+    var sh = (docEl.scrollHeight - window.innerHeight) || 1;
+    if(progress) progress.style.width = Math.max(0, Math.min(100, st/sh*100)) + '%';
+    if(totop) totop.classList.toggle('show', st > 400);
+    var threshold = (window.innerHeight || docEl.clientHeight) * 0.30, cur = null;
+    targets.forEach(function(o){ if(o.el.getBoundingClientRect().top <= threshold) cur = o; });
+    links.forEach(function(a){ a.classList.toggle('active', !!cur && a === cur.a); });
+  }
+  if(totop) totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce?'auto':'smooth'}); });
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

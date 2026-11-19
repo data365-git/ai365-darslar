@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 365 1.0 — 04-dars Konspekti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1F3EF;
+    --surface:#FBFBF9;
+    --surface-2:#EDEFE9;
+    --ink:#15181A;
+    --ink-2:#565B60;
+    --ink-3:#83888C;
+    --line:#DBDDD5;
+    --accent:#14615C;
+    --accent-deep:#0B3B38;
+    --accent-soft:#DCEAE6;
+    --signal:#B87A22;
+    --signal-soft:#F3E7CE;
+    --warn:#A23E2A;
+    --code-bg:#E9EBE4;
+    --radius:14px;
+    --maxw:880px;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(26px,6vw,64px)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(20,97,92,.14), transparent 60%),
+      linear-gradient(180deg,#12403C 0%, #0E3633 100%);
+    color:#EAF1EE;
+    border-bottom:1px solid #0B2B29;
+  }
+  .hero .wrap{padding-top:58px;padding-bottom:52px}
+  .hero-grid{
+    position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:linear-gradient(#EAF1EE 1px,transparent 1px),linear-gradient(90deg,#EAF1EE 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(180deg,transparent,black 40%,transparent);
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:#7FC7BD;display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:#7FC7BD;display:inline-block}
+  h1.title{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.02;
+    font-size:clamp(2.4rem,7vw,4rem);margin:0 0 .35em;position:relative;color:#F4F8F6;
+  }
+  h1.title .accent{color:#8FD2C8}
+  .lede{
+    font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:44ch;color:#CDDDD8;margin:0 0 30px;position:relative;
+  }
+  .formula-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;margin-bottom:30px}
+  .chip{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    padding:7px 12px;border:1px solid rgba(143,210,200,.4);border-radius:999px;color:#CFE7E1;
+    background:rgba(143,210,200,.06);
+  }
+  .chip .plus{color:#8FD2C8;margin-right:8px}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0;position:relative;
+    border-top:1px solid rgba(234,241,238,.16);
+  }
+  .meta div{
+    padding:16px 26px 4px 0;margin-right:26px;
+  }
+  .meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6FB6AC}
+  .meta dd{margin:4px 0 0;font-family:var(--disp);font-weight:500;font-size:1.02rem;color:#EAF1EE}
+
+  /* ---------- CONTENTS ---------- */
+  .toc{padding-top:46px;padding-bottom:8px}
+  .toc h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;font-weight:500}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line)}
+  .toc-grid a{
+    display:flex;gap:14px;align-items:baseline;padding:15px 18px;background:var(--surface);
+    color:var(--ink);text-decoration:none;transition:background .18s,color .18s;
+  }
+  .toc-grid a:hover{background:var(--accent-soft);color:var(--accent-deep)}
+  .toc-grid a .n{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:24px}
+  .toc-grid a .t{font-size:15px;line-height:1.35}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding:20px 0 10px}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .sq{width:8px;height:8px;background:var(--accent);border-radius:2px;display:inline-block}
+  h2.head{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.015em;line-height:1.08;
+    font-size:clamp(1.5rem,4vw,2.05rem);margin:0 0 .55em;
+  }
+  h3.sub{font-family:var(--disp);font-weight:500;font-size:1.16rem;margin:34px 0 12px;letter-spacing:-.01em}
+  p{margin:0 0 15px}
+  a.inline{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:rgba(20,97,92,.4)}
+  a.inline:hover{text-decoration-color:var(--accent)}
+  strong{font-weight:700;color:var(--ink)}
+  em{font-style:italic;color:var(--ink-2)}
+
+  ul,ol{margin:0 0 16px;padding-left:0;list-style:none}
+  li{position:relative;padding-left:26px;margin-bottom:10px}
+  ul.dash li::before{content:"";position:absolute;left:2px;top:.72em;width:11px;height:1.5px;background:var(--accent)}
+  ol.num{counter-reset:o}
+  ol.num li{counter-increment:o;padding-left:34px}
+  ol.num li::before{
+    content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.05em;
+    font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--accent-soft);
+    border-radius:6px;padding:2px 5px;background:var(--accent-soft);
+  }
+  li ul{margin-top:10px}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--signal);
+    border-radius:10px;padding:16px 18px;margin:20px 0;font-size:15.5px;color:var(--ink-2);
+  }
+  .callout strong{color:var(--ink)}
+  .callout .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:6px}
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:2px 6px;border-radius:5px;color:var(--accent-deep)}
+
+  /* ---------- TABLES ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:22px 0;background:var(--surface);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+  thead th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;
+    text-align:left;color:var(--accent-deep);background:var(--accent-soft);
+    padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(20,97,92,.025)}
+  tbody td:first-child{font-weight:600;color:var(--ink)}
+  td .muted{color:var(--ink-3);font-size:13.5px}
+  td a{color:var(--accent-deep);font-family:var(--mono);font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(20,97,92,.35);word-break:break-all}
+  td a:hover{border-color:var(--accent)}
+  .badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .b-hi{background:#F4DED8;color:var(--warn)}
+  .b-mid{background:var(--signal-soft);color:var(--signal)}
+  .b-lo{background:var(--accent-soft);color:var(--accent-deep)}
+
+  /* ---------- SIGNATURE: FORMULA ---------- */
+  .formula{margin:26px 0 8px;display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .frow{
+    display:grid;grid-template-columns:56px 1fr;background:var(--surface);
+    transition:background .18s;
+  }
+  .frow:hover{background:var(--accent-soft)}
+  .frow .fn{
+    font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);
+    background:rgba(20,97,92,.05);
+  }
+  .fbody{padding:16px 18px}
+  .fbody .fname{font-family:var(--disp);font-weight:700;font-size:1.08rem;margin-bottom:3px}
+  .fbody .fname span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-3);margin-left:8px;letter-spacing:.04em}
+  .fbody .fdesc{font-size:15px;color:var(--ink-2);margin-bottom:9px}
+  .fbody .fex{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);padding:9px 12px;border-radius:8px;color:var(--accent-deep);line-height:1.5}
+
+  /* ---------- GLOSSARY ---------- */
+  .gloss{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:22px 0}
+  .gitem{background:var(--surface);padding:14px 18px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:baseline}
+  .gitem dt{font-family:var(--disp);font-weight:500;color:var(--accent-deep);font-size:15.5px}
+  .gitem dd{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 60px;color:var(--ink-3);font-size:13.5px}
+  footer .fnote{font-style:italic;line-height:1.6;max-width:60ch}
+  footer .sig{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;color:var(--accent)}
+
+  /* ---------- ANIM ---------- */
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.06s}.fade.d2{animation-delay:.12s}.fade.d3{animation-delay:.18s}.fade.d4{animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .toc-grid{grid-template-columns:1fr}
+    .meta div{width:50%;margin-right:0;padding-right:16px}
+    .gitem{grid-template-columns:1fr;gap:4px}
+    .gitem dt{font-size:15px}
+    .frow{grid-template-columns:46px 1fr}
+    .hero .wrap{padding-top:44px;padding-bottom:40px}
+  }
+
+  /* --- interaktivlik qo'shimchalari --- */
+  main section{scroll-margin-top:20px}
+  .toc-grid a.active{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .08s linear}
+  .totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent-deep);font-family:var(--disp);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  .totop:hover{background:var(--accent-soft)}
+  @media (prefers-reduced-motion:reduce){.progress,.totop{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker fade">AI 365 1.0 · Konspekt</div>
+    <h1 class="title fade d1">Agentning <span class="accent">anatomiyasi</span></h1>
+    <p class="lede fade d2">Agent va chatbotning farqi, uch turdagi AI agent (sensor, sintezator, qiluvchi) va har qanday agentni intellekt, tana va instruksiyadan qurish tartibi. Dars oxirida Claude Hermes orqali tanaga ulanadi va birinchi Telegram bot ishga tushadi.</p>
+
+    <div class="formula-chips fade d2" aria-label="Mavzular">
+      <span class="chip">Agent vs Chatbot</span>
+      <span class="chip"><span class="plus">·</span>Sensor-Sintez-Qiluvchi</span>
+      <span class="chip"><span class="plus">·</span>Intellekt-Tana-Instruksiya</span>
+      <span class="chip"><span class="plus">·</span>Skill (mahorat)</span>
+      <span class="chip"><span class="plus">·</span>Hermes + Telegram</span>
+    </div>
+
+    <dl class="meta fade d3">
+      <div><dt>Dars</dt><dd>№ 04</dd></div>
+      <div><dt>Mavzu</dt><dd>AI agent nazariyasi va Hermes orqali birinchi ulanish</dd></div>
+      <div><dt>Format</dt><dd>Oflayn, nazariya + amaliyot</dd></div>
+      <div><dt>Til</dt><dd>O‘zbekcha</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ================= CONTENTS ================= -->
+<nav class="wrap toc">
+  <h2>Mundarija</h2>
+  <div class="toc-grid">
+    <a href="#s1"><span class="n">01</span><span class="t">Agent va chatbotning farqi</span></a>
+    <a href="#s2"><span class="n">02</span><span class="t">Agent nega kerak</span></a>
+    <a href="#s3"><span class="n">03</span><span class="t">Uch turdagi AI agent</span></a>
+    <a href="#s4"><span class="n">04</span><span class="t">Nega odam kerak: AI'ning chegarasi</span></a>
+    <a href="#s5"><span class="n">05</span><span class="t">AI agentning anatomiyasi: uch qism</span></a>
+    <a href="#s6"><span class="n">06</span><span class="t">Agent qurish bosqichlari</span></a>
+    <a href="#s7"><span class="n">07</span><span class="t">Skill (mahorat)</span></a>
+    <a href="#s8"><span class="n">08</span><span class="t">Amaliy mashg'ulot: Hermes, Claude va Telegram</span></a>
+    <a href="#s9"><span class="n">09</span><span class="t">★ Uy ishi</span></a>
+    <a href="#gloss"><span class="n">§</span><span class="t">Glossariy</span></a>
+    <a href="#progs"><span class="n">§</span><span class="t">Vositalar jadvali</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 01 -->
+  <section id="s1">
+    <p class="eyebrow"><span class="sq"></span>01 — Asosiy farq</p>
+    <h2 class="head">Agent va chatbotning farqi</h2>
+    <p>Dars AI'ni ishlatishning uch darajasidan boshlandi.</p>
+    <ol class="num">
+      <li><strong>Google darajasi</strong> — savol berasiz, javob olasiz, boshqa narsa bo'lmaydi.</li>
+      <li><strong>Copilot darajasi</strong> — AI yoningizdagi qo'shimcha yordamchi: fayl berasiz, savol so'raysiz, u tayyor hisobot yoki natija qilib beradi. Ko'pchilik hozir shu darajada ishlatadi.</li>
+      <li><strong>Avtopilot darajasi</strong> — AI sizning o'rningizga vazifani bajaradi. Aynan shu darajaga ulanish bugungi darsning maqsadi.</li>
+    </ol>
+    <ul class="dash">
+      <li>Chatbot — savol-javob tizimi, xotirasi yo'q: bir million tokenlik kontekstdan (taxminan 1200 betlik ma'lumot — <span class="muted">tekshiring</span>) tashqarisi esdan chiqib ketadi.</li>
+      <li>Agent — xuddi avtopilotga o'xshaydi: sizsiz ko'ra oladi, fikrlay oladi, qila oladi va eslay oladi. Xotirasida oldin yozilgan hamma narsa saqlanadi.</li>
+    </ul>
+  </section>
+
+  <!-- 02 -->
+  <section id="s2">
+    <p class="eyebrow"><span class="sq"></span>02 — Motivatsiya</p>
+    <h2 class="head">Agent nega kerak</h2>
+    <ul class="dash">
+      <li>Agent kerak bo'ladigan vazifalarni aniqlash uchun metafora: siz svetofor yoki ko'prikdagi tiqilinch nuqtasi bo'lsangiz — ya'ni sizsiz jarayon to'xtab qoladigan joy bo'lsa, birinchi navbatda aynan shu vazifani agentga topshirish kerak.</li>
+      <li>Agent — xuddi stajyorga o'xshaydi: aqlli, tilni biladigan, lekin sohani tushunmaydigan odam. Unga qanchalik aniq va chuqur instruksiya (lavozim yo'riqnomasi) berilsa, shunchalik tez va sifatli natija beradi.</li>
+      <li>AI'dan eng katta qiymatni o'z sohasini chuqur biladigan, ekspert odam oladi — sohani tushunmasa, AI'dan ham natija sug'urib ola olmaydi.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Misol</span>
+      Yangi xodimning to'liq ishga kirishib ketishi odatda bir necha oy davom etadi, chunki u ko'z-quloq bilan, kuzatib, so'rab-surishtirib o'rganadi. Bir kompaniyada sotuvchilarning onboarding muddatini qisqartirish uchun kompaniya madaniyati, terminlar va qoidalarning har biri alohida hujjatga (o'nlab bandli) yozib chiqilgan. Natijada yangi xodim bir hafta ichida ishga kirishib ketgan. AI agentga ish berganda ham xuddi shunday: vazifani lavozim yo'riqnomasiga aylantirib, chuqur yozib chiqish kerak.
+    </div>
+    <ul class="dash">
+      <li>Agar o'zingiz sohani chuqur tushuntirib yoza olmasangiz, ikkinchi yo'l bor: AI'ni shu soha bo'yicha ekspert manbalarga (kitoblar, kurslar) o'qitib qo'yish — bu mavzuga keyinroq qaytiladi.</li>
+      <li>Agent savol so'ramaydi (yoki juda kam so'raydi): unga tayyor instruksiya bergansiz, shu qolip bo'yicha ishlab, natija chiqarib beradi.</li>
+    </ul>
+  </section>
+
+  <!-- 03 -->
+  <section id="s3">
+    <p class="eyebrow"><span class="sq"></span>03 — Turlari</p>
+    <h2 class="head">Uch turdagi AI agent</h2>
+    <p>Agentlar uchta turga bo'linadi: sensorlar, sintezatorlar va qiluvchilar.</p>
+
+    <h3 class="sub">Sensorlar (datchiklar)</h3>
+    <p>Sensorlar — ma'lumot yig'ish bilan shug'ullanadigan agentlar; xuddi tepalikka chiqib qarab turadigan qo'riqchiga o'xshaydi.</p>
+    <div class="callout">
+      <span class="lbl">Muammo</span>
+      Ko'p korxonalarda ma'lumot bir necha joyda (qog'ozda, botda, Telegram'da, Excel'da) tarqoq saqlanadi. Misol: yuk tarozidan ma'lumot botga tushadi, odam uni qo'lda nakladnoyga, keyin daftarga, keyin Excel'ga, keyin yana boshqa Excel'ga qayta ko'chiradi — bir ma'lumot 7–8 marta qayta yoziladi.
+    </div>
+    <ul class="dash">
+      <li>Sensor shu tizimlarning (bot, Telegram, jadval, CRM) hammasiga ulanib, ma'lumotni avtomatik tortib, bitta markaziy joyga yig'adi.</li>
+      <li>Misol: HR'ga bir vaqtda juda ko'p ariza tushganda, odam ulgurmagani uchun ko'pini ko'rib chiqmasdan tashlab yuboradi. Sensor HH platformasi, Telegram va boshqa manbalardan kelgan ma'lumotni filtrlab, markaziy joyga yig'ib beradi.</li>
+    </ul>
+
+    <h3 class="sub">Sintezatorlar</h3>
+    <p>Sintezatorlar yig'ilgan ma'lumotni tahlil qilib, xulosa beradi — odam fizik jihatdan ulgura olmaydigan hajmdagi ma'lumotni tezda tahlil qiladi.</p>
+    <div class="callout">
+      <span class="lbl">Misol</span>
+      Call-markazda sotuv bo'limi rahbari haftasiga yuzlab soatlab qo'ng'iroq audiosini to'liq eshitib chiqa olmaydi, odatda bir qismini tanlab eshitadi. Sintezator barcha audioni tahlil qilib, naqshlarni (pattern) topadi: masalan, qaysi vaqt oralig'ida mijozlar telefonga javob bermasligi va nima sababdan — buni odam oldindan taxmin qilib topa olmagan, AI tezda topgan.
+    </div>
+    <ul class="dash">
+      <li>Yana bir misol: o'quvchilari va o'qituvchilari ko'p bo'lgan ta'lim muassasasida har bir o'qituvchining o'ziga xos talabi (qaysi vaqt mos, qaysi emas) bilan dars jadvalini qo'lda tuzish mumkin bo'lmay qolgan holatda, AI'ga bir necha yuzlab prompt berib, jadval muvofiqlashtirilgan.</li>
+      <li>Sintezator massiv ma'lumotni yig'ib, tartiblab, xulosa chiqaradi; qarorni odam qabul qiladi.</li>
+    </ul>
+
+    <h3 class="sub">Qiluvchilar (ijrochilar)</h3>
+    <p>Ma'lumot yig'ildi, undan xulosa olindi — endi shu xulosaga asoslanib harakat qilish qismi qoladi. Buni qiluvchi agent bajaradi.</p>
+    <div class="callout">
+      <span class="lbl">Misol</span>
+      Reklama kabinetida (targeting) ko'p kompaniya bitta kabinetda 20 tagacha reklama yuritadi va har birini qo'lda kuzatish qiyin. Bir misolda reklama agentligi kabinetga to'liq nazorat qila olmagani uchun sifatsiz lidlar ko'p tushib kelgan. Yechim: avval sensor reklama kabineti, sotuv tizimi va Telegram chatlardan ma'lumot yig'di; keyin sintezator bu ma'lumotni tahlil qilib, qaysi reklama kampaniyasi sifatli lid berayotganini ko'rsatdi; oxirida qiluvchi agent har hafta tahlilga asoslanib tavsiya berib, keraksiz kampaniyalarni o'chirib-yoqib turadigan qilib qo'yildi. Natijada uchrashuvlar soni sezilarli oshdi (aniq raqamlar — <span class="muted">tekshiring</span>).
+    </div>
+    <ul class="dash">
+      <li>Yana bir misol: uchrashuvlar yoki suhbatlar tugagach, qiluvchi agent kalendarni, Telegram chatni va CRM'ni tekshirib, suhbat konspektini yozib, kerakli odamga avtomatik jo'natadi.</li>
+      <li>Zanjir shu tartibda ishlaydi: avval ma'lumot yig'ish (sensor), keyin undan xulosa olish (sintezator), so'ngra harakat qilish (qiluvchi). Bitta vazifani bajarish uchun uchtasi ham shart emas — agent faqat bittasini bajarishi ham mumkin.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Amaliyot</span>
+      Darsda ishtirokchilar o'z ishidan uchta vazifa yozib, ularning sensor, sintezator yoki qiluvchi zanjirining qaysi qismiga tushishini aniqlashga harakat qildi. Har bir vazifaga bitta filtr shart emas — bitta vazifa faqat bir bosqichga tushishi ham mumkin.
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="s4">
+    <p class="eyebrow"><span class="sq"></span>04 — Chegara</p>
+    <h2 class="head">Nega odam kerak: AI'ning chegarasi</h2>
+    <ul class="dash">
+      <li>AI rost gapni va yolg'on gapni bir xil ishonchli ohangda aytadi — tashqi ko'rinishidan farqini bilib bo'lmaydi.</li>
+      <li><strong>Misol</strong> — Bir marketolog targeting bo'yicha AI'dan maslahat olib, aytilganidek harakat qilgan, lekin ichki tajriba va mantiqqa asoslanib "bu yerda nimadir noto'g'ri" degan intuitsiyaga amal qilib tekshirgan va AI noto'g'ri yo'nalishga olib ketayotganini aniqlagan.</li>
+      <li>Shu sabab, agentni qurayotganda har doim qaror qabul qiluvchi (ha/yo'q tugmasini bosadigan) odam qoldirilishi shart, ayniqsa katta byudjet yoki risk bilan bog'liq qadamlarda.</li>
+    </ul>
+  </section>
+
+  <!-- 05 -->
+  <section id="s5">
+    <p class="eyebrow"><span class="sq"></span>05 — Tuzilish</p>
+    <h2 class="head">AI agentning anatomiyasi: uch qism</h2>
+    <p>Har qanday AI agent uch qismdan iborat: intellekt, tana va instruksiya.</p>
+
+    <h3 class="sub">Intellekt (miya)</h3>
+    <ul class="dash">
+      <li>Intellekt — Claude, OpenAI, Gemini kabi AI modeli. Dars davomida Claude tavsiya etiladi (tajribada muvofiq kelgan — <span class="muted">tekshiring</span>).</li>
+      <li>Intellektda xotira va "qo'l-oyoq" (tashqi tizimlarga ulanish) yo'q. Misol: ijtimoiy tarmoqlar reklama orqali pul topgani uchun AI'larni o'z platformasiga kiritmaydi va kelajakda ham kiritmasligi mumkin.</li>
+    </ul>
+
+    <h3 class="sub">Tana (xotira + "qo'l-oyoq")</h3>
+    <ul class="dash">
+      <li>Katta AI kompaniyalari intellektga xotira qo'shishi iqtisodiy jihatdan juda qimmat: ma'lumotlar markazlarining o'zi katta miqdorda elektr energiyasi sarflaydi (aniq raqamlar — <span class="muted">tekshiring</span>), xotira qo'shish bu sarfni bir necha baravar oshiradi.</li>
+      <li>Shu sababli xotirani foydalanuvchi o'zi texnik tomondan ta'minlashi kerak — bu "tana" vazifasi.</li>
+      <li>Tana ichida ikki narsa bor: <strong>xotira</strong> (avval aytilgan, qilingan ishlar saqlanadi, 100% emas, lekin odamdan ko'ra ishonchliroq) va <strong>"qo'l-oyoq"</strong> (Telegram, 1C, brauzer, CRM va ijtimoiy tarmoqlarga ulanish imkoni). Tana AI'ni bu tizimlarga ulab, odamdan bir necha baravar tezroq ishlashini ta'minlaydi.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Misol</span>
+      Instagram kontentini chuqur tahlil qilish (profil, hook, taklif, raqobatchilar) odatda faqat yirik kontraktli marketing agentliklariga ko'tariladigan ish. Tana (ijtimoiy tarmoqqa ulanish) orqali bu tahlilni agent o'zi bajara oladi, chunki AI'ning o'zi ijtimoiy tarmoqqa to'g'ridan-to'g'ri ulana olmaydi.
+    </div>
+
+    <h3 class="sub">Instruksiya</h3>
+    <ul class="dash">
+      <li>Instruksiyasiz aqlli agent — ishlatib bo'lmaydigan stajyor bilan bir xil: unga to'g'ri vazifa uqtirilmasa, natija chiqmaydi.</li>
+      <li>Savol "bu ishni AI qila oladimi?" emas, balki "buni qanday qildirsa bo'ladi?" bo'lishi kerak.</li>
+      <li>Instruksiya bermaslik nimaga olib keladi: agentga pozitsiya, muomala qoidalari va chegaralar berilmasa, u o'zi tasodifiy yo'l tanlaydi (masalan, mijozlar bilan haddan tashqari qo'pol yoki rasmiy bo'lmagan tilda gaplashishi mumkin).</li>
+    </ul>
+  </section>
+
+  <!-- 06 -->
+  <section id="s6">
+    <p class="eyebrow"><span class="sq"></span>06 — Qurilish</p>
+    <h2 class="head">Agent qurish bosqichlari</h2>
+    <p>Agent qurishda uchta asosiy bosqich bor.</p>
+    <ol class="num">
+      <li><strong>Vazifalarni atomlarga bo'lib yozish.</strong> Avvalgi darslarda chizilgan BPMN jarayon xaritasi va oltita filtr asosida, qaysi vazifani avtomatlashtirish kerak, qaysisini kerak emasligini belgilash.</li>
+      <li><strong>Bitta vazifani qadamlarga bo'lish.</strong> Eng yuqori ustuvorlikdagi vazifa olinadi va u kichik qadamlarga bo'linadi. Agar soha tushunarli bo'lmasa, ikki yo'l bor: (a) ekspertdan savol-javob orqali qadamlarni sug'urib olish, (b) AI'ga sohani mustaqil tadqiq qildirish — masalan, 30–40 ta havolani o'qib, qadamlarni o'zi yozib kelishini so'rash. Bunda tanqidiy fikrlash va "bu yerda nimadir noto'g'ri" degan intuitsiyaga e'tibor berish kerak.</li>
+      <li><strong>Har bir qadamga instruksiya yozish.</strong> Instruksiya tarkibida: rol, vazifa, bajarish ketma-ketligi, chegaralar (ramkalar) va kutilayotgan natija bo'lishi kerak.</li>
+    </ol>
+    <div class="callout">
+      <span class="lbl">Misol</span>
+      Montaj (motion grafika) sohasida instruksiyaning o'zi yetarli bo'lmagan holatlar bo'ladi: AI xohlangan uslubni "taxmin" qila olmaydi. Bunday qadamlarda AI'ga tayyor referenslar (misol: papkaga solingan namunali rasm va videolar) berilib, "miyasi o'qitiladi" — instruksiya bilan ish bitmagan joyda bu usul ishlatiladi.
+    </div>
+
+    <h3 class="sub">Agent bilan ishlashda e'tiborga olinadigan qoidalar</h3>
+    <ul class="dash">
+      <li><strong>Vazifalarni atomlarga bo'lish.</strong> Bitta uzun prompt bilan hammasini hal qilib olish mumkin emas — noaniq so'rov noto'g'ri natijaga olib keladi (masalan, "suv olib kel" desangiz, boshqa narsa olib kelishi mumkin).</li>
+      <li><strong>Odam ishtirok etadigan qadam majburiy.</strong> AI ba'zi qadamlarda zo'r ishlaydi, ba'zilarida yo'l qo'yib yuboradi — shuning uchun hech bo'lmaganda bitta qadamda qaror qabul qiluvchi odam bo'lishi kerak.</li>
+      <li><strong>Fundamental qoidalarni oldindan berish.</strong> AI o'zi so'ramaydi: agar pozitsiya, ohang (tone of voice) va boshqa qoidalar oldindan berib qo'yilmasa, AI o'zi tasodifiy yo'l tanlaydi va keyin natijadan norozi bo'lib qolish mumkin.</li>
+      <li><strong>Natija uchun referens bering.</strong> Kutilgan natijani so'z bilan tushuntirish kamida yetarli bo'lmaydi; vizual yoki tayyor namuna (referens) qo'shilsa, natija aniqroq chiqadi.</li>
+      <li><strong>Edge case'larni (chegara holatlar) oldindan yozib qo'ying.</strong> "Bunday bo'lsa, nima bo'ladi?" degan savollarga (masalan, server yoki elektr uzilib qolsa) oldindan javob tayyorlab qo'yilmasa, agent sababini bilmay to'xtab qolishi va buni hech kim darhol sezmasligi mumkin. Yechim: shunday holatlar yuzaga kelganda avtomatik xabar yuboradigan qilib sozlash.</li>
+      <li><strong>Qadamma-qadam qurish, parallel emas.</strong> Bir martada ko'p agentni yoki ko'p qadamni birdan qurishga urinish — hech biri oxiriga yetmaydigan "chala" natijalarga olib keladi. Har bir qadamni to'liq sinab, qoniqarli natijaga olib kelib, keyin navbatdagisiga o'tish tavsiya etiladi.</li>
+      <li><strong>Task ownership (vazifaning egaligi).</strong> Vazifa birovga topshirilganda, u har qadamda "buni qilaymi, buni qilaymi?" deb so'rab turmasligi kerak — tayyor takliflarni qisqa taqdim etib, qaror qabul qilish uchun "ha/yo'q" darajasiga olib kelishi kerak. Agentni ham shu tarzda sozlash kerak: tayyor variantlar bilan kelsin, siz faqat tasdiqlang.</li>
+      <li><strong>Proksi (mas'uliyatsizlik) bo'lmasligi kerak.</strong> "AI qildi, bilmayman" degan javob qabul qilinmaydi — mas'uliyat doim odamda qoladi, AI'da emas. Agentni qurayotganda har bir qadamda kim javobgar ekanini aniq belgilash kerak.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Xulosa</span>
+      <strong>Agent — bu stajyor.</strong> Vazifa qanchalik aniqlikda berilsa, natija ham shunchalik aniq va sifatli bo'ladi.
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="s7">
+    <p class="eyebrow"><span class="sq"></span>07 — Instrument</p>
+    <h2 class="head">Skill (mahorat)</h2>
+    <ul class="dash">
+      <li>Skill — instruksiyaning nomi; o'zbekchada "mahorat". Oddiy matn (odatda <code>.md</code> fayl) ko'rinishida yoziladi, maxsus papkaga joylashtirilganda AI'ning ko'nikmasiga aylanadi.</li>
+      <li>Skill faqat agent ichida emas, istalgan joyda ishlatiladi: masalan, prezentatsiya tayyorlash yoki ovozli xabarni matnga o'girish uchun alohida skill yozib qo'yish mumkin — har safar qaytadan tushuntirish shart bo'lmaydi.</li>
+      <li>Takrorlanuvchi har qanday ish (hisobot yozish, odamlar bilan gaplashish shablon bo'yicha va h.k.) skillga aylantirilsa, vaqt tejaladi.</li>
+      <li>Hermes (agent platformasi, <span class="muted">tekshiring</span>) o'zi ham suhbatlarni tahlil qilib, takrorlanayotgan vazifalarni avtomatik yangi skillga aylantirib qo'yadigan rejimga ega.</li>
+      <li>Qadamlar ko'p va murakkab bo'lsa, bitta skill o'rniga, bir nechta skill'dan iborat alohida agent qurish tavsiya etiladi — agent, aslida, skill'lar to'plami.</li>
+    </ul>
+  </section>
+
+  <!-- 08 -->
+  <section id="s8">
+    <p class="eyebrow"><span class="sq"></span>08 — Amaliyot</p>
+    <h2 class="head">Amaliy mashg'ulot: Hermes, Claude va Telegramni ulash</h2>
+    <p>Amaliyot uchta skillni ketma-ket o'rnatishdan iborat bo'ldi.</p>
+    <ol class="num">
+      <li><strong>Birinchi skill — intellektni tanaga ulash</strong> (Claude'ni Hermes'ga ulash). Claude dasturida Code rejimiga o'tilib, yangi sessiya ochildi, kompyuterda alohida ishlatiladigan papka tanlandi, Telegram guruhidagi "Materiallar" bo'limidan birinchi skill fayli shu papkaga tashlandi va Claude Code ichiga yuklandi. Model — Opus, effort — medium tanlandi (effort darajalari: Low, Medium, High, Extra, Ultra — pastki darajalarga mos ravishda; Fable darajasiga tegilmasligi alohida ta'kidlandi).</li>
+      <li><strong>Ikkinchi skill — tanaga "qo'l" berish</strong> (Telegram botga ulash). Telegram'dagi BotFather orqali olingan bot kaliti (token) Hermes'ning yangi sessiyasiga joylashtirilib, "Telegram botni ula" buyrug'i bilan ulash amalga oshirildi.</li>
+      <li><strong>Uchinchi skill — ovozli xabarni matnga o'girish.</strong> Bu AI turlari orasida ovozni matnga aylantirish uchun alohida model ishlatilishiga yordam beradi; darsda vaqt yetganicha ulandi.</li>
+    </ol>
+    <ul class="dash">
+      <li>Jarayon davomida eslatildi: ulanish paytida Claude Code (dasturlash muhiti) tushunarsiz xabar bersa, "menga yosh bola tilida tushuntir" deb so'rash va qadamma-qadam ketish tavsiya etildi.</li>
+      <li>Hermes doimiy ishlashi uchun kompyuter (noutbuk emas, 24/7 yonib turadigan, yetarli tezkor xotirali kompyuter) kerak bo'ladi — noutbuk yopilganda agent ham o'chib qoladi.</li>
+      <li>API kalitlarni boshqarish uchun OpenRouter platformasi (<span class="muted">tekshiring</span>) tavsiya etildi: turli loyihalar uchun alohida kalit ajratib, qaysi loyiha qancha token sarflayotganini kuzatish imkonini beradi.</li>
+      <li>Model tanlash: oddiy vazifalar (Telegramga ulash kabi) uchun Sonnet yetarli, keyingi, murakkabroq vazifalar uchun Opus tavsiya etildi.</li>
+      <li>Amaliyot davomida ko'pchilikda o'rnatish turli bosqichda (foiz ko'rsatkichi) to'xtab qoldi — bu texnik tayyorgarlik (kompyuter quvvati, internet, operatsion tizim) farqiga bog'liq, kuratorlar yordam berdi.</li>
+    </ul>
+  </section>
+
+  <!-- UY ISHI -->
+  <section id="s9">
+    <p class="eyebrow"><span class="sq"></span>★ — Uy ishi</p>
+    <h2 class="head">Uy ishi</h2>
+    <ol class="num">
+      <li>Keyingi darsgacha o'zingizning ishingiz uchun kichkina (hajmi farqi yo'q) bitta AI agent yasab kelish kerak.</li>
+      <li>Agentni oldingi darslarda yozilgan vazifalar ro'yxati va BPMN chizmasidan kelib chiqib tanlang.</li>
+      <li>Savol tug'ilsa, kuratorlardan so'rang.</li>
+      <li>Baholash: uy ishi ball bilan baholanadi. Kuratorlar guruhga mezonlarni oldindan yuboradi (masalan, 9 ball uchun qanday talablar, 5 ball uchun qanday talablar bajarilgan bo'lishi kerak). Ishingizni shu mezonlarga qarab tayyorlang.</li>
+    </ol>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section id="gloss">
+    <p class="eyebrow"><span class="sq"></span>§ — Atamalar</p>
+    <h2 class="head">Glossariy</h2>
+    <dl class="gloss">
+      <div class="gitem"><dt>Agent</dt><dd>Sizning o'rningizga mustaqil ravishda ko'ra oladigan, fikrlay oladigan, qila oladigan va eslay oladigan AI tizimi</dd></div>
+      <div class="gitem"><dt>Chatbot</dt><dd>Faqat savol-javob bilan cheklangan, xotirasiz AI tizimi</dd></div>
+      <div class="gitem"><dt>Sensor (datchik)</dt><dd>Turli manbalardan ma'lumot yig'ib, bitta joyga markazlashtiruvchi agent</dd></div>
+      <div class="gitem"><dt>Sintezator</dt><dd>Yig'ilgan ma'lumotni tahlil qilib, xulosa va insayt beruvchi agent</dd></div>
+      <div class="gitem"><dt>Qiluvchi (ijrochi)</dt><dd>Xulosaga asoslanib amaliy harakat (yozish, ulash, o'chirish-yoqish va h.k.) bajaruvchi agent</dd></div>
+      <div class="gitem"><dt>Intellekt</dt><dd>Agentning "miyasi": Claude, OpenAI, Gemini kabi AI modeli</dd></div>
+      <div class="gitem"><dt>Tana</dt><dd>Agentning xotira va tashqi tizimlarga ulanish ("qo'l-oyoq") qismi</dd></div>
+      <div class="gitem"><dt>Instruksiya</dt><dd>Agentga vazifani aniq tushuntirib beruvchi yo'riqnoma</dd></div>
+      <div class="gitem"><dt>Skill (mahorat)</dt><dd>Oddiy matn ko'rinishidagi, AI'ga o'rnatiladigan tayyor ko'nikma/instruksiya</dd></div>
+      <div class="gitem"><dt>Task ownership</dt><dd>Vazifaning egaligi: topshirilgan ishni oxirigacha mustaqil bajarib, faqat qaror uchun "ha/yo'q" darajasida taklif keltirish</dd></div>
+      <div class="gitem"><dt>Proksi (mas'uliyatsizlik)</dt><dd>Mas'uliyatni AI'ga yoki boshqa vositaga "topshirib qo'yish" xatosi</dd></div>
+      <div class="gitem"><dt>Edge case (chegara holat)</dt><dd>Kutilmagan yoki istisno holat; oldindan javobi tayyorlab qo'yiladigan stsenariy</dd></div>
+      <div class="gitem"><dt>Pattern (naqsh)</dt><dd>Ma'lumotlar ichidagi takrorlanuvchi bog'liqlik, odam fizik jihatdan topa olmaydigan hajmdagi tahlil orqali aniqlanadi</dd></div>
+      <div class="gitem"><dt>Parametrizatsiya</dt><dd>Kontent yoki jarayonni aniq o'lchov va ko'rsatkichlar bo'yicha tahlil qilish usuli</dd></div>
+      <div class="gitem"><dt>Hermes</dt><dd>Agentlarni kompyuterda ishga tushiruvchi va xotirasini saqlovchi platforma (tekshiring)</dd></div>
+      <div class="gitem"><dt>OpenRouter</dt><dd>Turli AI modellarga bir joydan ulanish va API kalitlarni alohida-alohida boshqarish platformasi (tekshiring)</dd></div>
+    </dl>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="progs">
+    <p class="eyebrow"><span class="sq"></span>§ — Ma'lumotnoma</p>
+    <h2 class="head">Vositalar va tizimlar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nom</th><th>Turi</th><th>Darsda vazifasi</th><th>Havola</th></tr></thead>
+        <tbody>
+          <tr><td>Claude</td><td>AI modeli (intellekt)</td><td>Agentning "miyasi"; Claude Code orqali skill o'rnatish</td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td></tr>
+          <tr><td>Claude Code</td><td>AI muhiti (kompyuterda)</td><td>Skill fayllarini yuklash va Hermes'ga ulash jarayonini boshqarish</td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td></tr>
+          <tr><td>Hermes</td><td>Agent platformasi (tana)</td><td>Claude'ni xotira va tashqi tizimlarga ulaydigan asosiy vosita</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Telegram / BotFather</td><td>Messenger / bot yaratish vositasi</td><td>Agentga "qo'l" (tashqi ulanish) berish uchun bot va token olish</td><td><a href="https://telegram.org" target="_blank" rel="noopener">telegram.org</a></td></tr>
+          <tr><td>OpenRouter</td><td>API boshqaruv platformasi</td><td>Turli loyihalar uchun alohida API kalit va token sarfini kuzatish</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Remotion</td><td>Dasturlash orqali video/motion yaratish vositasi</td><td>Motion grafikani kod orqali sifatli qilish uchun tilga olindi</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-3);font-size:14px">Model nomlari (Opus, Sonnet, Fable), effort darajalari, token va elektr sarfiga oid raqamlar darsda aytilganicha yozildi — tekshiring.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="fnote">Kiritilmadi: ishtirokchilarning va kompaniyalarning ismlari, shaxsiy/biznes summalari va kontraktlar, norasmiy suhbatlar (choy, kamera, xona tashkiliy gaplari), texnik nosozliklar bilan bog'liq uzun muhokamalar, reklama va video demo chekinishlari; siyosiy-etnik mavzudagi chekinishlar yo'q edi. Uy ishi berildi (oxirgi bo'lim). Transkriptda ikki katta bo'shliq bor: 02:14–02:30 oraligida (amaliy o'rnatish davri, nutq yozilmagan) va 03:29–04:00 oraligida (amaliy ulash davri). 04:05 dan keyingi qism dars tugagandan keyingi, boshqa ishtirokchilar bilan alohida suhbat/intervyu bo'lgani uchun konspektga kiritilmadi. Oxirgi vaqt belgisi: 04:10:45.</p>
+  <p class="sig">AI 365 1.0 · 04-dars · Konspekt</p>
+</footer>
+<button class="totop" id="totop" aria-label="Tepaga qaytish">&#8593;</button>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('.toc-grid a[href^="#"]'));
+  var targets = links.map(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));return el?{a:a,el:el}:null;}).filter(Boolean);
+  var docEl = document.documentElement;
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); }
+    });
+  });
+  function onScroll(){
+    var st = window.pageYOffset || docEl.scrollTop || 0;
+    var sh = (docEl.scrollHeight - window.innerHeight) || 1;
+    if(progress) progress.style.width = Math.max(0, Math.min(100, st/sh*100)) + '%';
+    if(totop) totop.classList.toggle('show', st > 400);
+    var threshold = (window.innerHeight || docEl.clientHeight) * 0.30, cur = null;
+    targets.forEach(function(o){ if(o.el.getBoundingClientRect().top <= threshold) cur = o; });
+    links.forEach(function(a){ a.classList.toggle('active', !!cur && a === cur.a); });
+  }
+  if(totop) totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce?'auto':'smooth'}); });
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

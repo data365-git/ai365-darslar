@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Урок 1 · Первое приложение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--paper:#FAF9F6;--ink:#15141A;--accent:#4B3BFF;--deep:#3A2CE0;--muted:#66646E;--line:#E6E4DD;--soft:#EEEBFF;--green:#1E9E5A;--red:#E5472B;--tg:#229ED9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0e0e12}
+body{font-family:"Inter",-apple-system,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc(100vh * 16/9));height:min(100vh,calc(100vw * 9/16));container-type:size;overflow:hidden;background:var(--paper)}
+body.striped #stage{width:min(100vw,calc((100vh - 124px) * 16/9));height:min(calc(100vh - 124px),calc(100vw * 9/16))}
+#deck{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,7cqw,110px);background:var(--paper);opacity:0;visibility:hidden;transition:opacity .3s ease}
+.slide.active{opacity:1;visibility:visible}
+.slide.fill{background:var(--accent);color:#fff}
+.slide.soft{background:var(--soft)}
+.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;font-size:clamp(.5rem,1.5cqw,1rem);letter-spacing:.14em;margin-bottom:1.4cqh}
+.slide.fill .eyebrow{color:#CFC8FF}
+h1{font-size:clamp(1rem,6.6cqw,5rem);line-height:1.02;letter-spacing:-.03em;font-weight:900;text-wrap:balance;max-width:16ch}
+h2{font-size:clamp(.9rem,4.4cqw,3.3rem);line-height:1.06;letter-spacing:-.025em;font-weight:800;text-wrap:balance;max-width:20ch}
+.lead{font-size:clamp(.66rem,2.3cqw,1.7rem);line-height:1.38;color:var(--muted);margin-top:2.2cqh;max-width:32ch;font-weight:500}
+.slide.fill .lead{color:#E9E6FF}
+.point{font-size:clamp(.62rem,2cqw,1.45rem);line-height:1.42;margin-top:2cqh;max-width:36ch;font-weight:600}
+.slide.fill .point{color:#EbE9FF}
+.small{font-size:clamp(.5rem,1.45cqw,1.05rem);color:var(--muted);font-weight:600;margin-top:1.6cqh;max-width:52ch;line-height:1.45}
+.accent{color:var(--accent)}strong{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:1.2cqw;margin-top:2.6cqh;max-width:60ch}
+.chip{border:2px solid var(--accent);border-radius:999px;padding:.8cqh 1.6cqw;font-size:clamp(.55rem,1.8cqw,1.25rem);font-weight:800;color:var(--deep);background:#fff}
+ul.steps{margin-top:2.4cqh;list-style:none;display:grid;gap:1.4cqh;max-width:52ch;counter-reset:s}
+ul.steps li{counter-increment:s;display:flex;gap:1.4cqw;font-size:clamp(.58rem,1.9cqw,1.35rem);line-height:1.3;align-items:baseline;font-weight:600}
+ul.steps li::before{content:counter(s);flex:none;width:3.4cqh;height:3.4cqh;min-width:18px;min-height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+ul.list{margin-top:2.2cqh;list-style:none;display:grid;gap:1.3cqh;max-width:52ch}
+ul.list li{display:flex;gap:1.2cqw;font-size:clamp(.58rem,1.85cqw,1.3rem);line-height:1.32;align-items:baseline;font-weight:600}
+ul.list li::before{content:"—";color:var(--accent);font-weight:800;flex:none}
+.prompt{background:#15141A;color:#EDEBFF;border-radius:12px;padding:1.8cqh 2cqw;margin-top:2.4cqh;font-size:clamp(.5rem,1.5cqw,1.02rem);line-height:1.55;max-width:60ch}
+.prompt .pl{color:#9E90FF;font-weight:800;font-size:.62em;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.6em}
+.prompt b{color:#fff}
+.viz{margin-top:2.6cqh;width:100%;max-width:64cqw}.viz svg{width:100%;height:auto;display:block}
+.counter{position:absolute;right:2cqw;bottom:2cqh;font-size:clamp(.5rem,1.6cqh,.85rem);font-weight:800;color:#fff;letter-spacing:.1em;font-variant-numeric:tabular-nums;z-index:20;mix-blend-mode:difference}
+.ovl{position:fixed;inset:0;background:#0e0e12;z-index:60;overflow:auto;padding:26px;display:none;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px;align-content:start}
+.ovl.show{display:grid}
+.ovl .thumb{position:relative;overflow:hidden;border-radius:10px;cursor:pointer;border:2px solid #2a2a33;background:var(--paper)}
+.ovl .thumb.cur{border-color:var(--accent)}
+.ovl .frame{position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none;container-type:size}
+.ovl .num{position:absolute;left:8px;bottom:6px;z-index:3;font-size:12px;font-weight:800;color:#fff;mix-blend-mode:difference}
+.ovlclose{position:fixed;top:16px;right:20px;z-index:61;color:#fff;font-weight:800;cursor:pointer;font-size:13px;border:1.5px solid #fff;border-radius:999px;padding:.3rem .8rem;display:none}
+.ovlclose.show{display:block}
+.strip{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(21,20,26,.96);padding:10px 12px;display:flex;align-items:center;gap:10px;overflow-x:auto;transform:translateY(101%);transition:transform .28s ease}
+.strip.show{transform:translateY(0)}
+.strip .sthumb{position:relative;flex:0 0 auto;width:150px;border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid #3a3a44;background:var(--paper)}
+.strip .sthumb.cur{border-color:var(--accent)}
+.strip .sframe{position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none;container-type:size}
+.strip .snum{position:absolute;left:5px;bottom:3px;z-index:2;font-size:10px;font-weight:800;color:#fff;mix-blend-mode:difference}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(21,20,26,.97);color:#fff;padding:20px 30px 28px;transform:translateY(101%);transition:transform .28s ease;max-height:46vh;overflow:auto}
+#notes.show{transform:translateY(0)}
+#notes .nlbl{color:#9E90FF;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;margin-bottom:.5rem}
+#notes p{font-size:1.02rem;line-height:1.5;max-width:78ch}
+
+.slide.tight{padding:clamp(10px,3.4cqh,60px) clamp(12px,5cqw,90px)}
+.viz.big{max-width:78cqw}
+.track{position:absolute;top:3.4cqh;right:3cqw;display:flex;gap:.55cqw;align-items:center}
+.track b{font-size:clamp(.4rem,1.15cqw,.8rem);font-weight:900;color:var(--muted);letter-spacing:.1em;margin-right:.5cqw}
+.track i{display:block;width:1cqw;height:1cqw;min-width:5px;min-height:5px;border-radius:999px;background:#DCD8F5}
+.track i.done{background:#AFA4FF}.track i.on{background:var(--accent);width:2.6cqw}
+table.check,table.ideas{border-collapse:collapse;width:100%;max-width:74ch;margin-top:2.4cqh;font-size:clamp(.5rem,1.75cqw,1.25rem);font-weight:600;line-height:1.3}
+table.check td,table.ideas td{padding:1.2cqh 1.2cqw 1.2cqh 0;border-bottom:1.5px solid var(--line);vertical-align:top}
+table.check tr:last-child td,table.ideas tr:last-child td{border-bottom:none}
+table.check td:first-child{color:var(--green);font-weight:900;width:1.8em}
+table.ideas th{text-align:left;font-size:.72em;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 1.2cqw 1cqh 0;border-bottom:2px solid var(--accent)}
+table.ideas td:first-child{font-weight:800;color:var(--deep);width:30%}
+table.ideas td:last-child{font-weight:900;color:var(--accent)}
+table.seven{font-size:clamp(.48rem,1.6cqw,1.12rem)}table.seven td{padding:.9cqh 1.2cqw .9cqh 0}table.seven td:last-child{color:var(--ink);font-weight:600}table.seven td:first-child{width:20%}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;margin-top:3cqh;max-width:86cqw}
+.col{background:#fff;border:2px solid var(--line);border-radius:16px;padding:2.2cqh 1.6cqw;box-shadow:0 8px 24px rgba(58,44,224,.08)}
+.col h3{font-size:clamp(.56rem,1.9cqw,1.35rem);font-weight:900;line-height:1.15}
+.col .pct{font-size:.7em;color:var(--muted);font-weight:800}
+.col .why{font-size:clamp(.45rem,1.3cqw,.92rem);color:var(--muted);font-weight:700;margin-top:.6cqh}
+.col ul{list-style:none;display:grid;gap:1cqh;margin-top:1.6cqh}
+.col li{font-size:clamp(.46rem,1.5cqw,1.05rem);font-weight:700;line-height:1.3}
+.col em{font-style:normal;font-size:.72em;font-weight:900;color:#fff;background:var(--tg);border-radius:5px;padding:.1em .4em;margin-left:.3em}
+.col.g{border-color:var(--green)}.col.a{border-color:var(--accent)}.col.tg{border-color:var(--tg)}.col.li{border-color:#0A66C2}.col.ig{border-color:var(--red)}
+.prompt{position:relative}
+.prompt .copy{position:absolute;top:1.2cqh;right:1.2cqw;background:#2B2A36;color:#CFC8FF;border:1px solid #4A4860;border-radius:999px;font:800 clamp(.42rem,1.1cqw,.78rem) Inter,sans-serif;padding:.4em .9em;cursor:pointer}
+.prompt .copy:hover{background:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){.slide,#notes,.strip{transition:none}}
+</style>
+</head>
+<body>
+<svg id="svg-defs" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<linearGradient id="gArrow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4B3BFF"/><stop offset="1" stop-color="#7A6BFF"/></linearGradient>
+<linearGradient id="gPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5CFF"/><stop offset="1" stop-color="#3A2CE0"/></linearGradient>
+<linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#F3F1FF"/></linearGradient>
+<linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37B6E9"/><stop offset="1" stop-color="#229ED9"/></linearGradient>
+<linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34C77B"/><stop offset="1" stop-color="#1E9E5A"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A4D"/><stop offset="1" stop-color="#E5472B"/></linearGradient>
+<radialGradient id="gBlob" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#9C90FF"/><stop offset="0.55" stop-color="#4B3BFF"/><stop offset="1" stop-color="#3A2CE0"/></radialGradient>
+<radialGradient id="gNode" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#EEEBFF"/><stop offset="1" stop-color="#D7CFFF"/></radialGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3A2CE0" flood-opacity="0.22"/></filter>
+<marker id="mA" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#5A49FF"/></marker>
+<marker id="mW" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#fff"/></marker>
+<marker id="mR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#E5472B"/></marker>
+<marker id="mG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1E9E5A"/></marker>
+</defs></svg>
+<div id="stage"><div id="deck">
+<!-- 1 · TITLE -->
+<section class="slide fill active" data-note="Первый урок курса. Сначала договариваемся, как работаем восемь недель: правила, договор, куратор. Потом три части: каждый собирает своё первое приложение, разбираем арсенал AI-инструментов и учимся правильно ставить задачу AI — промпт. Главная мысль дня: AI — это не только для программистов, сегодня вы проверите это своими руками.">
+  <div class="eyebrow">AI-курс · Урок 1</div>
+  <h1>Первое приложение —<br>за один урок</h1>
+  <div class="lead">Приложение · арсенал инструментов · промпты.</div>
+</section>
+
+<!-- 2 · LESSON GOAL -->
+<section class="slide" data-note="Цель урока конкретными словами. К концу сегодняшнего урока у каждого должно быть первое работающее приложение под его собственную задачу. Не учебный пример, а ваша задача. Плюс набор инструментов и умение ставить AI задачу так, чтобы ответ был точным.">
+  <div class="eyebrow">Цель урока</div>
+  <h2>Каждый уходит со своим<br>работающим приложением</h2>
+  <div class="point">Под <strong>свою</strong> рабочую задачу — и с умением ставить AI задачу точно.</div>
+</section>
+
+<!-- 3 · RESULT -->
+<section class="slide" data-note="Что каждый заберёт сегодня, четыре вещи. Своё мини-приложение, которое работает в браузере. Свой набор AI-инструментов, разложенный по задачам. Формулу промпта из пяти элементов и готовые шаблоны. И список из пяти задач, которые съедают ваше время, — из него мы потом будем строить агентов.">
+  <div class="eyebrow">К концу урока</div>
+  <h2>Что вы заберёте</h2>
+  <table class="check"><tbody>
+    <tr><td>✓</td><td><strong>Своё приложение</strong> под реальную задачу — работает в браузере</td></tr>
+    <tr><td>✓</td><td><strong>Набор AI-инструментов</strong>, разложенный по задачам</td></tr>
+    <tr><td>✓</td><td><strong>Формула промпта</strong> из 5 шагов + свой «Улучшатель промптов»</td></tr>
+    <tr><td>✓</td><td><strong>5 задач</strong>, из которых будем строить ваших агентов</td></tr>
+  </tbody></table>
+</section>
+
+<!-- 4 · COURSE GOAL LEVELS -->
+<section class="slide" data-note="Цель всего курса. За восемь недель вы проходите три уровня работы с AI. Первый — диалог: вопрос-ответ, это демо-версия AI, на нём застревает большинство. Второй — помощник: AI работает с вашими файлами и приносит готовое, ваша роль — проверка. Третий — агент: работа делается, пока вы заняты другим, за вами только финальное «да». К концу курса вы на третьем уровне.">
+  <div class="eyebrow">Цель курса · 8 недель</div>
+  <h2>Три уровня. К концу курса<br>вы на третьем</h2>
+  <div class="viz big">
+    <svg viewBox="0 0 1120 190" xmlns="http://www.w3.org/2000/svg" font-family="Inter" text-anchor="middle">
+      <g stroke="url(#gArrow)" stroke-width="3" fill="none" marker-end="url(#mA)"><line x1="362" y1="95" x2="398" y2="95"/><line x1="722" y1="95" x2="758" y2="95"/></g>
+      <g filter="url(#soft)">
+        <rect x="20" y="35" width="340" height="120" rx="18" fill="url(#gCard)" stroke="#E6E4DD" stroke-width="2"/>
+        <rect x="400" y="35" width="320" height="120" rx="18" fill="url(#gTg)"/>
+        <rect x="760" y="35" width="340" height="120" rx="18" fill="url(#gBlob)"/>
+      </g>
+      <text x="190" y="85" font-size="22" font-weight="900" fill="#15141A">① Диалог</text>
+      <text x="190" y="115" font-size="15" font-weight="700" fill="#66646E">вопрос — ответ</text>
+      <text x="560" y="85" font-size="22" font-weight="900" fill="#fff">② Помощник</text>
+      <text x="560" y="115" font-size="15" font-weight="700" fill="#fff">приносит готовое</text>
+      <text x="930" y="85" font-size="22" font-weight="900" fill="#fff">③ Агент ★</text>
+      <text x="930" y="115" font-size="15" font-weight="700" fill="#fff">работает вместо вас</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 5 · 8 BLOCKS -->
+<section class="slide tight" data-note="Карта курса: восемь блоков, в каждом готовый результат. Первые четыре блока — фундамент: механика AI, безопасность и «мозг» компании, автоматизация и приложение без кода. Блоки пять, шесть и семь — это AI-агенты: агент по расписанию, агент-исполнитель для отдела и бот, который отвечает по вашим документам. Восьмой — внедрение и Demo Day. Каждый блок опирается на предыдущий, поэтому пропуски бьют по следующим урокам.">
+  <div class="eyebrow">Карта курса</div>
+  <h2>8 блоков — блоки 5–7<br>это AI-агенты</h2>
+  <table class="ideas"><thead><tr><th>Блок</th><th>Что у вас будет</th></tr></thead><tbody>
+    <tr><td>1 Старт и механика AI</td><td>библиотека промптов вашего отдела</td></tr>
+    <tr><td>2 Безопасность и «мозг»</td><td>Project отдела и 3 ваших скилла</td></tr>
+    <tr><td>3 Основы автоматизации</td><td>схема вашего процесса</td></tr>
+    <tr><td>4 Приложение без кода</td><td>приложение в телефоне команды</td></tr>
+    <tr><td>5 🤖 Агент: основы</td><td>агент сам присылает отчёт в 08:00</td></tr>
+    <tr><td>6 🤖 Агент для отдела</td><td>готовит пост, публикует после вашего «ок»</td></tr>
+    <tr><td>7 🤖 Агент поддержки</td><td>отвечает по вашим документам</td></tr>
+    <tr><td>8 Внедрение</td><td>проект, показанный на Demo Day</td></tr>
+  </tbody></table>
+</section>
+
+<!-- 6 · TRIPOD -->
+<section class="slide" data-note="Как устроен каждый блок. Три опоры: теория, практика и обратная связь. Как телебашня в Ташкенте, которая стоит на трёх опорах: убери одну — и всё падает. Теория — на уроке: почему и как это работает. Практика — на уроке на ноутбуке и дома, на ваших задачах. Обратная связь — куратор и я разбираем, что получилось и что нет. Без любой из трёх опор рост останавливается. Поэтому домашка обязательна: без практики теория — просто красивый рассказ, и нам нечего разбирать.">
+  <div class="eyebrow">Как устроен курс</div>
+  <h2>Три опоры. Убери одну —<br>и всё падает</h2>
+  <div class="viz big">
+    <svg viewBox="0 0 1120 280" xmlns="http://www.w3.org/2000/svg" font-family="Inter" text-anchor="middle">
+      <ellipse cx="300" cy="236" rx="250" ry="10" fill="#EEEBFF"/>
+      <g stroke-linecap="round" stroke-width="18">
+        <line x1="300" y1="118" x2="104" y2="232" stroke="#4B3BFF"/>
+        <line x1="300" y1="118" x2="300" y2="232" stroke="#1E9E5A"/>
+        <line x1="300" y1="118" x2="496" y2="232" stroke="#229ED9"/>
+      </g>
+      <g filter="url(#soft)">
+        <rect x="290" y="22" width="20" height="104" rx="8" fill="url(#gBlob)"/>
+        <ellipse cx="300" cy="66" rx="40" ry="16" fill="url(#gBlob)"/>
+      </g>
+      <line x1="300" y1="4" x2="300" y2="24" stroke="#4B3BFF" stroke-width="4" stroke-linecap="round"/>
+      <g font-size="20" font-weight="900"><text x="104" y="266" fill="#4B3BFF">Теория</text><text x="300" y="266" fill="#1E9E5A">Практика</text><text x="496" y="266" fill="#229ED9">Обратная связь</text></g>
+      <ellipse cx="880" cy="236" rx="210" ry="10" fill="#FDE7E2"/>
+      <g transform="rotate(26 880 232)">
+        <g stroke-linecap="round" stroke-width="18" opacity=".9">
+          <line x1="880" y1="118" x2="700" y2="232" stroke="#4B3BFF"/>
+          <line x1="880" y1="118" x2="880" y2="232" stroke="#1E9E5A"/>
+        </g>
+        <line x1="880" y1="118" x2="1060" y2="232" stroke="#E5472B" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>
+        <rect x="870" y="22" width="20" height="104" rx="8" fill="#B9B3D8"/>
+        <ellipse cx="880" cy="66" rx="40" ry="16" fill="#B9B3D8"/>
+      </g>
+      <text x="1050" y="110" font-size="46" font-weight="900" fill="#E5472B">✕</text>
+      <text x="760" y="268" font-size="18" font-weight="800" fill="#E5472B">нет одной опоры — падает</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 6b · STUDENT MODE -->
+<section class="slide" data-note="Прежде чем начать — включите режим ученика. Без него знания не лягут, как чай в полную чашку: сколько ни лей, всё переливается. Что мешает? «Я это уже знаю». «Это не работает». «Это не для моей работы». Этот скептицизм на время урока откладываем в сторону. Закрываем всё лишнее: мессенджеры, рабочие вкладки, мысли о делах. Восемь недель вы ученики. Проверить и поспорить можно потом, на практике. Сначала дайте знанию войти.">
+  <div class="eyebrow">Перед стартом</div>
+  <h2>Включите режим ученика</h2>
+  <div class="viz big">
+    <svg viewBox="0 0 1120 230" xmlns="http://www.w3.org/2000/svg" font-family="Inter" text-anchor="middle">
+      <path d="M150 70 L410 70 L380 200 Q376 214 362 214 L198 214 Q184 214 180 200 Z" fill="url(#gCard)" stroke="#E5472B" stroke-width="4"/>
+      <path d="M410 100 Q470 105 455 150 Q445 178 392 178" fill="none" stroke="#E5472B" stroke-width="4"/>
+      <rect x="156" y="74" width="248" height="22" rx="4" fill="#FDE7E2"/>
+      <path d="M150 70 Q120 90 128 150" fill="none" stroke="#E5472B" stroke-width="5" stroke-dasharray="6 7" stroke-linecap="round"/>
+      <path d="M410 70 Q440 92 430 130" fill="none" stroke="#E5472B" stroke-width="5" stroke-dasharray="6 7" stroke-linecap="round"/>
+      <g font-size="15" font-weight="800" fill="#E5472B"><text x="280" y="125">«я уже знаю»</text><text x="280" y="152">«это не работает»</text><text x="280" y="179">«не для моей работы»</text></g>
+      <text x="280" y="38" font-size="18" font-weight="900" fill="#E5472B">Полная чашка — всё переливается</text>
+      <g stroke="url(#gArrow)" stroke-width="3" fill="none" marker-end="url(#mA)"><line x1="520" y1="140" x2="600" y2="140"/></g>
+      <path d="M690 70 L950 70 L920 200 Q916 214 902 214 L738 214 Q724 214 720 200 Z" fill="url(#gCard)" stroke="#1E9E5A" stroke-width="4"/>
+      <path d="M950 100 Q1010 105 995 150 Q985 178 932 178" fill="none" stroke="#1E9E5A" stroke-width="4"/>
+      <path d="M708 150 L932 150 L920 200 Q916 214 902 214 L738 214 Q724 214 720 200 Z" fill="url(#gGreen)" opacity=".85"/>
+      <path d="M820 6 L820 140" stroke="#1E9E5A" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <text x="820" y="186" font-size="16" font-weight="900" fill="#fff">новое знание</text>
+      <text x="820" y="38" font-size="18" font-weight="900" fill="#1E9E5A">Пустая чашка — знание входит</text>
+    </svg>
+  </div>
+  <div class="small">Скептицизм, «я уже знаю», мессенджеры и рабочие вкладки — <strong>закрываем на время урока</strong>.</div>
+</section>
+
+<!-- 7 · WHAT HELPS -->
+<section class="slide soft" data-note="Что поможет пройти курс. Любопытство: пробуйте и спрашивайте. Открытость: уберите барьер «я не разберусь, я не технарь». Настойчивость: на первой трудности не бросайте. И порядок вопросов: сначала спросите AI, потом куратора, и только потом меня — так вы учитесь быстрее всего. И практика между уроками на своих реальных задачах.">
+  <div class="eyebrow">О курсе</div>
+  <h2>Что поможет вам пройти курс</h2>
+  <ul class="steps">
+    <li><span><strong>Любопытство</strong> — пробуйте и спрашивайте</span></li>
+    <li><span><strong>Открытость</strong> — уберите «я не разберусь»</span></li>
+    <li><span><strong>Настойчивость</strong> — не бросайте на первой трудности</span></li>
+    <li><span>Вопрос: <strong>сначала AI → потом куратор → потом я</strong></span></li>
+    <li><span><strong>Практика</strong> между уроками — на своих задачах</span></li>
+  </ul>
+</section>
+
+<!-- 8 · RULES MUST -->
+<section class="slide tight" data-note="Правила курса. Это не пожелания, а обязательные условия, о них договариваемся сейчас, а не после первого нарушения. Дисциплина. Домашнее задание обязательно, без него следующий урок не сработает. Приходить вовремя. На уроке работаете на своём ноутбуке параллельно со мной — смотреть со стороны не получится, учимся руками. Приходить с вопросами: задать вопрос — это не показать незнание, а показать, что хотите разобраться. Конспект обязателен: бумага перед вами лежит не просто так — записывайте главное своими словами, так материал остаётся в голове, а не только на слайдах. И конфиденциальность: всё, что сказано и показано на уроке — данные и цифры компаний, примеры коллег, записи — не выносим за пределы группы. Только при таком доверии люди делятся реальными ситуациями.">
+  <div class="eyebrow">Правила курса · обязательно</div>
+  <h2>Семь «обязательно»</h2>
+  <ul class="steps">
+    <li><span><strong>Дисциплина</strong></span></li>
+    <li><span><strong>Домашнее задание</strong> — обязательно</span></li>
+    <li><span>Приходить <strong>вовремя</strong></span></li>
+    <li><span>На уроке — <strong>на ноутбуке, параллельно со мной</strong></span></li>
+    <li><span>Приходить <strong>с вопросами</strong>. Непонятно — спрашивайте сразу</span></li>
+    <li><span><strong>Конспект</strong> — бумага на столе не просто так, пишем своими словами</span></li>
+    <li><span><strong>Конфиденциальность:</strong> что сказано и показано на уроке, не выносим за пределы группы</span></li>
+  </ul>
+</section>
+
+<!-- 9 · CLASS AGREEMENTS -->
+<section class="slide soft" data-note="Как мы общаемся на уроке. Неправильных мнений нет — говорите открыто. Не защищаемся, а учимся: примеры могут задеть именно вашу работу или ваш отдел, и неловкость — это нормально. Но пусть это не закрывает вас: мы говорим о том, как бывает на самом деле, а не обвиняем кого-то. Нужно ответить на звонок — выйдите, разрешение не нужно. Слайды пришлём после урока, поэтому не фотографируйте экран — смотрите и делайте. И правило безопасности: данные клиентов, договоры и пароли в публичный AI не вставляем.">
+  <div class="eyebrow">Как общаемся на уроке</div>
+  <h2>Открыто — и без обид</h2>
+  <ul class="list">
+    <li><span><strong>Неправильных мнений нет</strong> — говорите открыто</span></li>
+    <li><span><strong>Не защищаемся — учимся.</strong> Пример может задеть вашу работу, это нормально</span></li>
+    <li><span>Звонок — <strong>выйдите</strong>, разрешение не нужно</span></li>
+    <li><span>Слайды <strong>пришлём после урока</strong> — смотрите и делайте</span></li>
+    <li><span>Клиенты, договоры, пароли — <strong>не в публичный AI</strong></span></li>
+  </ul>
+</section>
+
+<!-- 10 · TELEGRAM GROUP -->
+<section class="slide tight" data-note="Группа в Telegram. Пока она молчит, а курс работает тогда, когда вы учитесь не только у меня, но и друг у друга: у соседа может быть уже готовое решение вашей проблемы. Поэтому прямо сейчас, две минуты: каждый пишет в группу о себе по шаблону — имя, должность, компания и одна задача, которую хотите отдать AI. Дальше правила простые: домашку сдаём в группу, чтобы видеть работы друг друга; вопрос сначала пишем в группу — может, коллега уже решил; и раз в неделю каждый делится одной находкой: что сработало.">
+  <div class="eyebrow">Группа в Telegram · прямо сейчас, 2 минуты</div>
+  <h2>Группа — чтобы учиться<br>друг у друга</h2>
+  <div class="prompt"><span class="pl">Напишите в группу сейчас</span>Я — <b>[имя]</b>, <b>[должность, компания]</b>. Хочу отдать AI: <b>[одна задача]</b>.</div>
+  <ul class="steps">
+    <li><span><strong>Домашку</strong> сдаём в группу — видим работы друг друга</span></li>
+    <li><span><strong>Вопрос</strong> — сначала в группу: может, коллега уже решил</span></li>
+    <li><span>Раз в неделю — <strong>одна находка</strong>: что сработало</span></li>
+  </ul>
+</section>
+
+<!-- 11 · CONTRACT -->
+<section class="slide tight" data-note="Договор ответственности. У каждой стороны свои обязательства. Мы: учим всему, что знаем сами, показываем реальные кейсы и честные ошибки, проверяем задания и отвечаем в срок, даём запись урока. Вы: приходите вовремя, сдаёте задания в срок и качественно, применяете на работе, предупреждаете куратора о пропуске заранее. И одна важная деталь: в конце урока каждый сам письменно назначает себе меру — что сделает, если опоздает, пропустит или не сдаст задание. Мера должна «жечь»: например, угостить группу или отдать свой товар бесплатно. Так договорённость работает лучше любого контроля.">
+  <div class="eyebrow">Договор ответственности</div>
+  <h2>Мы обещаем — вы обещаете</h2>
+  <div class="cols" style="grid-template-columns:repeat(2,1fr);max-width:84cqw">
+    <div class="col a"><h3>Преподаватель и куратор</h3><ul><li>учим всему, что знаем сами</li><li>реальные кейсы и честные ошибки</li><li>проверяем задания, отвечаем в срок</li><li>запись каждого урока</li></ul></div>
+    <div class="col g"><h3>Участник</h3><ul><li>приходит вовремя</li><li>сдаёт задания в срок и качественно</li><li>применяет на работе</li><li>о пропуске — заранее куратору</li></ul></div>
+  </div>
+  <div class="small">Меру за опоздание и несданное задание каждый назначает <strong>себе сам</strong> — следующий слайд.</div>
+</section>
+
+<!-- 11b · STAKES -->
+<section class="slide" data-note="Договариваемся прямо сейчас, а не после первого опоздания. Каждый сам называет, что сделает, если опоздает или не сдаст домашку. Условие одно: это должно «жечь», чтобы не хотелось повторять. Примеры: угостить всю группу; если вы продаёте товар — отдать его бесплатно, например технику тому, кто сдал всё вовремя; провести мини-урок для группы. Свою меру каждый запишет в договор в конце урока. Когда меру назначил ты сам, а не я, её выполняют.">
+  <div class="eyebrow">Договор · своя мера</div>
+  <h2>Опоздал или не сдал домашку —<br>что ты сделаешь?</h2>
+  <div class="point">Каждый называет <strong>сам</strong>. Условие одно: должно <strong>«жечь»</strong>, чтобы не хотелось повторять.</div>
+  <div class="chips"><span class="chip">🍽 угостить всю группу</span><span class="chip">🎁 свой товар бесплатно — например, технику тому, кто сдал всё</span><span class="chip">🎤 мини-урок для группы</span></div>
+  <div class="small">Свою меру запишете в договор в конце урока.</div>
+</section>
+
+<!-- 12 · TASK VS DUTY -->
+<section class="slide soft" data-note="Короткая мысль о домашке. Пока срок не прошёл, это задание: вы делаете его спокойно и с интересом. Когда срок прошёл, это уже обязанность: делаете через силу и с раздражением. Одна и та же работа, но ощущается по-разному. Поэтому лучше делать вовремя — так легче вам самим.">
+  <div class="eyebrow">О домашке</div>
+  <h2>Вовремя — это задание.<br>Позже — это обязанность</h2>
+  <div class="point">Одна и та же работа. До срока — с интересом, после срока — через силу.</div>
+</section>
+
+<!-- 13 · EXPECTATIONS -->
+<section class="slide" data-note="Честные ожидания, чтобы потом не было разочарований. Первое: не каждый урок будет на сто процентов под вашу задачу. В группе разные отделы и задачи, подстроить каждый урок под каждого невозможно. Пример показываю на одном проекте, а ваша задача — перенести его на свой. Второе: результат не гарантирован, гарантирован процесс. Я показываю путь, идёте вы. Третье: живая сборка иногда зависает, AI думает минутами — это нормально, не провал. И четвёртое: я тоже учусь, AI меняется каждый месяц, и ошибки на уроке возможны.">
+  <div class="eyebrow">Честные ожидания</div>
+  <h2>Чтобы потом<br>не было разочарований</h2>
+  <ul class="list">
+    <li><span>Не каждый урок — на <strong>100% под вашу задачу</strong>: пример один, переносите на свой</span></li>
+    <li><span>Результат не гарантирован — <strong>гарантирован процесс</strong></span></li>
+    <li><span>Живая сборка иногда <strong>зависает</strong> — это нормально</span></li>
+    <li><span>AI меняется каждый месяц — <strong>я тоже учусь</strong></span></li>
+  </ul>
+</section>
+
+<!-- 14 · CURATOR -->
+<section class="slide" data-note="Знакомьтесь — Саидумар, куратор курса. Его задача — чтобы каждый из вас дошёл до результата. Как с ним связаться, в какие часы и как правильно задавать вопрос, мы пришлём до следующего урока — ознакомитесь сами, здесь не будем тратить на это время. Напоминаю порядок: сначала спросите AI, потом Саидумара, потом меня.">
+  <div class="eyebrow">Поддержка</div>
+  <h2>Куратор курса —<br><span style="color:var(--accent)">Саидумар</span></h2>
+  <div class="point">Его задача — чтобы вы <strong>дошли до результата</strong>. Контакты и правила связи пришлём до следующего урока.</div>
+</section>
+
+<!-- 15 · POINT B FORMULA -->
+<section class="slide soft" data-note="Одна минута, для себя, без обсуждения вслух. Каждый записывает свою точку Б по формуле: через восемь недель такую-то задачу за меня делает агент или инструмент, и вместо стольких-то минут в неделю я трачу столько-то. Пример: через восемь недель еженедельный отчёт за меня собирает агент, и вместо ста двадцати минут в неделю я трачу пятнадцать. На последнем уроке мы вернёмся к этой записи и сверим.">
+  <div class="eyebrow">1 минута · для себя</div>
+  <h2>Ваша точка Б через 8 недель</h2>
+  <div class="prompt"><span class="pl">Формула</span>Через 8 недель <b>[какую задачу]</b> за меня делает <b>[агент / инструмент]</b>, и вместо <b>[N]</b> минут в неделю я трачу <b>[M]</b>.</div>
+  <div class="small">Пример: «Через 8 недель еженедельный отчёт за меня собирает агент, и вместо 120 минут в неделю я трачу 15».</div>
+</section>
+
+<!-- 16 · THREE PARTS -->
+<section class="slide" data-note="Сегодняшний урок — три части. Первая, самая большая: каждый собирает своё приложение. Вторая: арсенал — какие AI-инструменты под какую задачу. Третья: промпт — как ставить задачу AI, чтобы ответ был точным.">
+  <div class="eyebrow">Сегодня</div>
+  <h2>Три части урока</h2>
+  <div class="cols">
+    <div class="col a"><h3>① Своё приложение</h3><div class="why">главная часть</div><ul><li>от идеи до работающего экрана</li></ul></div>
+    <div class="col g"><h3>② Арсенал</h3><div class="why">инструменты</div><ul><li>какой AI под какую задачу</li></ul></div>
+    <div class="col tg"><h3>③ Промпт</h3><div class="why">как ставить задачу</div><ul><li>формула из 5 шагов</li></ul></div>
+  </div>
+</section>
+
+<!-- 17 · DIVIDER PART 1 -->
+<section class="slide fill" data-note="Переходим к первой части. Сегодня мы не изучаем код. Мы создаём продукт: от идеи до работающего приложения на экране. Кто здесь считает, что программировать — это сложно и не для него? Отлично, к концу этой части проверим.">
+  <div class="eyebrow">Часть 1 · Своё приложение</div>
+  <h1>От идеи —<br>до работающего приложения</h1>
+  <div class="lead">Это не урок программирования. Это урок создания продукта.</div>
+</section>
+
+<!-- 18 · WHAT YOU CAN BUILD -->
+<section class="slide tight" data-note="Что вообще можно строить с AI, четыре направления. Личные приложения: учёт денег, привычки, напоминания, чтение — маленькая своя проблема превращается в мини-приложение. Для компании: повторяющиеся задачи превращаются в инструмент — CRM, дашборд, учёт заказов, склад. Стартап: главное — быстро проверить идею, а не строить большое приложение: одна проблема, одна функция, одно демо. И для клиентов: сервисы, Telegram-бот, mini app, через которые клиент получает услугу.">
+  <div class="eyebrow">Что можно строить с AI</div>
+  <h2>Из пользователя —<br>в создателя</h2>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);max-width:90cqw">
+    <div class="col a"><h3>Для себя</h3><ul><li>учёт денег</li><li>привычки, напоминания</li></ul></div>
+    <div class="col g"><h3>Для компании</h3><ul><li>CRM, дашборд</li><li>заказы, склад</li></ul></div>
+    <div class="col tg"><h3>Стартап</h3><ul><li>проверить идею</li><li>1 проблема — 1 функция</li></ul></div>
+    <div class="col ig"><h3>Для клиентов</h3><ul><li>сервис, Telegram-бот</li><li>mini app</li></ul></div>
+  </div>
+</section>
+
+<!-- 19 · WHY NOW -->
+<section class="slide" data-note="Почему это важно сейчас. По опросу Stack Overflow 2025, 84 процента разработчиков уже используют или планируют использовать AI-инструменты, а 51 процент профессиональных разработчиков пользуются ими каждый день. Всемирный экономический форум оценивает, что к 2030 году изменятся 39 процентов ключевых навыков. AI меняет даже работу программистов, а значит, создавать инструменты теперь могут и не программисты.">
+  <div class="eyebrow">Почему сейчас</div>
+  <h2>Даже программисты<br>уже работают с AI</h2>
+  <div class="cols">
+    <div class="col a"><h3>84%</h3><div class="why">разработчиков используют или планируют AI</div></div>
+    <div class="col tg"><h3>51%</h3><div class="why">профессионалов — каждый день</div></div>
+    <div class="col g"><h3>39%</h3><div class="why">ключевых навыков изменится к 2030</div></div>
+  </div>
+  <div class="small">Источники: Stack Overflow Developer Survey 2025; WEF Future of Jobs Report 2025.</div>
+</section>
+
+<!-- 20 · VIBE CODING -->
+<section class="slide" data-note="Как это работает. Вы объясняете обычными словами, AI создаёт, вы проверяете, AI улучшает. И так по кругу. Это не один волшебный запрос, после которого готово идеальное приложение, а несколько кругов доработки. Сравните с поваром: чем точнее вы скажете, что хотите, для кого и как, тем вкуснее получится.">
+  <div class="eyebrow">Как это работает</div>
+  <h2>Объясняете — AI создаёт —<br>проверяете — AI улучшает</h2>
+  <div class="viz big">
+    <svg viewBox="0 0 1120 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter" text-anchor="middle">
+      <g stroke="url(#gArrow)" stroke-width="3" fill="none" marker-end="url(#mA)"><line x1="262" y1="80" x2="298" y2="80"/><line x1="542" y1="80" x2="578" y2="80"/><line x1="822" y1="80" x2="858" y2="80"/></g>
+      <path d="M980 130 Q980 165 560 165 Q140 165 140 130" stroke="#AFA4FF" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#mA)"/>
+      <g filter="url(#soft)">
+        <rect x="20" y="35" width="240" height="90" rx="18" fill="url(#gCard)" stroke="#E6E4DD" stroke-width="2"/>
+        <rect x="300" y="35" width="240" height="90" rx="18" fill="url(#gBlob)"/>
+        <rect x="580" y="35" width="240" height="90" rx="18" fill="url(#gCard)" stroke="#E6E4DD" stroke-width="2"/>
+        <rect x="860" y="35" width="240" height="90" rx="18" fill="url(#gBlob)"/>
+      </g>
+      <text x="140" y="88" font-size="19" font-weight="900" fill="#15141A">Вы объясняете</text>
+      <text x="420" y="88" font-size="19" font-weight="900" fill="#fff">AI создаёт</text>
+      <text x="700" y="88" font-size="19" font-weight="900" fill="#15141A">Вы проверяете</text>
+      <text x="980" y="88" font-size="19" font-weight="900" fill="#fff">AI улучшает</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 21 · AI NOT MIND READER -->
+<section class="slide soft" data-note="AI не волшебник и не читает мысли. Туманная идея даёт туманное приложение, чёткая — полезное. AI — усилитель: он усиливает и хорошую мысль, и плохую. Представьте врача: чем подробнее вы рассказываете, что болит, тем точнее он лечит. Перед тем как просить AI, ответьте на четыре вопроса: для кого, какая проблема, какие экраны и какой результат нужен.">
+  <div class="eyebrow">Главное правило</div>
+  <h2>AI не читает мысли.<br>Он усиливает то, что вы дали</h2>
+  <div class="chips"><span class="chip">👤 Для кого?</span><span class="chip">⚠️ Какая проблема?</span><span class="chip">📱 Какие экраны?</span><span class="chip">🎯 Какой результат?</span></div>
+  <div class="small">Туманная идея → туманное приложение. Чёткая идея → полезное.</div>
+</section>
+
+<!-- 22 · PROBLEM = APP -->
+<section class="slide" data-note="Откуда брать идею. Идея приложения рождается из проблемы. Ищите то, что повторяется, делается вручную, отнимает время, забывается или делается с ошибками. Задание на три минуты: запишите три повторяющиеся проблемы из своей работы. Фраза «у меня нет идей» не принимается: проблем вокруг всегда много.">
+  <div class="eyebrow">Задание · 3 минуты</div>
+  <h2>Проблема — это идея<br>для приложения</h2>
+  <div class="chips"><span class="chip">🔁 повторяется</span><span class="chip">✋ вручную</span><span class="chip">⏳ долго</span><span class="chip">🧠 забывается</span><span class="chip">❌ с ошибками</span></div>
+  <div class="point">Запишите <strong>3 такие проблемы</strong> из своей работы.</div>
+</section>
+
+<!-- 23 · RESTAURANT -->
+<section class="slide" data-note="Из чего состоит приложение. Представьте ресторан. Зал — то, что видит гость: экран, кнопки, цвета. Кухня — то, что гость не видит: там принимают заказ, проверяют, готовят. Это логика, правила «если — то»: если сумма больше нуля — сохранить, если ошибка — предупредить. Кладовая — база данных, память приложения. Без неё приложение забывает всё после закрытия.">
+  <div class="eyebrow">Из чего состоит приложение</div>
+  <h2>Приложение — как ресторан</h2>
+  <div class="cols">
+    <div class="col tg"><h3>🍽 Зал</h3><div class="why">экран и кнопки</div><ul><li>то, что видит пользователь</li></ul></div>
+    <div class="col a"><h3>👨‍🍳 Кухня</h3><div class="why">логика</div><ul><li>правила «если → то»</li><li>принимает и проверяет</li></ul></div>
+    <div class="col g"><h3>📦 Кладовая</h3><div class="why">база данных</div><ul><li>память приложения</li><li>без неё всё забывается</li></ul></div>
+  </div>
+</section>
+
+<!-- 24 · HUMAN APP GAME -->
+<section class="slide soft" data-note="Игра на пять минут, снимает страх лучше любой теории. Нужно пять добровольцев. Пользователь говорит: «Добавь задачу: позвонить клиенту». Экран принимает и передаёт дальше. Логика проверяет: не пусто? нет ли дубля? Кухня принимает и отдаёт в кладовую. База записывает: задача номер такой-то, статус «новая». И результат возвращается к пользователю: задача в списке. Одно нажатие, а внутри целая цепочка.">
+  <div class="eyebrow">Игра · 5 минут · 5 добровольцев</div>
+  <h2>Сегодня вы — приложение</h2>
+  <ul class="steps">
+    <li><span><strong>Пользователь:</strong> «Добавь задачу: позвонить клиенту»</span></li>
+    <li><span><strong>Экран</strong> принимает и передаёт</span></li>
+    <li><span><strong>Логика</strong> проверяет: не пусто? нет дубля?</span></li>
+    <li><span><strong>База</strong> записывает и возвращает результат</span></li>
+  </ul>
+</section>
+
+<!-- 25 · HOUSE / DOCS -->
+<section class="slide" data-note="Почему сначала документы, а не сразу «сделай приложение». Строя дом, архитектор сначала рисует чертёж: где комнаты, где окна и розетки. В приложении то же самое. Техническое задание — что строим, для кого и зачем. Карта экранов — комнаты дома: в Payme или Click их сотни. Путь пользователя — по каким шагам человек проходит к цели. Обычно это пишет отдельный специалист, продакт. Сегодня эту часть за нас сделает AI, а мы проверим.">
+  <div class="eyebrow">Сначала чертёж</div>
+  <h2>Приложение строят как дом:<br>сначала чертёж</h2>
+  <div class="cols">
+    <div class="col a"><h3>📄 Задание</h3><ul><li>что строим и для кого</li></ul></div>
+    <div class="col tg"><h3>🗺 Карта экранов</h3><ul><li>«комнаты» приложения</li></ul></div>
+    <div class="col g"><h3>🚶 Путь пользователя</h3><ul><li>шаги к цели</li></ul></div>
+  </div>
+  <div class="small">Сегодня чертёж делает AI, а вы проверяете.</div>
+</section>
+
+<!-- 26 · PATH MAP -->
+<section class="slide" data-note="Наш путь на сегодня, пять шагов, как мы делали на прошлых группах. Черновик своими словами. Техническое задание — его готовит AI в ChatGPT. Карта экранов и путь пользователя — второй промпт там же. Сборка в Google AI Studio. И доработка. Точки справа сверху на следующих слайдах показывают, на каком мы шаге.">
+  <div class="eyebrow">Путь на сегодня</div>
+  <h2>Пять шагов</h2>
+  <div class="viz big">
+    <svg viewBox="0 0 1120 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter" text-anchor="middle">
+      <g stroke="url(#gArrow)" stroke-width="3" fill="none" marker-end="url(#mA)"><line x1="208" y1="80" x2="232" y2="80"/><line x1="428" y1="80" x2="452" y2="80"/><line x1="648" y1="80" x2="672" y2="80"/><line x1="868" y1="80" x2="892" y2="80"/></g>
+      <g filter="url(#soft)">
+        <rect x="16" y="35" width="190" height="90" rx="16" fill="url(#gCard)" stroke="#E6E4DD" stroke-width="2"/>
+        <rect x="236" y="35" width="190" height="90" rx="16" fill="url(#gTg)"/>
+        <rect x="456" y="35" width="190" height="90" rx="16" fill="url(#gTg)"/>
+        <rect x="676" y="35" width="190" height="90" rx="16" fill="url(#gBlob)"/>
+        <rect x="896" y="35" width="190" height="90" rx="16" fill="url(#gGreen)"/>
+      </g>
+      <g font-size="17" font-weight="900"><text x="111" y="76" fill="#15141A">① Черновик</text><text x="331" y="76" fill="#fff">② Задание</text><text x="551" y="76" fill="#fff">③ Экраны и путь</text><text x="771" y="76" fill="#fff">④ Сборка</text><text x="991" y="76" fill="#fff">⑤ Доработка</text></g>
+      <g font-size="13" font-weight="700"><text x="111" y="102" fill="#66646E">своими словами</text><text x="331" y="102" fill="#fff">ChatGPT</text><text x="551" y="102" fill="#fff">ChatGPT</text><text x="771" y="102" fill="#fff">Google AI Studio</text><text x="991" y="102" fill="#fff">тест и правки</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 27 · STEP 1 DRAFT -->
+<section class="slide" data-note="Шаг 1, пять минут. Черновик из четырёх пунктов, своими словами, неидеально. Что строим. Кто будет пользоваться. Какая конкретная проблема — лучше с цифрой или болью: «теряем заказы», «отчёт занимает два часа». И какая польза: время, деньги или нервы. Как у врача: чем подробнее объясните, тем лучше результат. Берите идею из тех трёх проблем, что записали. Выберите ту, что можно собрать сегодня: полезная, простая и её можно показать. Не NASA, а маленький работающий инструмент.">
+  <div class="eyebrow">Шаг 1 · Черновик · 5 минут</div>
+  <div class="track" data-s="0"></div>
+  <h2>Четыре строки<br>своими словами</h2>
+  <ul class="steps">
+    <li><span><strong>Что</strong> строим?</span></li>
+    <li><span><strong>Кто</strong> будет пользоваться?</span></li>
+    <li><span><strong>Какая проблема?</strong> С цифрой или болью</span></li>
+    <li><span><strong>Какая польза?</strong> Время, деньги, нервы</span></li>
+  </ul>
+  <div class="small">Идея на сегодня: полезная, простая, собирается за урок. Не NASA — маленький рабочий инструмент.</div>
+</section>
+
+<!-- 28 · STEP 2 TZ -->
+<section class="slide tight" data-note="Шаг 2, техническое задание. В ChatGPT создаём отдельный проект под это приложение: все чаты проекта видят друг друга, AI помнит контекст. Открываем новый чат, вставляем промпт и под ним свой черновик. AI задаст много вопросов. На реальном проекте ответьте хотя бы на пять самым важным сами, а если не знаете — пишите «не знаю». Не нажимайте отправить раньше времени и не редактируйте первое сообщение — это путает AI. Если запуталось, просто откройте новый чат.">
+  <div class="eyebrow">Шаг 2 · Задание · ChatGPT</div>
+  <div class="track" data-s="1"></div>
+  <div class="prompt"><button class="copy">копировать</button><span class="pl">ChatGPT · проект приложения · новый чат</span>Ты опытный продакт-менеджер. Ниже мой черновик идеи приложения. Задай мне уточняющие вопросы одним списком и дождись ответов. Затем на их основе напиши <b>техническое задание</b>: цель, пользователи, проблема, главные функции, что НЕ входит в первую версию, критерии «работает». Простой язык, без технических терминов. Первая версия — маленькая, но рабочая.<br><br>Мой черновик: <b>[вставьте 4 строки]</b></div>
+  <div class="small">На вопросы AI ответьте хотя бы на 5 сами. Не знаете — пишите «не знаю».</div>
+  <div class="small" style="color:var(--accent)">📲 Промпт — в Telegram-группе</div>
+</section>
+
+<!-- 29 · STEP 3 SCREENS FLOW -->
+<section class="slide tight" data-note="Шаг 3, второй промпт, в том же проекте. Из технического задания AI делает карту экранов — какие экраны и что на каждом — и путь пользователя: шаги от входа до результата. Документы разделяем тремя дефисами, так их удобно копировать дальше. Если текст очень длинный, ChatGPT может превратить его во вложение — это нормально.">
+  <div class="eyebrow">Шаг 3 · Экраны и путь · ChatGPT</div>
+  <div class="track" data-s="2"></div>
+  <div class="prompt"><button class="copy">копировать</button><span class="pl">ChatGPT · тот же проект</span>На основе технического задания выше подготовь ещё два документа: <b>1) Карта экранов</b> — список всех экранов и что на каждом; <b>2) Путь пользователя</b> — шаги от входа до результата для главного сценария. Затем выведи все три документа подряд — задание, карту экранов и путь пользователя, — разделив их строкой «---».</div>
+  <div class="small" style="color:var(--accent)">📲 Промпт — в Telegram-группе</div>
+</section>
+
+<!-- 30 · STEP 4 AI STUDIO -->
+<section class="slide tight" data-note="Шаг 4, сборка. Заходим в Google AI Studio, раздел Build, создаём новое приложение. Вставляем промпт и под ним три документа из ChatGPT. Слева чат, как с другом за чаем, справа живое приложение. Генерация может идти несколько минут, это нормально. Для первого приложения просим без встроенных AI-функций: так проще и не понадобятся ключи.">
+  <div class="eyebrow">Шаг 4 · Сборка · Google AI Studio</div>
+  <div class="track" data-s="3"></div>
+  <div class="prompt"><button class="copy">копировать</button><span class="pl">Google AI Studio · Build · новое приложение</span>Собери веб-приложение строго по документам ниже: техническое задание, карта экранов и путь пользователя. Сначала сделай так, чтобы всё <b>работало</b>, потом — красиво. Простой и понятный интерфейс, крупные кнопки, удобно на телефоне. Тестовые данные придумай сам. <b>Без встроенных AI-функций и без API-ключей.</b> Язык интерфейса: <b>[русский / узбекский]</b>.<br><br><b>[вставьте три документа]</b></div>
+  <div class="small" style="color:var(--accent)">📲 Промпт — в Telegram-группе</div>
+</section>
+
+<!-- 31 · AI STUDIO TOUR -->
+<section class="slide" data-note="Что есть в AI Studio, пять минут экскурсии. Слева чат, справа живое приложение. Режим телефона: смотрим, как приложение выглядит на мобильном. Карандаш: можно нарисовать стрелку прямо на экране приложения и написать «вот это поменяй» — экономит десятки слов. Указатель: выбираете конкретный элемент. Remix — копия приложения для экспериментов. История версий: если что-то сломалось, откатываемся назад. Сохраните приложение в My Apps и переименуйте, чтобы не потерять.">
+  <div class="eyebrow">Шаг 4 · Что есть в AI Studio</div>
+  <div class="track" data-s="3"></div>
+  <h2>Слева чат — справа<br>живое приложение</h2>
+  <div class="chips"><span class="chip">📱 режим телефона</span><span class="chip">✏️ карандаш: рисуете, что поменять</span><span class="chip">👆 указатель на элемент</span><span class="chip">🔀 Remix — копия для опытов</span><span class="chip">⏪ версии — откат назад</span><span class="chip">💾 My Apps — сохранить и переименовать</span></div>
+</section>
+
+<!-- 32 · BUILD RULES -->
+<section class="slide soft" data-note="Шаг 5, доработка — самый долгий этап. Сначала работает, потом красиво: сначала мотор, потом покраска. Красивое, но неработающее приложение — это просто плакат. Одна правка — одно сообщение: если просить десять изменений сразу, AI сделает половину. И метафора глины: пока горшок не обожгли в печи, форму можно менять как угодно. Сейчас, до подключения баз и серверов, любая правка стоит минуты. Потом она будет стоить дни. Поэтому доводим форму сейчас.">
+  <div class="eyebrow">Шаг 5 · Доработка</div>
+  <div class="track" data-s="4"></div>
+  <h2>Сначала мотор,<br>потом покраска</h2>
+  <ul class="steps">
+    <li><span>Сначала <strong>работает</strong>, потом <strong>красиво</strong></span></li>
+    <li><span><strong>Одна правка</strong> — одно сообщение</span></li>
+    <li><span>Пока это «глина», правка стоит <strong>минуты</strong> — дорабатываем сейчас</span></li>
+  </ul>
+</section>
+
+<!-- 33 · BUGS -->
+<section class="slide" data-note="Как сообщать AI об ошибке. Не пишите «не работает»: AI не видит, что вы имеете в виду. Пишите в три части: где ошибка, что не так и что вы ожидали увидеть. Например: «На экране списка задачи после добавления не появляются. Ожидал, что новая задача сразу будет вверху списка». Найти баг — это не плохая новость, это прогресс.">
+  <div class="eyebrow">Шаг 5 · Ошибки</div>
+  <div class="track" data-s="4"></div>
+  <h2>Не «не работает»,<br>а три части</h2>
+  <table class="check"><tbody>
+    <tr><td>1</td><td><strong>Где?</strong> На каком экране, после какого действия</td></tr>
+    <tr><td>2</td><td><strong>Что не так?</strong> Что происходит</td></tr>
+    <tr><td>3</td><td><strong>Что ожидали?</strong> Как должно быть</td></tr>
+  </tbody></table>
+  <div class="small">Найти баг — это не плохая новость. Это прогресс.</div>
+</section>
+
+<!-- 34 · WHAT CAN GO WRONG -->
+<section class="slide" data-note="Что может пойти не так — это было на прошлых группах. Генерация иногда идёт десять–пятнадцать минут, особенно со слабым интернетом: ждём, не жмём кнопки. Если отредактировать первое сообщение, чат путается — откройте новый. Не путайте промпты: задание и экраны — в ChatGPT, сборка — в AI Studio. И если приложение просит API-ключ, ключи наугад не вставляем: попросите AI сделать версию без AI-функций или позовите куратора.">
+  <div class="eyebrow">Заранее предупреждаю</div>
+  <h2>Что может пойти не так</h2>
+  <ul class="list">
+    <li><span>Генерация идёт <strong>10–15 минут</strong> — ждём, не жмём кнопки</span></li>
+    <li><span>Отредактировали первое сообщение — <strong>откройте новый чат</strong></span></li>
+    <li><span>Не путайте: <strong>задание и экраны — в ChatGPT, сборка — в AI Studio</strong></span></li>
+    <li><span>Просит API-ключ — <strong>не вставляем наугад</strong>, зовём куратора</span></li>
+  </ul>
+</section>
+
+<!-- 35 · DEMO -->
+<section class="slide soft" data-note="Мини-демо, по одной минуте. Три-четыре человека показывают, что получилось: какая задача, что умеет приложение. Чек-лист простой: открывается, данные добавляются, результат виден. Идеально быть не обязано. Работает — уже супер.">
+  <div class="eyebrow">Мини-демо · по 1 минуте</div>
+  <h2>Работает — уже супер</h2>
+  <table class="check"><tbody>
+    <tr><td>✓</td><td>Приложение <strong>открывается</strong></td></tr>
+    <tr><td>✓</td><td>Данные <strong>добавляются</strong></td></tr>
+    <tr><td>✓</td><td>Результат <strong>виден</strong> на экране</td></tr>
+  </tbody></table>
+</section>
+
+<!-- 36 · DIVIDER PART 2 -->
+<section class="slide fill" data-note="Вторая часть — арсенал. Большинство знает только ChatGPT в браузере. Но настоящая скорость не в одном инструменте, а в наборе приложений под конкретные задачи. Каждое приложение убирает одно повторяющееся действие в день. Покажу свой набор, сгруппированный по задачам.">
+  <div class="eyebrow">Часть 2 · Арсенал</div>
+  <h1>Дело не в одном чате</h1>
+  <div class="lead">Скорость — в наборе инструментов под ваши задачи.</div>
+</section>
+
+<!-- 37 · ARSENAL MAP -->
+<section class="slide tight" data-note="Карта арсенала: задача и инструмент под неё. Запуск всего с клавиатуры и AI из любого места — Raycast. AI-ассистенты как приложения на компьютере — Claude, ChatGPT, Gemini. Голос в текст — Vowen, а для узбекской речи Gemini. Умный браузер — Arc, Dia, Comet. Скриншоты и видео-объяснения — macshot, Screen Studio, Cap. Поиск с источниками и работа со своими документами — Perplexity и NotebookLM. Организация — Notion Calendar и Cloudflare WARP для стабильного интернета. Своё мини-приложение, фокус и база знаний — Opal, Freewrite и Obsidian. Дальше по группам.">
+  <div class="eyebrow">Часть 2 · Карта арсенала</div>
+  <h2>Задача → инструмент</h2>
+  <table class="ideas"><thead><tr><th>Задача</th><th>Инструмент</th></tr></thead><tbody>
+    <tr><td>Запуск и AI под рукой</td><td>Raycast · Raycast AI</td></tr>
+    <tr><td>AI-ассистенты на компьютере</td><td>Claude · ChatGPT · Gemini</td></tr>
+    <tr><td>Голос → текст</td><td>Vowen · Gemini (узбекский)</td></tr>
+    <tr><td>Умный браузер</td><td>Arc · Dia · Comet</td></tr>
+    <tr><td>Экран: снимок и видео</td><td>macshot · Screen Studio · Cap</td></tr>
+    <tr><td>Поиск и свои документы</td><td>Perplexity · NotebookLM</td></tr>
+    <tr><td>Организация и доступ</td><td>Notion Calendar · Cloudflare WARP</td></tr>
+    <tr><td>Создавай, фокус, знания</td><td>Opal · Freewrite · Obsidian</td></tr>
+  </tbody></table>
+</section>
+
+<!-- 38 · GROUP: LAUNCH + ASSISTANTS -->
+<section class="slide" data-note="Первая группа — AI всегда под рукой. Raycast — умная замена поиску на Mac: запуск приложений и файлов, история буфера обмена, шаблоны текста, управление окнами; Raycast AI — спросить AI прямо из строки команд, не открывая чат. Claude, ChatGPT и Gemini — как отдельные приложения на компьютере, по горячей клавише. И скрытая фишка: режим «покажи экран» — ассистент видит ваш экран и подсказывает, что не так в таблице или где ошибка.">
+  <div class="eyebrow">Арсенал · AI под рукой</div>
+  <h2>Один хоткей вместо<br>десяти кликов</h2>
+  <div class="cols">
+    <div class="col a"><h3>🚀 Raycast</h3><ul><li>запуск всего с клавиатуры</li><li>буфер, шаблоны, окна</li><li>Raycast AI — из любого места</li></ul></div>
+    <div class="col g"><h3>💻 Ассистенты</h3><ul><li>Claude · ChatGPT · Gemini</li><li>как приложения, по хоткею</li></ul></div>
+    <div class="col tg"><h3>🖥 «Покажи экран»</h3><ul><li>AI видит ваш экран</li><li>«что здесь не так?»</li></ul></div>
+  </div>
+</section>
+
+<!-- 39 · GROUP: VOICE + BROWSERS -->
+<section class="slide" data-note="Вторая группа — голос и браузер. Говорить в три раза быстрее, чем печатать. Vowen — диктовка в любом приложении, работает без интернета, но узбекского пока нет; для узбекской речи — приложение Gemini. AI-браузеры: Arc и Dia — ассистент внутри браузера, можно спросить про открытые вкладки: «сравни эти три статьи», «сделай выжимку». Comet от Perplexity — агентный браузер, сам выполняет задачи: заполняет формы, сравнивает товары.">
+  <div class="eyebrow">Арсенал · голос и браузер</div>
+  <h2>Говорите — не печатайте.<br>Браузер работает сам</h2>
+  <div class="cols" style="grid-template-columns:repeat(2,1fr);max-width:80cqw">
+    <div class="col a"><h3>🎙 Голос → текст</h3><ul><li><strong>Vowen</strong> — диктовка везде, офлайн</li><li><strong>Gemini</strong> — узбекская речь</li></ul></div>
+    <div class="col tg"><h3>🌐 AI-браузеры</h3><ul><li><strong>Arc · Dia</strong> — AI знает ваши вкладки</li><li><strong>Comet</strong> — сам выполняет задачи</li></ul></div>
+  </div>
+</section>
+
+<!-- 40 · GROUP: SCREEN + ORG -->
+<section class="slide" data-note="Третья группа — экран и организация. macshot — скриншоты с разметкой, распознаёт и переводит текст со снимка, длинный снимок страницы, бесплатно. Screen Studio — красивая запись экрана с автозумом; Cap — бесплатная альтернатива Loom: запись и мгновенная ссылка. Быстро скинуть коллеге — Cap, полированное демо — Screen Studio. Notion Calendar — следующая встреча всегда в строке меню. Cloudflare WARP — стабильный доступ к AI-сервисам, бесплатно.">
+  <div class="eyebrow">Арсенал · экран и организация</div>
+  <h2>Показать вместо<br>длинного текста</h2>
+  <div class="cols">
+    <div class="col a"><h3>📸 Снимок</h3><ul><li><strong>macshot</strong> — разметка, текст со снимка</li></ul></div>
+    <div class="col g"><h3>🎬 Видео</h3><ul><li><strong>Screen Studio</strong> — красивое демо</li><li><strong>Cap</strong> — запись + ссылка</li></ul></div>
+    <div class="col tg"><h3>📅 Организация</h3><ul><li><strong>Notion Calendar</strong></li><li><strong>Cloudflare WARP</strong></li></ul></div>
+  </div>
+</section>
+
+<!-- 41 · GROUP: KNOWLEDGE + CREATE -->
+<section class="slide" data-note="Четвёртая группа — знания и создание. Perplexity — поиск в интернете с реальными ссылками на источники: для фактов и цифр. NotebookLM — работает только по вашим документам: загрузили PDF, сайты, видео — спрашиваете, и ответ берётся из ваших файлов; умеет делать подкаст, карточки и карту мыслей. Opal от Google — мини-приложения без кода: описали словами — он собрал схему из шагов. Freewrite — письмо без отвлечений, Obsidian — личная база знаний.">
+  <div class="eyebrow">Арсенал · знания и создание</div>
+  <h2>Ищите с источниками.<br>Работайте со своими файлами</h2>
+  <div class="cols">
+    <div class="col a"><h3>🔎 Поиск</h3><ul><li><strong>Perplexity</strong> — со ссылками</li><li><strong>NotebookLM</strong> — по вашим файлам</li></ul></div>
+    <div class="col g"><h3>🧩 Создавай</h3><ul><li><strong>Opal</strong> — мини-приложения словами</li></ul></div>
+    <div class="col tg"><h3>✍️ Фокус и знания</h3><ul><li><strong>Freewrite</strong> — письмо</li><li><strong>Obsidian</strong> — база знаний</li></ul></div>
+  </div>
+</section>
+
+<!-- 42 · WHO FOR WHAT -->
+<section class="slide" data-note="Кто для чего — по моему опыту, без рейтингов. Claude силён в анализе, длинных текстах и решениях. ChatGPT удобен для повседневного общения, голоса и картинок. Gemini лучше всех понимает узбекский и расшифровывает аудио. Это не догма: модели меняются каждые пару месяцев, поэтому пробуйте сами на своих задачах.">
+  <div class="eyebrow">Арсенал · кто для чего</div>
+  <h2>Разные AI —<br>для разных задач</h2>
+  <div class="cols">
+    <div class="col a"><h3>Claude</h3><ul><li>анализ и решения</li><li>длинные тексты, документы</li></ul></div>
+    <div class="col g"><h3>ChatGPT</h3><ul><li>повседневные задачи</li><li>голос, картинки</li></ul></div>
+    <div class="col tg"><h3>Gemini</h3><ul><li>узбекский язык</li><li>расшифровка аудио</li></ul></div>
+  </div>
+  <div class="small">По опыту преподавателя. Модели меняются — проверяйте на своих задачах.</div>
+</section>
+
+<!-- 43 · ONE TASK ONE APP -->
+<section class="slide soft" data-note="Как собрать свой арсенал. Не всё сразу. Найдите одно повторяющееся действие, которое бесит каждый день. Поставьте одно приложение, которое его убирает, и освойте за неделю. Привыкли — берите следующее. Правило: одно приложение — одно сэкономленное действие. Остальное — лишний шум.">
+  <div class="eyebrow">Как собрать свой арсенал</div>
+  <h2>Не всё сразу —<br>по одной задаче</h2>
+  <ul class="steps">
+    <li><span>Найдите <strong>одно действие</strong>, которое бесит каждый день</span></li>
+    <li><span>Поставьте <strong>одно приложение</strong>, которое его убирает</span></li>
+    <li><span>Привыкли за неделю — <strong>берите следующее</strong></span></li>
+  </ul>
+  <div class="small">1 приложение = 1 сэкономленное действие. Остальное — шум.</div>
+</section>
+
+<!-- 44 · DIVIDER PART 3 -->
+<section class="slide fill" data-note="Третья часть — промпт. Большинство людей теряют с AI время и деньги и не получают того, что можно применить на практике. Причина одна: как спросишь, так и ответят. Сейчас разберём формулу, с которой AI становится консультантом в любой сфере.">
+  <div class="eyebrow">Часть 3 · Промпт</div>
+  <h1>Всё решает запрос</h1>
+  <div class="lead">AI — консультант в любой сфере, если правильно спросить.</div>
+</section>
+
+<!-- 45 · KINDERGARTEN -->
+<section class="slide" data-note="Вопрос уровня детского сада — ответ уровня детского сада. Вопрос уровня профессора — результат уровня профессора. AI не читает мысли. Многие пишут две строчки, получают общий ответ, злятся и уходят: «не работает». Но вы же не говорите новому сотруднику «иди подними продажи» — он не знает ни клиентов, ни продукта, ни на что смотреть. С AI так же: не дали задачу полностью — ответ будет общим, и применить его не получится.">
+  <div class="eyebrow">Промпт · главная мысль</div>
+  <h2>Вопрос уровня детсада —<br>ответ уровня детсада</h2>
+  <div class="cols" style="grid-template-columns:repeat(2,1fr);max-width:80cqw">
+    <div class="col ig"><h3>✕ «Подними продажи»</h3><ul><li>сотрудник не знает ни клиента, ни продукта</li><li>→ общий ответ, применить нельзя</li></ul></div>
+    <div class="col g"><h3>✓ Задача полностью</h3><ul><li>кто, что, для кого, в каком виде</li><li>→ ответ, который сразу работает</li></ul></div>
+  </div>
+</section>
+
+<!-- 46 · FORMULA -->
+<section class="slide" data-note="Формула сильного промпта, пять шагов. Роль. Контекст — ваша ситуация. Ожидаемый результат — в каком виде нужен ответ. Ограничения — красные линии. И пятый, самый важный: попросить AI задать уточняющие вопросы. Без формулы AI похож на лжелекаря, который от любой болезни даёт одну и ту же таблетку. Важно: формула не для мелких ежедневных вопросов. Она для решений и серьёзных задач, где нужен совет специалиста. И правило: одна задача — один запрос, одна тема — один чат.">
+  <div class="eyebrow">Промпт · формула</div>
+  <h2>Пять шагов<br>сильного промпта</h2>
+  <ul class="steps">
+    <li><span><strong>Роль</strong> — кто отвечает</span></li>
+    <li><span><strong>Контекст</strong> — ваша ситуация</span></li>
+    <li><span><strong>Ожидаемый результат</strong> — в каком виде</span></li>
+    <li><span><strong>Ограничения</strong> — красные линии</span></li>
+    <li><span><strong>Уточняющие вопросы</strong> ★ — самое важное</span></li>
+  </ul>
+  <div class="small">Формула — для решений и серьёзных задач, не для мелких вопросов. Одна задача — один запрос.</div>
+</section>
+
+<!-- 47 · ROLE -->
+<section class="slide" data-note="Шаг 1, роль. Внутри AI — тысячи специалистов: маркетологи, финансисты, психологи, врачи. Задать вопрос без роли — всё равно что бросить его в толпу из тысячи человек: один говорит одно, другой другое, вы только сильнее путаетесь. Дать роль — значит выйти из толпы и поговорить один на один с нужным специалистом. Роль сужаем: сфера, опыт, регион. Например: «Ты B2B-продавец с пятнадцатилетним опытом в производстве в Центральной Азии».">
+  <div class="eyebrow">Промпт · шаг 1 · роль</div>
+  <h2>Из толпы в 1000 человек —<br>один нужный эксперт</h2>
+  <div class="prompt"><span class="pl">Пример роли</span>Ты <b>B2B-продавец</b> с <b>15-летним опытом</b> в <b>производстве</b> в <b>Центральной Азии</b>.</div>
+  <div class="small">Сужайте: сфера · опыт · регион.</div>
+</section>
+
+<!-- 48 · CONTEXT -->
+<section class="slide tight" data-note="Шаг 2, контекст. AI ничего не знает о вашем бизнесе, вашем опыте и ваших проблемах. Спрашивать совет без контекста — всё равно что прийти к врачу с завязанными глазами и сразу требовать диагноз. У врача вы сначала рассказываете: что болит, какое давление, на что аллергия. Что входит в контекст: тип бизнеса, аудитория, ценовой сегмент, география — всё, от чего зависит качество ответа. Плохо: «дай контент-план для Instagram». Хорошо: «я запускаю клининг в Ташкенте, аудитория такая-то, страхи клиентов такие-то, наше отличие такое-то — дай контент-план на 14 дней».">
+  <div class="eyebrow">Промпт · шаг 2 · контекст</div>
+  <h2>К врачу не идут<br>с завязанными глазами</h2>
+  <div class="cols" style="grid-template-columns:repeat(2,1fr);max-width:86cqw">
+    <div class="col ig"><h3>✕ Плохо</h3><ul><li>«Дай контент-план для Instagram»</li></ul></div>
+    <div class="col g"><h3>✓ Хорошо</h3><ul><li>«Запускаю клининг в Ташкенте. Аудитория… Страхи клиентов… Наше отличие… Дай план на 14 дней»</li></ul></div>
+  </div>
+  <div class="small">Контекст: тип бизнеса · аудитория · цены · география — всё, от чего зависит ответ.</div>
+</section>
+
+<!-- 49 · EXPECTED RESULT -->
+<section class="slide tight" data-note="Шаг 3, ожидаемый результат. В каком виде вам нужен ответ: таблица, чек-лист, отчёт, план? Если не сказать, AI начнёт гадать, а в бизнесе догадки стоят дорого. Плохо: «помоги улучшить мой бизнес» — как он поможет, если вы его даже не ввели в курс дела? Хорошо: «составь план улучшения на тридцать дней таблицей: проблема, что делать, кто отвечает, сколько времени, ожидаемый результат, как измерим». Здесь AI ничего не угадывает — вы показали, каким должен быть результат.">
+  <div class="eyebrow">Промпт · шаг 3 · результат</div>
+  <h2>Скажите, в каком виде.<br>Иначе AI гадает</h2>
+  <div class="cols" style="grid-template-columns:repeat(2,1fr);max-width:86cqw">
+    <div class="col ig"><h3>✕ Плохо</h3><ul><li>«Помоги улучшить мой бизнес»</li></ul></div>
+    <div class="col g"><h3>✓ Хорошо</h3><ul><li>«План на 30 дней таблицей: проблема · что делать · кто отвечает · сколько времени · результат · как измерим»</li></ul></div>
+  </div>
+  <div class="small">Таблица · чек-лист · отчёт · план. Догадки в бизнесе стоят дорого.</div>
+</section>
+
+<!-- 50 · CONSTRAINTS -->
+<section class="slide" data-note="Шаг 4, ограничения. Без границ даже хороший сотрудник может зайти за красную линию. AI по умолчанию старается говорить красиво, безопасно и общими словами, приносит примеры из Америки, которые нам не подходят. Поэтому прямо пишем, чего не надо. Примеры на слайде — берите и подстраивайте под свою ситуацию. Особенно полезно: «скажи и слабые места, не хвали меня» и «не уходи в "обратитесь к специалисту"».">
+  <div class="eyebrow">Промпт · шаг 4 · ограничения</div>
+  <h2>Красные линии —<br>чего не надо</h2>
+  <div class="chips"><span class="chip">без общих слов</span><span class="chip">без мотивации — только практические шаги</span><span class="chip">без лишних английских терминов</span><span class="chip">под рынок Узбекистана</span><span class="chip">назови слабые места, не хвали</span><span class="chip">не уходи в «обратитесь к специалисту»</span><span class="chip">только выполнимые шаги</span></div>
+</section>
+
+<!-- 51 · QUESTIONS -->
+<section class="slide tight" data-note="Шаг 5, самый важный — уточняющие вопросы. Обычно мы даём задачу и сразу ждём ответа. Но хороший результат начинается с хороших вопросов. У психолога или врача вы не требуете сразу «дай диагноз, дай лекарство» — он сначала расспрашивает, и только потом отвечает. Многое уже есть у нас в голове, его нужно просто вытащить. Для этого в конец промпта добавляем одну фразу. Маленькая, но она сильнее всего влияет на практичность ответа. Плохо: «составь маркетинговый план» — AI сразу пишет, не зная ни бизнеса, ни бюджета, ни цели. Хорошо: тот же запрос плюс эта фраза, и после ваших ответов — итоговый план.">
+  <div class="eyebrow">Промпт · шаг 5 · главное ★</div>
+  <h2>Сначала пусть спросит —<br>как врач</h2>
+  <div class="prompt"><button class="copy">копировать</button><span class="pl">Добавьте в конец любого важного промпта</span>Если для качественного ответа не хватает информации — <b>сначала задай мне уточняющие вопросы</b>, а после моих ответов дай итоговый результат.</div>
+  <div class="small">Плохо: «Составь маркетинговый план» — AI пишет сразу, не зная ни бизнеса, ни бюджета, ни цели. <span style="color:var(--accent)">📲 Промпт — в Telegram-группе</span></div>
+</section>
+
+<!-- 52 · PROMPT ASSISTANT -->
+<section class="slide tight" data-note="«Неужели каждый раз всё это писать? У меня нет времени». Есть простой путь — свой ассистент. В ChatGPT слева нажимаете «Новый проект», называете «Улучшатель промптов». Справа вверху три точки, «Настройки проекта», в поле «Инструкции» вставляете инструкцию — она в группе. Дальше пишете в этом проекте сырую мысль своими словами, хоть по-узбекски. Ассистент задаст вопросы, вы ответите, и он превратит всё в готовый длинный промпт по формуле. Его копируете в новый чат и получаете сильный ответ. Как личный помощник: сказали «отправь коммерческое предложение», а он сам всё собрал и оформил.">
+  <div class="eyebrow">Промпт · свой ассистент</div>
+  <h2>Не писать формулу руками:<br>«Улучшатель промптов»</h2>
+  <ul class="steps">
+    <li><span>ChatGPT → <strong>Новый проект</strong> → «Улучшатель промптов»</span></li>
+    <li><span>⋯ → <strong>Настройки проекта → Инструкции</strong> → вставить инструкцию</span></li>
+    <li><span>Пишете <strong>сырую мысль</strong> → отвечаете на вопросы → получаете готовый промпт</span></li>
+    <li><span>Готовый промпт — <strong>в новый чат</strong></span></li>
+  </ul>
+  <div class="small" style="color:var(--accent)">📲 Инструкция — в Telegram-группе</div>
+</section>
+
+<!-- 53 · CHECK -->
+<section class="slide" data-note="AI предсказывает следующее слово, поэтому может уверенно выдумать цифру, закон или источник. Что делаем. Спросите источник: «откуда это? дай ссылку» — нет ссылки, красный флаг. Большую тему разбейте на подтемы и проверяйте по частям. Попросите AI покритиковать самого себя: «найди пробелы в своём ответе». Факты и цифры проверяйте в Perplexity — он даёт ссылки. Решение и подпись — за вами.">
+  <div class="eyebrow">Промпт · проверка</div>
+  <h2>AI уверенно ошибается.<br>Проверяйте</h2>
+  <ul class="list">
+    <li><span>Спросите <strong>источник</strong>: «откуда это? дай ссылку»</span></li>
+    <li><span>Большую тему — <strong>по подтемам</strong></span></li>
+    <li><span>«<strong>Покритикуй себя</strong> — найди пробелы в ответе»</span></li>
+    <li><span>Факты и цифры — через <strong>Perplexity</strong></span></li>
+  </ul>
+</section>
+
+<!-- 54 · PRACTICE -->
+<section class="slide soft" data-note="Практика, двадцать минут. Одна реальная задача из вашей работы, для которой нужен совет. Первая версия — спросите как обычно. Вторая — по формуле из пяти шагов. Третья — через своего «Улучшателя промптов». Сравните три ответа и запишите в конспект, что изменилось. Лучшие промпты — в группу.">
+  <div class="eyebrow">Практика · 20 минут</div>
+  <h2>Одна задача —<br>три версии ответа</h2>
+  <ul class="steps">
+    <li><span><strong>v1</strong> — спросите как обычно</span></li>
+    <li><span><strong>v2</strong> — по формуле из 5 шагов</span></li>
+    <li><span><strong>v3</strong> — через «Улучшатель промптов»</span></li>
+  </ul>
+  <div class="small">Сравните три ответа, запишите в конспект, лучший промпт — в группу.</div>
+</section>
+
+<!-- 53 · HOMEWORK -->
+<section class="slide" data-note="Домашнее задание на неделю, три пункта. Первое: второе приложение — уже без моей подсказки, под другую свою задачу, или доведите сегодняшнее. Второе, самое важное для всего курса: список из пяти задач, которые съедают ваше время, и сколько минут в неделю уходит на каждую. С этого списка мы будем строить агентов. Третье: создайте свой проект «Улучшатель промптов» и прогоните через него три рабочие задачи. Всё сдаём в группу, лучший промпт — тоже туда.">
+  <div class="eyebrow">Домашнее задание · неделя</div>
+  <h2>Три пункта</h2>
+  <table class="check"><tbody>
+    <tr><td>1</td><td><strong>Второе приложение</strong> — под другую свою задачу</td></tr>
+    <tr><td>2</td><td><strong>5 задач, которые съедают время</strong> + минуты в неделю на каждую</td></tr>
+    <tr><td>3</td><td><strong>«Улучшатель промптов»</strong> + 3 рабочие задачи через него</td></tr>
+  </tbody></table>
+  <div class="small">Сдаём в Telegram-группу. Из списка задач мы будем строить ваших агентов.</div>
+</section>
+
+<!-- 54 · CONTRACT FORM -->
+<section class="slide soft" data-note="Последнее перед уходом: заполните договор ответственности. Три вопроса: что я сделаю, если опоздаю; если не сделаю задание; если пропущу урок. Меру назначаете сами — такую, чтобы «жгло». Ссылку пришлёт куратор.">
+  <div class="eyebrow">Перед уходом · 3 минуты</div>
+  <h2>Заполните свой договор</h2>
+  <ul class="steps">
+    <li><span>Если <strong>опоздаю</strong>, я…</span></li>
+    <li><span>Если <strong>не сделаю задание</strong>, я…</span></li>
+    <li><span>Если <strong>пропущу урок</strong>, я…</span></li>
+  </ul>
+  <div class="small">Мера — такая, чтобы «жгло». Ссылку пришлёт куратор.</div>
+</section>
+
+<!-- 55 · FINALE -->
+<section class="slide fill" data-note="Итог. Сегодня вы прошли путь от проблемы до работающего приложения, собрали свой арсенал и научились ставить AI задачу по формуле. Вы больше не только пользователь чужих приложений — вы можете создавать свои. Ошибки и баги — это часть прогресса. Через неделю идём глубже: как AI думает на самом деле.">
+  <div class="eyebrow">Итог урока</div>
+  <h1>Вы не только пользователь.<br>Вы — создатель.</h1>
+  <div class="lead">Следующий урок: как AI думает на самом деле.</div>
+</section>
+
+</div>
+<div class="counter"><span id="cur">01</span> / <span id="tot">00</span></div>
+</div>
+<div class="ovlclose" id="ovlclose">✕ Esc</div>
+<div class="ovl" id="ovl"></div>
+<div class="strip" id="strip"></div>
+<div id="notes"><div class="nlbl">Заметки</div><p id="ntext"></p></div>
+<script>
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.track'),function(t){var s=+t.getAttribute('data-s'),h='<b>ШАГ '+(s+1)+'</b>';for(var k=0;k<5;k++){h+='<i class="'+(k<s?'done':(k===s?'on':''))+'"></i>';}t.innerHTML=h;});
+  Array.prototype.forEach.call(document.querySelectorAll('.prompt .copy'),function(btn){btn.addEventListener('click',function(e){e.stopPropagation();var c=btn.parentNode.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('.copy,.pl'),function(x){x.remove();});var tmp=document.createElement('div');tmp.innerHTML=c.innerHTML.replace(/<br\s*\/?>/gi,'\n');var txt=tmp.textContent.trim();function done(){btn.textContent='скопировано ✓';setTimeout(function(){btn.textContent='копировать';},1500);btn.blur();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb();});}else{fb();}
+    function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();done();}});});
+})();
+(function(){
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage');
+  var i=0,n=slides.length;
+  var cur=document.getElementById('cur'),tot=document.getElementById('tot');
+  var notes=document.getElementById('notes'),ntext=document.getElementById('ntext');
+  tot.textContent=('0'+n).slice(-2);
+  function pad(x){return ('0'+x).slice(-2);}
+  function show(k){i=Math.max(0,Math.min(n-1,k));slides.forEach(function(s,idx){s.classList.toggle('active',idx===i);});cur.textContent=pad(i+1);ntext.textContent=slides[i].getAttribute('data-note')||'';updateStrip();}
+  function next(){show(i+1);}function prev(){show(i-1);}
+  function fs(){if(!document.fullscreenElement){(document.documentElement.requestFullscreen||function(){})();}else{(document.exitFullscreen||function(){})();}}
+  var ovl=document.getElementById('ovl'),ovlclose=document.getElementById('ovlclose');
+  function layoutOverview(){var vw=stage.clientWidth,vh=stage.clientHeight;Array.prototype.forEach.call(ovl.querySelectorAll('.thumb'),function(th){var w=th.clientWidth,sc=w/vw;th.style.height=(vh*sc)+'px';var f=th.querySelector('.frame');f.style.width=vw+'px';f.style.height=vh+'px';f.style.transform='scale('+sc+')';});}
+  function buildOverview(){ovl.innerHTML='';slides.forEach(function(s,idx){var th=document.createElement('div');th.className='thumb'+(idx===i?' cur':'');var frame=document.createElement('div');frame.className='frame';var c=s.cloneNode(true);c.classList.add('active');c.style.opacity='1';c.style.visibility='visible';c.style.transition='none';frame.appendChild(c);th.appendChild(frame);var num=document.createElement('div');num.className='num';num.textContent=(idx+1);th.appendChild(num);th.addEventListener('click',function(){show(idx);closeOverview();});ovl.appendChild(th);});layoutOverview();}
+  function openOverview(){buildOverview();ovl.classList.add('show');ovlclose.classList.add('show');}
+  function closeOverview(){ovl.classList.remove('show');ovlclose.classList.remove('show');}
+  function toggleOverview(){ovl.classList.contains('show')?closeOverview():openOverview();}
+  ovlclose.addEventListener('click',closeOverview);
+  window.addEventListener('resize',function(){if(ovl.classList.contains('show'))layoutOverview();});
+  var strip=document.getElementById('strip');
+  function layoutStrip(){var vw=stage.clientWidth,vh=stage.clientHeight;Array.prototype.forEach.call(strip.querySelectorAll('.sthumb'),function(th){var w=th.clientWidth,sc=w/vw;th.style.height=(vh*sc)+'px';var f=th.querySelector('.sframe');f.style.width=vw+'px';f.style.height=vh+'px';f.style.transform='scale('+sc+')';});}
+  function buildStrip(){strip.innerHTML='';slides.forEach(function(s,idx){var th=document.createElement('div');th.className='sthumb'+(idx===i?' cur':'');th.setAttribute('data-idx',idx);var f=document.createElement('div');f.className='sframe';var c=s.cloneNode(true);c.classList.add('active');c.style.opacity='1';c.style.visibility='visible';c.style.transition='none';f.appendChild(c);th.appendChild(f);var num=document.createElement('div');num.className='snum';num.textContent=(idx+1);th.appendChild(num);th.addEventListener('click',function(){show(idx);});strip.appendChild(th);});layoutStrip();}
+  function updateStrip(){if(!strip||!strip.classList.contains('show'))return;var found=null;Array.prototype.forEach.call(strip.querySelectorAll('.sthumb'),function(th){var on=(+th.getAttribute('data-idx')===i);th.classList.toggle('cur',on);if(on)found=th;});if(found)found.scrollIntoView({inline:'center',block:'nearest'});}
+  function toggleStrip(){if(strip.classList.contains('show')){strip.classList.remove('show');document.body.classList.remove('striped');}else{if(!strip.children.length)buildStrip();strip.classList.add('show');document.body.classList.add('striped');layoutStrip();updateStrip();}}
+  window.addEventListener('resize',function(){if(strip.classList.contains('show'))layoutStrip();});
+  document.addEventListener('fullscreenchange',function(){if(document.fullscreenElement){strip.classList.remove('show');document.body.classList.remove('striped');}else{if(!strip.children.length)buildStrip();strip.classList.add('show');document.body.classList.add('striped');layoutStrip();updateStrip();}});
+  document.addEventListener('keydown',function(e){var k=e.key;
+    if(k==='Escape'){if(ovl.classList.contains('show'))closeOverview();return;}
+    if(k==='g'||k==='G'){e.preventDefault();toggleOverview();return;}
+    if(k==='t'||k==='T'){e.preventDefault();toggleStrip();return;}
+    if(ovl.classList.contains('show'))return;
+    if(k==='ArrowRight'||k===' '||k==='Enter'||k==='PageDown'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
+    else if(k==='Home'){e.preventDefault();show(0);}else if(k==='End'){e.preventDefault();show(n-1);}
+    else if(k==='f'||k==='F'){fs();}else if(k==='n'||k==='N'){notes.classList.toggle('show');}});
+  document.getElementById('deck').addEventListener('click',function(e){if(ovl.classList.contains('show'))return;if(e.clientX<window.innerWidth*0.33){prev();}else{next();}});
+  var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45){dx<0?next():prev();}x0=null;},{passive:true});
+  show(0);
+  buildStrip();strip.classList.add('show');document.body.classList.add('striped');updateStrip();
+})();
+</script>
+</body>
+</html>
