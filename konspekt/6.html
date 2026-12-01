@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 365 1.0 — 06-dars Konspekti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1F3EF;
+    --surface:#FBFBF9;
+    --surface-2:#EDEFE9;
+    --ink:#15181A;
+    --ink-2:#565B60;
+    --ink-3:#83888C;
+    --line:#DBDDD5;
+    --accent:#14615C;
+    --accent-deep:#0B3B38;
+    --accent-soft:#DCEAE6;
+    --signal:#B87A22;
+    --signal-soft:#F3E7CE;
+    --warn:#A23E2A;
+    --code-bg:#E9EBE4;
+    --radius:14px;
+    --maxw:880px;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(26px,6vw,64px)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(20,97,92,.14), transparent 60%),
+      linear-gradient(180deg,#12403C 0%, #0E3633 100%);
+    color:#EAF1EE;
+    border-bottom:1px solid #0B2B29;
+  }
+  .hero .wrap{padding-top:58px;padding-bottom:52px}
+  .hero-grid{
+    position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:linear-gradient(#EAF1EE 1px,transparent 1px),linear-gradient(90deg,#EAF1EE 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(180deg,transparent,black 40%,transparent);
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:#7FC7BD;display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:#7FC7BD;display:inline-block}
+  h1.title{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.02;
+    font-size:clamp(2.4rem,7vw,4rem);margin:0 0 .35em;position:relative;color:#F4F8F6;
+  }
+  h1.title .accent{color:#8FD2C8}
+  .lede{
+    font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:44ch;color:#CDDDD8;margin:0 0 30px;position:relative;
+  }
+  .formula-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;margin-bottom:30px}
+  .chip{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    padding:7px 12px;border:1px solid rgba(143,210,200,.4);border-radius:999px;color:#CFE7E1;
+    background:rgba(143,210,200,.06);
+  }
+  .chip .plus{color:#8FD2C8;margin-right:8px}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0;position:relative;
+    border-top:1px solid rgba(234,241,238,.16);
+  }
+  .meta div{
+    padding:16px 26px 4px 0;margin-right:26px;
+  }
+  .meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6FB6AC}
+  .meta dd{margin:4px 0 0;font-family:var(--disp);font-weight:500;font-size:1.02rem;color:#EAF1EE}
+
+  /* ---------- CONTENTS ---------- */
+  .toc{padding-top:46px;padding-bottom:8px}
+  .toc h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;font-weight:500}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line)}
+  .toc-grid a{
+    display:flex;gap:14px;align-items:baseline;padding:15px 18px;background:var(--surface);
+    color:var(--ink);text-decoration:none;transition:background .18s,color .18s;
+  }
+  .toc-grid a:hover{background:var(--accent-soft);color:var(--accent-deep)}
+  .toc-grid a .n{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:24px}
+  .toc-grid a .t{font-size:15px;line-height:1.35}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding:20px 0 10px}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .sq{width:8px;height:8px;background:var(--accent);border-radius:2px;display:inline-block}
+  h2.head{
+    font-family:var(--disp);font-weight:700;letter-spacing:-.015em;line-height:1.08;
+    font-size:clamp(1.5rem,4vw,2.05rem);margin:0 0 .55em;
+  }
+  h3.sub{font-family:var(--disp);font-weight:500;font-size:1.16rem;margin:34px 0 12px;letter-spacing:-.01em}
+  p{margin:0 0 15px}
+  a.inline{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:rgba(20,97,92,.4)}
+  a.inline:hover{text-decoration-color:var(--accent)}
+  strong{font-weight:700;color:var(--ink)}
+  em{font-style:italic;color:var(--ink-2)}
+
+  ul,ol{margin:0 0 16px;padding-left:0;list-style:none}
+  li{position:relative;padding-left:26px;margin-bottom:10px}
+  ul.dash li::before{content:"";position:absolute;left:2px;top:.72em;width:11px;height:1.5px;background:var(--accent)}
+  ol.num{counter-reset:o}
+  ol.num li{counter-increment:o;padding-left:34px}
+  ol.num li::before{
+    content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.05em;
+    font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--accent-soft);
+    border-radius:6px;padding:2px 5px;background:var(--accent-soft);
+  }
+  li ul{margin-top:10px}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--signal);
+    border-radius:10px;padding:16px 18px;margin:20px 0;font-size:15.5px;color:var(--ink-2);
+  }
+  .callout strong{color:var(--ink)}
+  .callout .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:6px}
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:2px 6px;border-radius:5px;color:var(--accent-deep)}
+
+  /* ---------- TABLES ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:22px 0;background:var(--surface);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+  thead th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;
+    text-align:left;color:var(--accent-deep);background:var(--accent-soft);
+    padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(20,97,92,.025)}
+  tbody td:first-child{font-weight:600;color:var(--ink)}
+  td .muted{color:var(--ink-3);font-size:13.5px}
+  td a{color:var(--accent-deep);font-family:var(--mono);font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(20,97,92,.35);word-break:break-all}
+  td a:hover{border-color:var(--accent)}
+  .badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .b-hi{background:#F4DED8;color:var(--warn)}
+  .b-mid{background:var(--signal-soft);color:var(--signal)}
+  .b-lo{background:var(--accent-soft);color:var(--accent-deep)}
+
+  /* ---------- SIGNATURE: FORMULA ---------- */
+  .formula{margin:26px 0 8px;display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .frow{
+    display:grid;grid-template-columns:56px 1fr;background:var(--surface);
+    transition:background .18s;
+  }
+  .frow:hover{background:var(--accent-soft)}
+  .frow .fn{
+    font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);
+    background:rgba(20,97,92,.05);
+  }
+  .fbody{padding:16px 18px}
+  .fbody .fname{font-family:var(--disp);font-weight:700;font-size:1.08rem;margin-bottom:3px}
+  .fbody .fname span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-3);margin-left:8px;letter-spacing:.04em}
+  .fbody .fdesc{font-size:15px;color:var(--ink-2);margin-bottom:9px}
+  .fbody .fex{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);padding:9px 12px;border-radius:8px;color:var(--accent-deep);line-height:1.5}
+
+  /* ---------- GLOSSARY ---------- */
+  .gloss{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:22px 0}
+  .gitem{background:var(--surface);padding:14px 18px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:baseline}
+  .gitem dt{font-family:var(--disp);font-weight:500;color:var(--accent-deep);font-size:15.5px}
+  .gitem dd{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 60px;color:var(--ink-3);font-size:13.5px}
+  footer .fnote{font-style:italic;line-height:1.6;max-width:60ch}
+  footer .sig{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;color:var(--accent)}
+
+  /* ---------- ANIM ---------- */
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.06s}.fade.d2{animation-delay:.12s}.fade.d3{animation-delay:.18s}.fade.d4{animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .toc-grid{grid-template-columns:1fr}
+    .meta div{width:50%;margin-right:0;padding-right:16px}
+    .gitem{grid-template-columns:1fr;gap:4px}
+    .gitem dt{font-size:15px}
+    .frow{grid-template-columns:46px 1fr}
+    .hero .wrap{padding-top:44px;padding-bottom:40px}
+  }
+
+  /* --- interaktivlik qo'shimchalari --- */
+  main section{scroll-margin-top:20px}
+  .toc-grid a.active{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .08s linear}
+  .totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent-deep);font-family:var(--disp);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  .totop:hover{background:var(--accent-soft)}
+  @media (prefers-reduced-motion:reduce){.progress,.totop{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker fade">AI 365 1.0 · Konspekt</div>
+    <h1 class="title fade d1">Kontent fermani <span class="accent">avtomatlashtirish</span></h1>
+    <p class="lede fade d2">Trend kuzatishdan video va ovoz generatsiyasigacha — to'liq avtomatik ishlaydigan kontent ferma agentini qurish, undagi xavfsizlik va maxfiylik qoidalari bilan birga.</p>
+
+    <div class="formula-chips fade d2" aria-label="Mavzular">
+      <span class="chip">Kontent ferma</span>
+      <span class="chip"><span class="plus">·</span>Trend watching</span>
+      <span class="chip"><span class="plus">·</span>Apify</span>
+      <span class="chip"><span class="plus">·</span>HeyGen / ElevenLabs</span>
+      <span class="chip"><span class="plus">·</span>Maxfiylik va xavfsizlik</span>
+    </div>
+
+    <dl class="meta fade d3">
+      <div><dt>Dars</dt><dd>№ 6</dd></div>
+      <div><dt>Mavzu</dt><dd>Kontent ferma agenti: trend watching, video/ovoz generatsiya va maxfiylik</dd></div>
+      <div><dt>Format</dt><dd>Amaliy mashg'ulot (praktika)</dd></div>
+      <div><dt>Til</dt><dd>O‘zbekcha</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ================= CONTENTS ================= -->
+<nav class="wrap toc">
+  <h2>Mundarija</h2>
+  <div class="toc-grid">
+    <a href="#s1"><span class="n">01</span><span class="t">Kontent ferma: g'oya va qiymat</span></a>
+    <a href="#s2"><span class="n">02</span><span class="t">Trend watching: raqobatchilarni kuzatish formulasi</span></a>
+    <a href="#s3"><span class="n">03</span><span class="t">Apify orqali ma'lumot yig'ish</span></a>
+    <a href="#s4"><span class="n">04</span><span class="t">Skill-lar zanjiri: trend watching'dan montajgacha</span></a>
+    <a href="#s5"><span class="n">05</span><span class="t">HeyGen va ElevenLabs: video va ovoz generatsiyasi</span></a>
+    <a href="#s6"><span class="n">06</span><span class="t">Matn va kitoblarni raqamlashtirish</span></a>
+    <a href="#s7"><span class="n">07</span><span class="t">Shaxsiy ma'lumotlar va maxfiylik</span></a>
+    <a href="#s8"><span class="n">08</span><span class="t">Telegram'ni agentga ulash va amaliy keyslar</span></a>
+    <a href="#s9"><span class="n">09</span><span class="t">Model va vosita tanlovi bo'yicha maslahatlar</span></a>
+    <a href="#uy"><span class="n">★</span><span class="t">Uy ishi</span></a>
+    <a href="#gloss"><span class="n">§</span><span class="t">Glossariy</span></a>
+    <a href="#progs"><span class="n">§</span><span class="t">Vositalar jadvali</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 01 -->
+  <section id="s1">
+    <p class="eyebrow"><span class="sq"></span>01 — Asos</p>
+    <h2 class="head">Kontent ferma: g'oya va qiymat</h2>
+    <p><strong>Kontent ferma</strong> — bu to'liq foydalanuvchisiz ishlaydigan, ijtimoiy tarmoqqa avtomatik post qiladigan tizim. Foydalanuvchi faqat kontentni tayyorlash bosqichida aralashadi: tayyorlangan rasm va ssenariyni tanlaydi, kerak bo'lsa tahrirlaydi va bitta tasdiqlash tugmasini bosadi — qolgan hammasini (video, ovoz, ijtimoiy tarmoqqa chiqarish) agent o'zi bajaradi.</p>
+    <ul class="dash">
+      <li>Darsda ko'rsatilgan demo video to'liq AI orqali qilingan: rasm, kiyim, fon, yuz emotsiyasi va ovoz — hammasi sun'iy intellekt tomonidan generatsiya qilingan, faqat 1–2 ta asl video namuna sifatida berilgan.</li>
+      <li>AI ovoz chiqarishda ssenariydagi so'zlarni harfma-harf to'g'ri yozish talaffuzga ta'sir qiladi — noto'g'ri yozilgan so'z noto'g'ri talaffuz qilinadi.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Qiymat taqqoslashi — tekshiring</span>
+      Darsda keltirilgan hisob-kitobga ko'ra, an'anaviy yo'lda (PM/marketolog + syomka studiyasi + montajyor) oyiga 25 ta video chiqarish uchun taxminan 1500–1800 dollar ketadi. AI orqali xuddi shu natijaga 35–50 dollar atrofida erishilgan va tezroq, ko'proq (yuzlab) video chiqarish imkoni paydo bo'lgan. Aniq summalar darsda aytilganicha yozildi — tekshiring.
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="s2">
+    <p class="eyebrow"><span class="sq"></span>02 — Metodika</p>
+    <h2 class="head">Trend watching: raqobatchilarni kuzatish formulasi</h2>
+    <p><strong>Trend watching</strong>ning maqsadi — prosmotrlarni oshirish. Marketingda bu <strong>parametrizatsiya</strong> deyiladi: trend bo'layotgan narsalarni tez kuzatib, tezda adaptatsiya qilish prosmotrga ijobiy ta'sir qiladi.</p>
+    <p>Instagramda trend o'rganish uchun kuzatiladigan akkauntlar uchga bo'linadi:</p>
+    <ol class="num">
+      <li><strong>To'g'ridan-to'g'ri raqobatchilar</strong> — xuddi shu sohada ishlaydigan akkauntlar.</li>
+      <li><strong>Смежный (qo'shni) raqobatchilar</strong> — to'g'ridan-to'g'ri raqobatchi bo'lmagan, lekin yaqin auditoriyaga ega akkauntlar (masalan, IT kompaniya uchun — AI video studiyalari yoki onlayn o'quv markazlari).</li>
+      <li><strong>Format liderlari / trendmaking akkauntlar</strong> — trend yaratadigan katta akkauntlar. Millionlab fanat auditoriyasi bo'lgan mega-akkauntlarni kuzatish shart emas, chunki ularning auditoriyasi sodiq (fanat) bo'lib, trend chiqarmaydi.</li>
+    </ol>
+    <ul class="dash">
+      <li>Metodika: o'rtacha prosmotrdan kamida 2 marta ko'p ko'rilgan ("anomal") postlar tanlanadi, so'ng ularning audiosi va kadrlari tahlil qilinadi — nima element yoki qaysi gap "og'riqni bosib" ko'proq ko'rilishiga sabab bo'lganini aniqlash uchun.</li>
+      <li>Telegram'da bu formula ishlamaydi, chunki algoritm kontentni begona auditoriyaga ko'rsatmaydi, faqat o'z auditoriyasiga ko'rsatadi — shuning uchun trend watching asosan Instagram uchun qo'llaniladi.</li>
+      <li>Raqobatchilar tahlili qo'shimcha maqsad sifatida ham olib boriladi: qaysi raqobatchi qaysi mavzuni (og'riqni) yopayotgani va qaysi bo'shliq hali yopilmaganini aniqlash uchun.</li>
+    </ul>
+  </section>
+
+  <!-- 03 -->
+  <section id="s3">
+    <p class="eyebrow"><span class="sq"></span>03 — Amaliyot</p>
+    <h2 class="head">Apify orqali ma'lumot yig'ish</h2>
+    <p><strong>Apify</strong> — ijtimoiy tarmoqlardan (Instagram, Facebook reklama kabineti va h.k.) ma'lumot yig'ish (scraping) imkonini beruvchi uchinchi tomon platforma. Ijtimoiy tarmoqlar bunday avtomatik yig'ishni to'g'ridan-to'g'ri bloklaydi, Apify shu eshikni ochib beradi.</p>
+    <ol class="num">
+      <li>Platformada <code>Settings → API integrations</code> bo'limiga kiriladi.</li>
+      <li><code>Create New Token</code> bosiladi, tokenga maqsadga mos nom beriladi (masalan, "kontent ferma").</li>
+      <li>Token nusxalanadi va agent platformasiga ulanadi.</li>
+    </ol>
+    <div class="callout">
+      <span class="lbl">Xavfsizlik qoidasi</span>
+      API token to'g'ridan-to'g'ri AI chatiga yozib yuborilmaydi. Agent platformasi buning uchun maxsus vaqtinchalik xavfsiz xonacha ochadi: token shu xonachaga joylanadi, platforma o'zi uni o'qib, ulab, so'ng xonachani yopadi. Bu usul 100% xavfsiz emas (baribir platformaning serveriga boradi), lekin chatga to'g'ridan-to'g'ri yozishdan ancha yaxshiroq.
+    </div>
+    <p>Kalit ulangandan so'ng, kalit so'zlar (klyuchevoy slovolar) berilsa, Apify minglab post (darsda — 1500 ta post) bo'yicha ma'lumotni 10 daqiqadan kamroq vaqtda yig'ib keladi.</p>
+    <div class="callout">
+      <span class="lbl">Narx — tekshiring</span>
+      Darsda 19 dollarlik tarif sotib olingani, ro'yxatdan o'tishda 5 dollarlik bepul kredit berilgani va 1500 ta postni yig'ish taxminan 2 dollarga tushgani aytildi. Aniq summalar darsda aytilganicha yozildi — tekshiring.
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="s4">
+    <p class="eyebrow"><span class="sq"></span>04 — Agent qurish</p>
+    <h2 class="head">Skill-lar zanjiri: trend watching'dan montajgacha</h2>
+    <p>Kontent ferma agenti bir nechta ketma-ket bosqichdan iborat: <strong>trend watching → analiz → g'oya → ssenariy → montaj</strong>. Har bir bosqich uchun bitta umumiy emas, <strong>alohida skill (qo'llanma)</strong> yoziladi, chunki har bir bosqich o'ziga xos bilim talab qiladi.</p>
+    <ul class="dash">
+      <li>Analiz bosqichida alohida qo'llanma bo'yicha ishlanadi: qaysi postlar sug'urib olinadi, ularning audiosi va kadrlari qanday tahlil qilinadi.</li>
+      <li>G'oya bosqichida ham alohida (ikki-uch betlik) qo'llanma beriladi; tayyor g'oyalar orasidan foydalanuvchi tanlov qiladi.</li>
+      <li>Tanlangan g'oya asosida har bir ijtimoiy tarmoqning o'z uslubiga mos ssenariy yoziladi; bu ssenariy foydalanuvchi tomonidan tahrirlanadi, so'ng montaj bosqichiga beriladi.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Qoida</span>
+      Agar qaysi bosqichda sohaviy bilim (masalan, kopirayting) yetarli bo'lmasa, faqat qisqa qo'llanma kifoya qilmaydi — shu bosqichda AI'ga tegishli kitob yoki material "o'qitib", bilim darajasini oshirish kerak. Qaysi qadam avtomatik (farosat bilan) bajarilsa bo'ladigan, qaysi qadam qo'shimcha o'qitishni talab qiladigan — buni ajratib olish lozim.
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="s5">
+    <p class="eyebrow"><span class="sq"></span>05 — Vositalar</p>
+    <h2 class="head">HeyGen va ElevenLabs: video va ovoz generatsiyasi</h2>
+    <p><strong>HeyGen</strong> — "gapiradigan yuz" (talking head) formatidagi videolarni AI orqali yaratuvchi platforma. Avval odamning video namunasi (kamida ~20 daqiqa, sifat uchun) berilib, yuz harakati va emotsiyasi o'rgatiladi; shundan keyin istalgan rasm, fon va kiyimga video generatsiya qilinadi.</p>
+    <ul class="dash">
+      <li>Yurish, qo'l harakati bo'lgan videolar uchun mos emas — faqat statik "gapiradigan yuz" formatidagi kontent uchun.</li>
+      <li>Ovoz uchun ikki yo'l bor: (1) <strong>ElevenLabs</strong> orqali AI ovozi generatsiya qilish, (2) foydalanuvchining o'z ovozini (audio fayl sifatida) berish.</li>
+      <li><strong>ElevenLabs</strong>da ovoz tabiiyroq chiqishi uchun kamida ~20 minutlik namuna audio berish tavsiya etiladi (darsda 40 minutdan ko'p berilgani aytilgan). Ssenariyni to'g'ri formulaga solib yozilsa, ElevenLabs emotsiyani o'zi chiqarib beradi.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Narx — tekshiring</span>
+      Darsda HeyGen'ning oyiga 29 dollarlik tarifi bilan taxminan 25–50 ta bir-minutlik video chiqarish mumkinligi aytildi (token sarfiga qarab). Aniq raqamlar darsda aytilganicha yozildi — tekshiring.
+    </div>
+    <p>Agent platformasiga ulangandan keyin, video generatsiya qilishdan oldin botning o'zi tartib bilan savol so'rashi kerak: avval qaysi rasmga video qilinishi, keyin ovoz uslubi (AI ovozi yoki foydalanuvchining o'z ovozi), so'ng ssenariy so'raladi. Aks holda, bot tartibsiz, o'zi xohlagan ketma-ketlikda ishlab, natija kutilganidan farq qilib ketishi mumkin.</p>
+    <div class="callout">
+      <span class="lbl">Qoida</span>
+      Har qanday yangi platforma ulangandan keyin, uning ishlash tartibi (qanday savollar so'rashi, qaysi qadamdan boshlashi) agentga alohida "nastroyka" qilib (moslashtirib) yozib berilishi kerak.
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="s6">
+    <p class="eyebrow"><span class="sq"></span>06 — Jarayon</p>
+    <h2 class="head">Matn va kitoblarni raqamlashtirish</h2>
+    <p>Qog'oz yoki rasm shaklidagi kitob/materialni AI ishlatish uchun matn bazasiga aylantirish qadamlari:</p>
+    <ol class="num">
+      <li>Kitob sahifalari telefon orqali rasmga olinadi va PDF shaklida yig'iladi (skanerlovchi ilova yordamida).</li>
+      <li>PDF matn shakliga <strong>OCR</strong> (rasmdagi harflarni matn sifatida tanib olish) texnologiyasi orqali o'tkaziladi. Darsda Google'ning OCR vositasi tavsiya etilgan.</li>
+      <li>Chiqqan matn Claude'ga berilib, bo'g'in ko'chirish va boshqa texnik nosozliklar to'g'rilanadi, sahifa tartibi saqlanadi.</li>
+    </ol>
+    <div class="callout">
+      <span class="lbl">Qoida</span>
+      Maqsad faqat matn ko'rinishidagi bazaga ega bo'lish, keyingi bosqichda <strong>RAG</strong> qilish uchun. Kitobni qayta "elektron kitob" shaklida (test-savol bilan, chiroyli maketda) chiqarishga vaqt sarflash shart emas — bu ortiqcha ish.
+    </div>
+    <p>Claude chatining o'zida PDF yuklanganda OCR ichkarida avtomatik bajariladi (bu holatda alohida xizmat uchun to'lov talab qilinmaydi — tekshiring).</p>
+  </section>
+
+  <!-- 07 -->
+  <section id="s7">
+    <p class="eyebrow"><span class="sq"></span>07 — Xavfsizlik</p>
+    <h2 class="head">Shaxsiy ma'lumotlar va maxfiylik</h2>
+    <p>Qonun bo'yicha shaxsiy ma'lumotning uch turi ajratiladi: <strong>DNK ma'lumoti</strong> (eng yuqori darajali himoyalangan), <strong>ovoz</strong> (identifikatsiya uchun ishlatiladigan ovoz — oddiy ovoz yozuvi emas) va <strong>ism-familiya</strong>. Shu uchtasi bo'lmasa, qolgan ma'lumotlarni (masalan, "A o'quvchi" deb, ism-familiyasiz) tashqariga jo'natishda muammo yo'q.</p>
+    <ul class="dash">
+      <li>Suhbat yoki muloqot yozuvini (ovozli xabarlarni) transkripsiya qilish uchun tashqi xizmatga (masalan, Gemini'ga) jo'natish sezilarli (sensitiv) harakat hisoblanadi, chunki unda ismlar va boshqa shaxsiy tafsilotlar bo'lishi mumkin.</li>
+      <li>Bunday holatda ikki yechim bor: (1) suhbatdoshdan oldindan ruxsat so'rash; (2) <strong>lokal (kompyuterning o'zida ishlaydigan) transkripsiya modeli</strong> (masalan, Whisper'ning o'zbek tiliga moslashtirilgan versiyasi) ishlatish — bu holda ma'lumot tashqariga chiqmaydi.</li>
+      <li>To'liq maxfiylikka erishish uchun AI modelni serverga mahalliy o'rnatish variant: ochiq (open-source) modellar (masalan, DeepSeek) serverga o'rnatiladi; bu uchun maxsus server sotib olish yoki arendaga olish kerak.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Narx — tekshiring</span>
+      Darsda server sotib olish uchun ~20–30 ming dollar yoki arendaga oyiga ~2–3 ming dollar; lokal transkripsiya uchun ~128 GB RAM'li Mac mini (~2,5–3 ming dollar) kerak bo'lishi aytildi. Aniq summalar darsda aytilganicha yozildi — tekshiring.
+    </div>
+    <div class="callout">
+      <span class="lbl">Eslatma</span>
+      Xizmat ko'rsatuvchi kompaniyaning "ma'lumotni train qilishga ishlatmaslik" sozlamasini yoqish ma'lumotni darhol o'chirib tashlamaydi — ma'lumot baribir kompaniyaning serverida saqlanib qolishi mumkin, uni foydalanuvchi o'zi o'chirtira olmaydi.
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section id="s8">
+    <p class="eyebrow"><span class="sq"></span>08 — Integratsiya</p>
+    <h2 class="head">Telegram'ni agentga ulash va amaliy keyslar</h2>
+    <p>Telegram'ni agentga ulashning ikki yo'li bor:</p>
+    <ul class="dash">
+      <li><strong>Bot funksiyasi orqali</strong> — Telegram'ning o'z ichki bot imkoniyati ishlatiladi. Bu usulning cheklovlari bor: birinchi bo'lib xabar yozib bo'lmaydi, ma'lum vaqt (masalan, bir necha kun) javob berilmasa, qayta yozib bo'lmaydi va shunga o'xshash boshqa limitlar — bular AI'ning odam o'rnini butunlay bosib olishining oldini olish uchun qo'yilgan.</li>
+      <li><strong>To'g'ridan-to'g'ri ulash</strong> — agent platformasi Telegram akkauntiga xuddi odamga o'xshab ulanadi, cheklovlarsiz ishlaydi.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Xavfsizlik tavsiyasi</span>
+      Ishga alohida SIM-karta/akkaunt ajratish va ikki bosqichli autentifikatsiyani albatta yoqish tavsiya etiladi — shaxsiy va ish akkauntlari aralashib ketmasligi uchun.
+    </div>
+    <p>Darsda keltirilgan amaliy keyslar:</p>
+    <ul class="dash">
+      <li><strong>CRM/marketing agent.</strong> Mijozlarga xabar yozish (ism, mahsulot, tavsiya) qo'lda ko'p vaqt oladi va imlo xatolariga olib keladi; agent CRM'ga xabarni to'g'ri yozib beradi.</li>
+      <li><strong>Jamoa monitoringi.</strong> Ko'p sonli ichki guruh xabarlarini o'qib, muhim javob talab qiladigan narsalarni ajratib, qisqacha xulosa (summary) qilib berish.</li>
+      <li><strong>Shaxsiy maslahatchi prompt.</strong> Telegram'dagi oxirgi ~30 kunlik yozishmalar tahlil qilinib, tanlangan mashhur insonlar (ekspertlar) nazaridan foydalanuvchiga baho va yo'l xaritasi so'raladi — qaysidir ekspert yetarlicha tanish bo'lmasa, avval AI'ga o'qitib (uning kitoblari/materiallari bilan "o'qituvchi" sifatida), keyin shu nazar bilan baholash so'raladi.</li>
+    </ul>
+  </section>
+
+  <!-- 09 -->
+  <section id="s9">
+    <p class="eyebrow"><span class="sq"></span>09 — Amaliy maslahat</p>
+    <h2 class="head">Model va vosita tanlovi bo'yicha maslahatlar</h2>
+    <ul class="dash">
+      <li>Oddiy ma'lumot yig'ish vazifalari uchun <strong>Sonnet</strong> modeli yetarli, <strong>Opus</strong> shart emas — Sonnet tezroq javob beradi.</li>
+      <li>Katta hajmdagi fayllar bilan ishlashda <strong>Claude Code</strong> chatdan farq qiladi: chatda katta fayl to'liq ishlanmasdan noto'g'ri qisqartirilib ketishi mumkin, shuning uchun katta fayl bilan ishlashda Claude Code tavsiya etiladi.</li>
+      <li>Windowsda ishlaydiganlar uchun lokal (kompyuterning o'zida ishlaydigan) ovozli diktovka vositasi Gemini'ga nisbatan tezroq ishlaydi, lekin faqat ingliz va rus tilini tushunadi — o'zbek tilini tushunmaydi.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Tezlik — tekshiring</span>
+      Darsda bu lokal vositaning Gemini'ga nisbatan 3–4 baravar tezroq ishlashi aytildi. Aniq ko'rsatkich darsda aytilganicha yozildi — tekshiring.
+    </div>
+  </section>
+
+  <!-- UY ISHI -->
+  <section id="uy">
+    <p class="eyebrow"><span class="sq"></span>★ — Uy ishi</p>
+    <h2 class="head">Uy ishi</h2>
+    <ol class="num">
+      <li>Telegram orqali ishlaydigan, o'zi uchun foydali bo'lgan kamida bitta keys (vazifa) tayyorlab kelish.</li>
+      <li>Shu darsda o'rganilgan metodika (trend watching → analiz → g'oya → ssenariy → montaj) asosida, o'ziga mustaqil bitta AI agent yasab kelish.</li>
+    </ol>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section id="gloss">
+    <p class="eyebrow"><span class="sq"></span>§ — Atamalar</p>
+    <h2 class="head">Glossariy</h2>
+    <dl class="gloss">
+      <div class="gitem"><dt>Trend watching</dt><dd>ijtimoiy tarmoqda o'rtacha ko'rishdan sezilarli ko'proq ("anomal") ko'rilgan postlarni topib, trendni aniqlash usuli</dd></div>
+      <div class="gitem"><dt>Parametrizatsiya</dt><dd>marketingda trend bo'layotgan narsalarga tez moslashish orqali prosmotrni oshirish printsipi</dd></div>
+      <div class="gitem"><dt>Смежный konkurentlar</dt><dd>to'g'ridan-to'g'ri raqobatchi bo'lmagan, lekin yaqin auditoriyaga ega akkauntlar</dd></div>
+      <div class="gitem"><dt>Format liderlari</dt><dd>trend yaratuvchi, kuzatib borish kerak bo'lgan katta akkauntlar (fanat auditoriyali mega-akkauntlardan farqli)</dd></div>
+      <div class="gitem"><dt>Apify</dt><dd>ijtimoiy tarmoqlardan ma'lumot yig'ish (scraping) imkonini beruvchi platforma</dd></div>
+      <div class="gitem"><dt>API token</dt><dd>tashqi platformaga dastur orqali ulanish uchun beriladigan maxsus kalit</dd></div>
+      <div class="gitem"><dt>Skill</dt><dd>AI'ga o'rnatiladigan, bosqichma-bosqich yo'riqnoma shaklidagi tayyor ko'nikma</dd></div>
+      <div class="gitem"><dt>OCR</dt><dd>rasm ko'rinishidagi matnni tanib, haqiqiy matn shakliga o'tkazish texnologiyasi</dd></div>
+      <div class="gitem"><dt>RAG</dt><dd>yig'ilgan matnni kichik bo'laklarga bo'lib saqlab, savolga mos qismini tezda topib beradigan texnologiya</dd></div>
+      <div class="gitem"><dt>HeyGen</dt><dd>"gapiradigan yuz" formatidagi videolarni AI orqali generatsiya qiluvchi platforma</dd></div>
+      <div class="gitem"><dt>ElevenLabs</dt><dd>matnni tabiiy insoniy ovozga aylantiruvchi AI platforma</dd></div>
+      <div class="gitem"><dt>Whisper</dt><dd>ochiq (open-source) nutqni matnga o'giruvchi (transkripsiya) AI modeli</dd></div>
+      <div class="gitem"><dt>DeepSeek</dt><dd>ochiq (open-source) sun'iy intellekt modeli</dd></div>
+      <div class="gitem"><dt>Hermes</dt><dd>agentlarni kompyuterda doimiy ishga tushiruvchi va xotirasini saqlovchi platforma (tekshiring)</dd></div>
+    </dl>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="progs">
+    <p class="eyebrow"><span class="sq"></span>§ — Ma'lumotnoma</p>
+    <h2 class="head">Vositalar va tizimlar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nom</th><th>Turi</th><th>Darsda vazifasi</th><th>Havola</th></tr></thead>
+        <tbody>
+          <tr><td>Apify</td><td>Ma'lumot yig'ish platformasi</td><td>Instagramdan raqobatchilar postlarini API token orqali yig'ish uchun ulandi</td><td><a href="https://apify.com" target="_blank" rel="noopener">apify.com</a></td></tr>
+          <tr><td>HeyGen</td><td>AI video generatsiya platformasi</td><td>Rasm, ovoz va emotsiyadan "gapiradigan yuz" formatida to'liq AI video yaratish uchun ishlatildi</td><td><a href="https://www.heygen.com" target="_blank" rel="noopener">heygen.com</a></td></tr>
+          <tr><td>ElevenLabs</td><td>AI ovoz generatsiya platformasi</td><td>Ssenariy asosida tabiiy ovoz generatsiya qilish uchun ko'rsatildi</td><td><a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></td></tr>
+          <tr><td>OpenRouter</td><td>API boshqaruv platformasi</td><td>Bepul transkripsiya modeliga (kuniga 60 daqiqa limit bilan) va pullik tezroq ishlash uchun kalit sifatida tilga olindi</td><td><a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a></td></tr>
+          <tr><td>Whisper</td><td>Ochiq transkripsiya modeli</td><td>Lokal, maxfiylikni saqlovchi ovozdan matnga o'girish namunasi sifatida tilga olindi</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>DeepSeek</td><td>Ochiq AI modeli</td><td>Serverga mahalliy o'rnatiladigan, maxfiylikni saqlovchi model namunasi sifatida tilga olindi</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+          <tr><td>Hermes</td><td>Agent platformasi (tana)</td><td>Apify, HeyGen va Telegram'ni to'g'ridan-to'g'ri ulab, skill'larni ishga tushirib turadigan asosiy vosita</td><td><span class="muted">Tekshirilmadi — qidiring</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-3);font-size:14px">Platforma narxlari, tariflar va boshqa statistik ko'rsatkichlar (HeyGen 29 dollar/oy, Apify 19 dollar/5 dollar kredit, server narxlari, tezlik nisbatlari) darsda aytilganicha yozildi — tekshiring.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="fnote">Kiritilmadi: dars boshidagi norasmiy suhbatlar (ovqat, kim nima qilganini so'rash, hazil-mutoyiba); ishtirokchilarning ismlari va shaxsiy holatiga oid barcha murojaatlar (talabalarning ismlari butunlay olib tashlandi); AI avatar videosi haqidagi diniy (shariat) chekinish neytral pedagogik shaklga keltirildi; Telegram/Apify/HeyGen ulash jarayonidagi texnik nosozliklar va "ishladimi-yo'qmi" degan takroriy so'rovlar; Kahoot o'yini va teambuilding muhokamasi (norasmiy). Transkriptda bir nechta bo'shliq bor, eng kattasi 00:58–01:30 oralig'ida (~31 daqiqa) va 03:01–03:04 oralig'ida (~3,5 daqiqa, Kahoot o'yini davomida) — bular amaliy mashq/o'rnatish yoki o'yin davri bo'lib, nutq to'liq yozilmagan. Darsda 15 daqiqalik tanaffus ham e'lon qilingan (≈01:38). Oxirgi vaqt belgisi: 03:07:15.</p>
+  <p class="sig">AI 365 1.0 · 06-dars · Konspekt</p>
+</footer>
+<button class="totop" id="totop" aria-label="Tepaga qaytish">&#8593;</button>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('.toc-grid a[href^="#"]'));
+  var targets = links.map(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));return el?{a:a,el:el}:null;}).filter(Boolean);
+  var docEl = document.documentElement;
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); }
+    });
+  });
+  function onScroll(){
+    var st = window.pageYOffset || docEl.scrollTop || 0;
+    var sh = (docEl.scrollHeight - window.innerHeight) || 1;
+    if(progress) progress.style.width = Math.max(0, Math.min(100, st/sh*100)) + '%';
+    if(totop) totop.classList.toggle('show', st > 400);
+    var threshold = (window.innerHeight || docEl.clientHeight) * 0.30, cur = null;
+    targets.forEach(function(o){ if(o.el.getBoundingClientRect().top <= threshold) cur = o; });
+    links.forEach(function(a){ a.classList.toggle('active', !!cur && a === cur.a); });
+  }
+  if(totop) totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce?'auto':'smooth'}); });
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
